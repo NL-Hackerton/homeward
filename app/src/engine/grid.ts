@@ -175,16 +175,21 @@ export class Rasteriser {
       for (let i = 0; i < layer.length; i++) {
         const f = layer.feature(i);
         const kind = kindOf(name, f.properties);
-        const label = named ? String(f.properties["name:latin"] ?? f.properties.name ?? "") : "";
-        if (!kind && !label) continue;
+        // both the Latin and the local name, since messages arrive in either script
+        const labels = named ? new Set([f.properties["name:latin"], f.properties["name:nonlatin"], f.properties.name].filter(Boolean).map(String)) : NONE;
+        if (!kind && !labels.size) continue;
         const rings = f.loadGeometry().map((r) => r.map((p) => project(p.x, p.y, layer.extent)));
         let visit: ((c: number) => void) | undefined;
-        if (label) {
-          const key = `${name}:${label}`;
-          let place = this.places.get(key);
-          if (!place) this.places.set(key, (place = { name: label, kind: name, cells: new Set() }));
-          const cells = place.cells;
-          visit = (c) => cells.add(c);
+        if (labels.size) {
+          const targets = [...labels].map((label) => {
+            const key = `${name}:${label}`;
+            let place = this.places.get(key);
+            if (!place) this.places.set(key, (place = { name: label, kind: name, cells: new Set() }));
+            return place.cells;
+          });
+          visit = (c) => {
+            for (const cells of targets) cells.add(c);
+          };
         }
         if (f.type === 1) {
           for (const r of rings) for (const [x, y] of r) if (x >= 0 && y >= 0 && x < SIZE && y < SIZE) visit?.((Math.floor(y) >> 2) * N + (Math.floor(x) >> 2));
@@ -215,6 +220,7 @@ export class Rasteriser {
     return { layers, places };
   }
 }
+const NONE: ReadonlySet<string> = new Set();
 const SCRATCH = new Uint8Array(SIZE * SIZE);
 
 /** Samples elevation tiles (row-major metres, 256 px each) at the centre of every cell. */

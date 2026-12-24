@@ -157,6 +157,9 @@ export type WalkInput = {
   maxSteps?: number;
 };
 
+/** Walks this unlikely are left where they are instead of being followed further. */
+const NEGLIGIBLE = 1e-9;
+
 /** One byte per cell: bit k is set where mark k covers the cell. */
 export function markBits(marks: Uint8Array[]): Uint8Array {
   const bits = new Uint8Array(M);
@@ -201,7 +204,10 @@ export function walk(policies: Policy[], steps: number, input: WalkInput): Float
         for (let y = r0; y <= r1; y++) for (let x = c0; x <= c1; x++) {
           const i = y * N + x, b = i * 8;
           const any = p[b] + p[b + 1] + p[b + 2] + p[b + 3] + p[b + 4] + p[b + 5] + p[b + 6] + p[b + 7];
-          if (any < 1e-11) continue;
+          if (any < NEGLIGIBLE) {
+            rested[i] += any;
+            continue;
+          }
           const stay = 1 / (1 + restOdds[i] * hold);
           rested[i] += any * stay;
           const go = 1 - stay;

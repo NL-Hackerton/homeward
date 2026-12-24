@@ -102,6 +102,8 @@ blockquote { margin: 0; padding-left: 10px; border-left: 3px solid var(--line); 
 .timeline output { font-variant-numeric: tabular-nums; font-size: 14px; min-width: 92px; text-align: right; }
 .prompt { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); padding: 10px 16px; border-radius: 8px; background: var(--signal); color: #fff; font-weight: 600; }
 
+.prompt.quiet { background: rgb(20 33 31 / 0.92); }
+
 .pin { padding: 3px 9px; border-radius: 5px; font: 600 13px/1.35 Barlow, sans-serif; white-space: nowrap; background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); }
 .pin::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: inherit; rotate: 45deg; z-index: -1; }
 .pin-origin, .pin-find { background: var(--signal); color: #fff; }

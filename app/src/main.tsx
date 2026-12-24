@@ -51,6 +51,7 @@ function App() {
         <div class="stage">
           <div ref={map} class="map" role="region" aria-label="Search map" />
           {s.picking.value === "draft" && <p class="prompt" role="status">Tap the place this message is about</p>}
+          {s.busy.value && phase === "search" && <p class="prompt quiet" role="status">Updating the map…</p>}
           <Timeline />
         </div>
       </main>
@@ -61,6 +62,11 @@ function App() {
 
 render(<App />, document.getElementById("app")!);
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  const updating = navigator.serviceWorker.controller !== null;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    // a newer version has just replaced the stored one; switch to it unless someone is already working
+    if (updating && s.phase.value === "report" && !s.point.value && !s.report.value.text) location.reload();
+  });
   void navigator.serviceWorker.register("./sw.js").then(async () => {
     await navigator.serviceWorker.ready;
     s.savedApp.value = true;

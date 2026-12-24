@@ -2,7 +2,8 @@
 import { CELL, type Grid, type LngLat, N, Rasteriser, sampleDem, tilesFor, toCell, Z_DEM, Z_VECTOR } from "./grid";
 import { CLUE_LIMIT } from "./limits";
 import { applySearches, areaBefore, assign, type Assignment, believe, type Category, combine, type Conditions, distanceQuantiles, onRings, radial, type Segment, segments, type Setting, travelTimes } from "./search";
-import { markBits, Policy, prepare, sampleWalks, staticMap, type Terrain, walk, type WalkWeights } from "./walk";
+import type { StepperRequest } from "./stepper";
+import { markBits, Policy, prepare, sampleWalks, staticMap, type Terrain, type WalkInput, type WalkWeights } from "./walk";
 
 const M = N * N;
 const CACHE = "homeward-tiles";
@@ -59,6 +60,8 @@ let blend = 0;
 let grid: Grid;
 let terrain: Terrain;
 let policies: Policy[] = [];
+let steppers: Worker[] = [];
+let ticket = 0;
 let origin: LngLat;
 let last: Result;
 let planet: string | null = null;
@@ -92,6 +95,36 @@ async function tile(url: string, store: Cache | null): Promise<ArrayBuffer | nul
     await promise;
   }
   return null;
+}
+
+/** Sends one request to every stepper and waits for all answers. */
+function stepAll(request: (type: number) => Omit<StepperRequest, "id">): Promise<Float32Array[][]> {
+  return Promise.all(steppers.map((stepper, type) => {
+    const id = ticket++;
+    const { promise, resolve, reject } = Promise.withResolvers<Float32Array[]>();
+    const done = new AbortController();
+    stepper.addEventListener("message", ({ data }) => {
+      if (data.id !== id) return;
+      done.abort();
+      resolve(data.ends);
+    }, { signal: done.signal });
+    stepper.addEventListener("error", (e) => {
+      done.abort();
+      reject(new Error(e.message || "The walk calculation stopped."));
+    }, { signal: done.signal });
+    stepper.postMessage({ id, ...request(type) });
+    return promise;
+  }));
+}
+
+/** The walk over all types: result [c] is the chance of ending in each cell having passed exactly the marks in c. */
+async function walkAll(input: WalkInput): Promise<Float32Array[]> {
+  const [first, ...rest] = await stepAll(() => ({ input }));
+  for (const ends of rest) ends.forEach((p, c) => {
+    const sum = first[c];
+    for (let i = 0; i < M; i++) sum[i] += p[i];
+  });
+  return first;
 }
 
 async function pooled<T>(items: T[], width: number, run: (item: T) => Promise<void>) {
@@ -155,6 +188,8 @@ async function load(at: LngLat): Promise<AreaInfo> {
   terrain = prepare(grid);
   stillMap = staticMap(terrain, still);
   policies = weights.mix.map((_, k) => new Policy(terrain, weights, k));
+  if (!steppers.length) steppers = weights.mix.map(() => new Worker(new URL("./stepper.ts", import.meta.url), { type: "module" }));
+  await stepAll((type) => ({ grid: { ...grid, places: [] }, weights, type }));
 
   const mid = (N / 2) * N + N / 2;
   let built = 0, ways = 0, relief = 0, n = 0, low = Infinity, high = -Infinity;
@@ -211,7 +246,7 @@ function normalise(p: Float32Array): number {
   return total;
 }
 
-function query(q: Query): Result {
+async function query(q: Query): Promise<Result> {
   const t0 = performance.now();
   const start = new Float32Array(M);
   for (const r of [N / 2 - 1, N / 2]) for (const c of [N / 2 - 1, N / 2]) start[r * N + c] = 0.25;
@@ -222,7 +257,7 @@ function query(q: Query): Result {
   const w = radial(km);
   const clues = q.clues.slice(-CLUE_LIMIT);
   const marks = clues.map((c) => around(c.cells));
-  const ends = walk(policies, weights.steps, { start, maxSteps, marks });
+  const ends = await walkAll({ start, maxSteps, marks });
   const walked = ends[0].map((_, i) => ends.reduce((sum, e) => sum + e[i], 0));
   const rings = onRings(null, w);
   const learned = combine(walked, stillMap, w);
