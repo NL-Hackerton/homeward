@@ -109,10 +109,11 @@ export function segments(map: Float32Array, grid: Grid, target = 30, count = 60)
   const order = Array.from({ length: M }, (_, i) => i).filter((i) => g.water[i] < 0.5 && map[i] > 1e-7).sort((a, b) => map[b] - map[a]);
   const owner = new Int32Array(M).fill(-1);
   const out: Segment[] = [];
+  let id = -1;
   for (const seed of order) {
     if (out.length >= count) break;
     if (owner[seed] >= 0) continue;
-    const id = out.length;
+    id++;
     const cells = [seed];
     owner[seed] = id;
     const front = new Map<number, number>();
@@ -142,6 +143,7 @@ export function segments(map: Float32Array, grid: Grid, target = 30, count = 60)
       cells.push(best);
       push(best);
     }
+    if (cells.length < 6) continue; // a leftover sliver, too small to assign
     let p = 0, row = 0, col = 0, rough = 0;
     for (const i of cells) {
       p += map[i];
@@ -149,13 +151,9 @@ export function segments(map: Float32Array, grid: Grid, target = 30, count = 60)
       col += i % N;
       rough += 1 - 0.45 * g.wood[i] - 0.25 * g.rock[i] - Math.min(0.5, Math.abs(dem[Math.min(M - 1, i + 1)] - dem[i]) / 100);
     }
-    if (cells.length < 6) {
-      out.push({ id, cells: Int32Array.from(cells), p: 0, row: row / cells.length, col: col / cells.length, walkability: 1 });
-      continue;
-    }
     out.push({ id, cells: Int32Array.from(cells), p, row: row / cells.length, col: col / cells.length, walkability: Math.max(0.25, rough / cells.length) });
   }
-  return out.filter((s) => s.p > 0).sort((a, b) => b.p - a.p).map((s, id) => ({ ...s, id }));
+  return out.sort((a, b) => b.p - a.p).map((s, id) => ({ ...s, id }));
 }
 
 export type Conditions = { night: boolean; hours: number; people: number };

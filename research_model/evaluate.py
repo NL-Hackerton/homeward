@@ -61,7 +61,7 @@ def radial(quart=None, train=None):
     if quart:
         q = np.array(quart) * 1000; z = np.array([-.6745, 0, .6745, 1.6449]); sd, mu = np.polyfit(z, np.log(q), 1)
     else:
-        l = np.log(train); mu, sd = l.mean(), l.std(ddof=1)
+        l = np.log(np.maximum(train, DIST.min())); mu, sd = l.mean(), l.std(ddof=1)
     cdf = np.array([.5 * (1 + math.erf((math.log(max(e, 1)) - mu) / sd / math.sqrt(2))) for e in EDGE]); cdf[0] = 0
     w = np.diff(cdf) + 1e-5
     return w / w.sum()
@@ -76,6 +76,7 @@ def on_rings(p, w, uniform=0.1):
 
 
 def score(p, find):
+    if not np.isfinite(p).all(): raise ValueError("map contains non-finite values")
     r, c = cell(find); v = p[r, c]; n = (p > v).sum() + ((p == v).sum() - 1) / 2
     return dict(R=float(1 - 2 * n / p.size), km2=float(n * CELL ** 2 / 1e6), ll=float(np.log(max(v, 1e-12))))
 
