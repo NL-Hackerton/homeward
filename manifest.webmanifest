@@ -1,0 +1,1 @@
+{ "name": "Homeward", "short_name": "Homeward", "start_url": "./", "display": "standalone", "background_color": "#14211f", "theme_color": "#14211f", "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
