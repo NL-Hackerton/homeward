@@ -282,6 +282,14 @@ export class SearchMap {
     for (const a of list) this.pin(`team${a.team}`, toLngLat(this.origin, a.segment.row, a.segment.col), "pin pin-team", `Team ${a.team + 1}`);
   }
 
+  /** Practice squares of 1 km, given by their top-left cell. */
+  showSquares(corners: number[]) {
+    this.set("focus", collect(corners.map((c) => ({
+      type: "Feature", properties: {},
+      geometry: outline(this.origin, Array.from({ length: 100 }, (_, i) => c + Math.floor(i / 10) * N + (i % 10))),
+    }))));
+  }
+
   focus(segment: Segment | null) {
     this.set("focus", segment ? collect([{ type: "Feature", properties: {}, geometry: outline(this.origin, segment.cells) }]) : EMPTY);
     if (segment) {

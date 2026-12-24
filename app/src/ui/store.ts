@@ -24,6 +24,7 @@ export const report = signal<Report>({ text: "", category: "unknown", age: null,
 export const reading = signal<Reading | null>(null);
 export const point = signal<LngLat | null>(null);
 export const phase = signal<"report" | "loading" | "search" | "practice">("report");
+export const practising = signal(false);
 export const progress = signal({ share: 0, bytes: 0 });
 export const area = signal<AreaInfo | null>(null);
 export const result = signal<Result | null>(null);
@@ -161,12 +162,12 @@ export async function begin() {
     area.value = info;
     useTime.value = report.value.lastSeen !== null;
     await refresh();
-    phase.value = "search";
+    phase.value = practising.value ? "practice" : "search";
     clock.value = { step: 0, playing: !matchMedia("(prefers-reduced-motion: reduce)").matches };
     if (!clock.value.playing) clock.value = { step: result.value!.walkers.steps, playing: false };
   } catch (e) {
     fail(e);
-    phase.value = "report";
+    phase.value = practising.value ? "practice" : "report";
   }
 }
 
@@ -182,8 +183,8 @@ export async function refresh() {
     chosen.value = null;
     why.value = null;
     map.focus(null);
-    show();
-    await replan();
+    if (!practising.value) show();
+    if (!practising.value) await replan();
   } finally {
     busy.value = false;
   }
@@ -293,6 +294,7 @@ export async function undo(id: string) {
 }
 
 export function restart() {
+  practising.value = false;
   phase.value = "report";
   for (const s of [result, area, why, chosen, draft, picking, error]) s.value = null;
   plan.value = [];

@@ -59,7 +59,7 @@ export function ReportStep() {
         </div>
       </fieldset>
       <button type="submit" class="primary" disabled={!s.point.value || s.busy.value || !s.engineReady.value}>Map the search</button>
-      <button type="button" class="link" disabled={!s.engineReady.value} onClick={() => (s.phase.value = "practice")}>Practise on real past searches</button>
+      <button type="button" class="link" disabled={!s.engineReady.value} onClick={() => { s.practising.value = true; s.phase.value = "practice"; }}>Practise on real past searches</button>
     </form>
   );
 }

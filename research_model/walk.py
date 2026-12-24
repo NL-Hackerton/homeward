@@ -9,6 +9,7 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 DIRS = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]  # row, column; clockwise from north
 STEP = torch.tensor([math.hypot(*d) for d in DIRS])
@@ -71,32 +72,32 @@ class Walk(nn.Module):
         """log-score of moving in direction d for each type: (K, B, 8, N, N)"""
         return torch.einsum("kf,bdfij->kbdij", self.move, mv)
 
-    def forward(self, mv, rest, start=None, trace=None):
+    def forward(self, mv, rest, start=None):
         B, _, _, N, _ = mv.shape
         K, dev = self.types, mv.device
         if start is None:
             start = torch.zeros(B, N, N, device=dev)
             start[:, N // 2 - 1:N // 2 + 1, N // 2 - 1:N // 2 + 1] = 0.25
-        turn = self.turn[:, self.angle]  # K, from, to
-        score = self.policy(mv)
-        # probability of leaving in direction `to` having arrived in direction `from`
-        logits = score[:, :, None] + turn[:, None, :, :, None, None]
-        pi = torch.softmax(logits, 3)  # K, B, from, to, N, N
-        h = torch.einsum("kg,bgij->kbij", self.rest, rest)
+        turn = torch.exp(self.turn[:, self.angle])  # K, from, to
+        score = torch.exp(self.policy(mv))  # K, B, to, N, N
+        # chance of leaving in direction `to` after arriving in direction `from` is score[to] * turn[from, to] * norm[from]
+        norm = 1 / torch.einsum("kft,kbtij->kbfij", turn, score)
+        h = self.rest0[:, None, None, None] + torch.einsum("kg,bgij->kbij", self.rest, rest)
         w = torch.softmax(self.mix, 0)
         p = w[:, None, None, None, None] * start[None, :, None].expand(K, B, 8, N, N) / 8
         done = torch.zeros(K, B, N, N, device=dev)
         inner = torch.zeros(N, N, device=dev); inner[1:-1, 1:-1] = 1
-        for t in range(self.steps):
-            stop = torch.sigmoid(self.rest0[:, None, None, None] + h + self.rest_t[:, None, None, None] * (t / self.steps * 4))
-            if t < 2:
-                stop = stop * 0
-            q = p * stop[:, :, None]
-            done = done + q.sum(2)
-            p = p - q
-            out = torch.einsum("kbfij,kbftij->kbtij", p, pi)
-            p = torch.stack([torch.roll(out[:, :, d], DIRS[d], (-2, -1)) for d in range(8)], 2) * inner
-            if trace is not None:
-                trace.append((done.sum(0) + p.sum((0, 2))).detach())
+
+        def advance(p, done, turn, score, norm, h, rest_t, first, last):
+            for t in range(first, last):
+                stop = torch.sigmoid(h + rest_t[:, None, None, None] * (t / self.steps * 4)) if t >= 2 else torch.zeros_like(h)
+                done = done + p.sum(2) * stop
+                out = score * torch.einsum("kft,kbfij->kbtij", turn, p * (1 - stop[:, :, None]) * norm)
+                p = torch.stack([torch.roll(out[:, :, d], DIRS[d], (-2, -1)) for d in range(8)], 2) * inner
+            return p, done
+
+        for first in range(0, self.steps, 15):  # recompute activations per block to keep memory small
+            args = (p, done, turn, score, norm, h, self.rest_t, first, min(first + 15, self.steps))
+            p, done = checkpoint(advance, *args, use_reentrant=False) if torch.is_grad_enabled() else advance(*args)
         done = done + p.sum(2)
         return done.sum(0)  # B, N, N

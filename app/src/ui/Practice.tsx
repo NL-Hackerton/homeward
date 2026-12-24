@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import type { LngLat } from "../engine/grid";
-import { CELL, HALF, LAT_SCALE, lngScale, toCell, toLngLat } from "../engine/grid";
+import { LAT_SCALE, lngScale, N, toCell } from "../engine/grid";
 import cases from "./practice.json";
 import * as s from "./store";
 
@@ -8,10 +8,19 @@ const PICKS = 5;
 type Case = { id: number; from: LngLat; find: LngLat };
 type Score = { you: boolean; homeward: number; rings: number; km: number };
 
+/** Top-left cell of the 1 km square that holds a point. */
+function squareOf(from: LngLat, p: LngLat): number | null {
+  const cell = toCell(from, p);
+  if (!cell) return null;
+  const row = Math.floor((cell.row - 3) / 10) * 10 + 3;
+  const col = Math.floor((cell.col - 3) / 10) * 10 + 3;
+  return row < 0 || col < 0 || row + 10 > N || col + 10 > N ? null : row * N + col;
+}
+
 /** Try to find someone in five 1 km squares, then see how both maps would have done. Coordinates only, from published data. */
 export function Practice() {
   const [current, setCurrent] = useState<Case | null>(null);
-  const [picks, setPicks] = useState<LngLat[]>([]);
+  const [picks, setPicks] = useState<number[]>([]);
   const [score, setScore] = useState<Score | null>(null);
   const [tally, setTally] = useState({ played: 0, you: 0, homeward: 0, rings: 0 });
 
@@ -19,24 +28,20 @@ export function Practice() {
     setCurrent(c);
     setPicks([]);
     setScore(null);
-    s.map.unpin("pick");
+    s.map.showSquares([]);
     s.map.pin("find", null, "", "");
+    s.map.showProbability(null);
     await s.practiceQuery(c.from);
     if (s.error.value) return;
-    s.phase.value = "practice";
-    s.map.showProbability(null);
-    s.map.showTeams([], []);
     s.map.walkers.clear();
-    const chosen: LngLat[] = [];
+    let chosen: number[] = [];
     s.map.onTap = (p) => {
-      const cell = toCell(c.from, p);
-      if (!cell || chosen.length >= PICKS) return;
-      // snap to a 1 km square that starts at the planning point
-      const at = toLngLat(c.from, Math.floor(cell.row / 10) * 10 + 4.5, Math.floor(cell.col / 10) * 10 + 4.5);
-      if (chosen.some((q) => Math.abs(q.lat - at.lat) < 1e-6 && Math.abs(q.lng - at.lng) < 1e-6)) return;
-      chosen.push(at);
-      s.map.pin(`pick${chosen.length}`, at, "pin pin-pick", `${chosen.length}`);
-      setPicks([...chosen]);
+      const corner = squareOf(c.from, p);
+      if (corner === null) return;
+      if (chosen.includes(corner)) chosen = chosen.filter((q) => q !== corner);
+      else if (chosen.length < PICKS) chosen = [...chosen, corner];
+      s.map.showSquares(chosen);
+      setPicks(chosen);
     };
   };
 
@@ -45,12 +50,7 @@ export function Practice() {
     const r = await s.replay(c.find);
     const dx = (c.find.lng - c.from.lng) * lngScale(c.from.lat);
     const dy = (c.find.lat - c.from.lat) * LAT_SCALE;
-    const square = (p: LngLat) => {
-      const q = toCell(c.from, p)!;
-      return `${Math.floor(q.row / 10)}/${Math.floor(q.col / 10)}`;
-    };
-    const target = `${Math.floor(Math.floor((HALF - dy) / CELL) / 10)}/${Math.floor(Math.floor((dx + HALF) / CELL) / 10)}`;
-    const you = picks.some((p) => square(p) === target);
+    const you = picks.includes(squareOf(c.from, c.find)!);
     setScore({ you, homeward: r.homeward, rings: r.rings, km: Math.hypot(dx, dy) / 1000 });
     setTally((t) => ({ played: t.played + 1, you: t.you + +you, homeward: t.homeward + +(r.homeward <= PICKS), rings: t.rings + +(r.rings <= PICKS) }));
     s.map.pin("find", c.find, "pin pin-find", "Found here");
@@ -60,16 +60,15 @@ export function Practice() {
   };
 
   const leave = () => {
-    s.map.unpin("pick");
+    s.map.showSquares([]);
     s.map.pin("find", null, "", "");
     s.map.onTap = s.tapped;
     s.restart();
   };
   const next = () => open(cases[(cases.findIndex((c) => c.id === current?.id) + 1) % cases.length]);
 
-  if (s.phase.value === "loading") return null;
   return (
-    <div class="stack">
+    <div class="stack" hidden={s.phase.value === "loading"}>
       <div>
         <h1>Beat the map</h1>
         <p class="lead">{cases.length} real searches for lost hikers that the model never learned from. Choose {PICKS} squares of 1 km&sup2; to search, then see where the person was found.</p>
@@ -77,7 +76,7 @@ export function Practice() {
       {!current && <button type="button" class="primary" onClick={() => open(cases[0])}>Start the first search</button>}
       {current && !score && (
         <>
-          <p>The hiker was last known at the marked point. Tap the map to place your squares. <b>{PICKS - picks.length} left.</b></p>
+          <p>The hiker was last known at the marked point. Tap the map to place your squares, tap again to remove one. <b>{PICKS - picks.length} left.</b></p>
           <div class="row">
             <button type="button" class="primary" disabled={picks.length < PICKS} onClick={reveal}>Show where they were found</button>
             <button type="button" onClick={() => open(current)} disabled={!picks.length}>Clear squares</button>

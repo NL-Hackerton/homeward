@@ -29,6 +29,7 @@ h3 { font-size: 16px; margin: 20px 0 4px; }
 p { margin: 0; }
 .lead { color: var(--muted); margin-top: 6px; text-wrap: pretty; }
 .hint { color: var(--muted); font-size: 14px; }
+[hidden] { display: none !important; }
 .stack { display: grid; gap: 14px; }
 section.stack { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 4px; }
 
@@ -107,7 +108,6 @@ blockquote { margin: 0; padding-left: 10px; border-left: 3px solid var(--line); 
 .pin-find { background: #1d6b36; }
 .pin-team { background: var(--night); color: #fff; }
 .pin-clue { background: #0b5a7e; color: #fff; }
-.pin-pick { background: #fff; }
 
 .about { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; border: 0; border-radius: 10px; padding: 24px; color: var(--ink); background: var(--raised); }
 .about::backdrop { background: rgb(10 17 16 / 0.6); }

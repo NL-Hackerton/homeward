@@ -46,7 +46,7 @@ function App() {
           {phase === "report" && <ReportStep />}
           {phase === "loading" && <Loading />}
           {phase === "search" && <SearchStep />}
-          <div hidden={phase !== "practice" && !(phase === "loading" && s.report.value.text === "")}>{(phase === "practice" || phase === "loading") && <Practice />}</div>
+          {s.practising.value && <Practice />}
         </aside>
         <div class="stage">
           <div ref={map} class="map" role="region" aria-label="Search map" />
