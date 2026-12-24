@@ -5,7 +5,7 @@ yosemite  YOSAR missing persons 2000-2010 (CC BY-NC-SA 4.0), evaluation only, ne
 northeast Hashimoto et al. 2022 supplement (CC BY 4.0), incidents not already in the Arizona file, evaluation only
 Only coordinates, category and a coordinate uncertainty are kept. Names, ages and narratives are not read.
 """
-import csv, json, math, os, urllib.parse, urllib.request
+import csv, hashlib, io, json, math, os, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.abspath(__file__))
 B = "https://services5.arcgis.com/ZY2TU3F6m1lSbSrn/arcgis/rest/services/YOSAR_MissingPersonData_v1/FeatureServer"
 
@@ -19,8 +19,11 @@ def km(a, b, c, d):
     return math.hypot((d - b) * 111.32 * math.cos(math.radians(a)), (c - a) * 110.574)
 
 
+os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+arizona = urllib.request.urlopen("https://raw.githubusercontent.com/ctwardy/mapscore/4775cfbbeca5d430531d5e51d6adecf6d08d879c/case_in/input_unsorted.csv", timeout=60).read()
+assert hashlib.sha1(arizona).hexdigest() == "ee9f94ff5b1dcde68386898bead755513768eb0c", "the Arizona case file has changed"
 rows, drop = [], []
-for r in csv.DictReader(open(os.path.join(ROOT, "data/az.csv"))):
+for r in csv.DictReader(io.StringIO(arizona.decode())):
     v = [float(r[k]) for k in ("IPP Lat", "IPP Lon", "Find Lat", "Find Lot")]
     rows.append(("arizona", r["SubjectCategory"].strip() or "unknown", *v, ""))
 ipp = {}

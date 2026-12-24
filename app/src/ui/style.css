@@ -71,6 +71,7 @@ legend { font-family: "Barlow Condensed", Barlow, sans-serif; font-weight: 600; 
 .facts { display: grid; gap: 4px; }
 .notice, .problem { padding: 10px 12px; border-radius: var(--radius); background: #e3ebe9; }
 .notice.good { background: var(--good); }
+.proof { margin: 10px 0 0; font-size: 15px; }
 .problem { background: var(--bad); }
 .pinned { position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 8px rgb(19 33 31 / 0.18); }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 8px 0 4px; font-size: 14px; }
@@ -118,6 +119,7 @@ blockquote { margin: 0; padding-left: 10px; border-left: 3px solid var(--line); 
 
 .pin { padding: 3px 9px; border-radius: 5px; font: 600 13px/1.35 Barlow, sans-serif; white-space: nowrap; background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); }
 .pin::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: inherit; rotate: 45deg; z-index: -1; }
+.pin::before { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 46px; margin-left: -1px; background: inherit; }
 .pin-origin, .pin-find { background: var(--signal); color: #fff; }
 .pin-find { background: #1d6b36; }
 .pin-team { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--night); color: var(--night); font: 600 15px/1 Barlow, sans-serif; box-shadow: 0 1px 4px rgb(0 0 0 / 0.6); }

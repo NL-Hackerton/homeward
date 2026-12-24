@@ -1,0 +1,134 @@
+{
+ "all": {
+  "searches": 226,
+  "homeward_better": 145,
+  "rings": {
+   "R": 0.8845,
+   "log_likelihood": -8.6295,
+   "area_km2_median": 8.62,
+   "area_km2_mean": 37.85
+  },
+  "static": {
+   "R": 0.918,
+   "log_likelihood": -8.427,
+   "area_km2_median": 7.04,
+   "area_km2_mean": 26.86
+  },
+  "walk": {
+   "R": 0.9083,
+   "log_likelihood": -8.4009,
+   "area_km2_median": 6.03,
+   "area_km2_mean": 30.06
+  },
+  "homeward": {
+   "R": 0.9214,
+   "log_likelihood": -8.3467,
+   "area_km2_median": 5.79,
+   "area_km2_mean": 25.74
+  },
+  "gain_over_rings": 0.283,
+  "gain_interval_95": [
+   0.214,
+   0.398
+  ]
+ },
+ "yosemite": {
+  "searches": 204,
+  "homeward_better": 133,
+  "rings": {
+   "R": 0.8807,
+   "log_likelihood": -8.6065,
+   "area_km2_median": 8.62,
+   "area_km2_mean": 39.09
+  },
+  "static": {
+   "R": 0.916,
+   "log_likelihood": -8.3942,
+   "area_km2_median": 7.04,
+   "area_km2_mean": 27.52
+  },
+  "walk": {
+   "R": 0.9059,
+   "log_likelihood": -8.3643,
+   "area_km2_median": 6.0,
+   "area_km2_mean": 30.85
+  },
+  "homeward": {
+   "R": 0.9198,
+   "log_likelihood": -8.3072,
+   "area_km2_median": 5.63,
+   "area_km2_mean": 26.27
+  },
+  "gain_over_rings": 0.299,
+  "gain_interval_95": [
+   0.228,
+   0.423
+  ]
+ },
+ "elsewhere": {
+  "searches": 22,
+  "homeward_better": 12,
+  "rings": {
+   "R": 0.9197,
+   "log_likelihood": -8.8427,
+   "area_km2_median": 7.71,
+   "area_km2_mean": 26.32
+  },
+  "static": {
+   "R": 0.9368,
+   "log_likelihood": -8.7311,
+   "area_km2_median": 7.71,
+   "area_km2_mean": 20.71
+  },
+  "walk": {
+   "R": 0.9307,
+   "log_likelihood": -8.7406,
+   "area_km2_median": 7.89,
+   "area_km2_mean": 22.69
+  },
+  "homeward": {
+   "R": 0.9362,
+   "log_likelihood": -8.7122,
+   "area_km2_median": 7.46,
+   "area_km2_mean": 20.9
+  },
+  "gain_over_rings": 0.131,
+  "gain_interval_95": [
+   -0.077,
+   0.407
+  ]
+ },
+ "yosemite_hikers": {
+  "searches": 124,
+  "homeward_better": 80,
+  "rings": {
+   "R": 0.8479,
+   "log_likelihood": -8.899,
+   "area_km2_median": 8.62,
+   "area_km2_mean": 49.84
+  },
+  "static": {
+   "R": 0.8998,
+   "log_likelihood": -8.6664,
+   "area_km2_median": 8.58,
+   "area_km2_mean": 32.84
+  },
+  "walk": {
+   "R": 0.8872,
+   "log_likelihood": -8.6214,
+   "area_km2_median": 6.79,
+   "area_km2_mean": 36.95
+  },
+  "homeward": {
+   "R": 0.9037,
+   "log_likelihood": -8.5663,
+   "area_km2_median": 7.26,
+   "area_km2_mean": 31.57
+  },
+  "gain_over_rings": 0.333,
+  "gain_interval_95": [
+   0.227,
+   0.474
+  ]
+ }
+}

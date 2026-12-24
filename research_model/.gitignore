@@ -5,3 +5,5 @@ data/
 __pycache__/
 *.pt
 *.log
+results/*_final.json
+export/

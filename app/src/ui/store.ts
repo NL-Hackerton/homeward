@@ -4,6 +4,7 @@ import { Engine } from "../engine/client";
 import { CELL, type LngLat, N, toCell, toLngLat, wrapLng } from "../engine/grid";
 import { type Assignment, type Category, type Setting, sweepRoute } from "../engine/search";
 import { findCoordinates, looksNumeric } from "../engine/coordinates";
+import { isDark } from "../engine/sun";
 import type { AreaInfo, Clue, Result, Search, Why } from "../engine/worker";
 import type { loadReader, Reading } from "../engine/reader";
 import { SearchMap } from "./map";
@@ -21,7 +22,7 @@ export type Entry = {
 };
 /** `source` is the map feature or tapped point the message is about, before it is shaped for its meaning. */
 export type Draft = Omit<Entry, "id" | "at"> & { reading: Reading; source: number[]; tapped: boolean };
-export type Example = { label: string; text: string; at: LngLat; category: Category };
+export type Example = { label: string; text: string; at: LngLat; category: Category; setting?: Setting };
 
 const BLANK: Report = { text: "", category: "unknown", age: null, lastSeen: null, place: "", condition: "", clothing: "" };
 export const report = signal<Report>(BLANK);
@@ -39,6 +40,8 @@ export const useTime = signal(false);
 export const setting = signal<Setting>("mountain");
 const TEAMS = { count: 3, people: 4, hours: 3, night: false };
 export const teams = signal(TEAMS);
+/** Whether it is dark at the last seen point now; sets where the light switch starts. */
+export const dark = signal(false);
 export const plan = signal<Assignment[]>([]);
 export const chosen = signal<number | null>(null);
 export const why = signal<Why | null>(null);
@@ -137,7 +140,11 @@ export async function readReport(text: string) {
   }
 }
 
-export function setPoint(p: LngLat, name = "") {
+/** An example can carry the setting its report describes. Elsewhere it is read from the map. */
+let given: Setting | undefined;
+
+export function setPoint(p: LngLat, name = "", as?: Setting) {
+  given = as;
   point.value = p;
   pointName.value = name;
   map.setOrigin(p);
@@ -273,7 +280,9 @@ export async function begin() {
     area.value = info;
     loaded = point.value;
     if (!keep) {
-      setting.value = info.setting;
+      setting.value = given ?? info.setting;
+      dark.value = isDark(point.value, new Date());
+      teams.value = { ...teams.value, night: dark.value };
       useTime.value = report.value.lastSeen !== null;
     }
     await refresh();

@@ -6,7 +6,7 @@ from evaluate import KEYS, N, PUBLISHED, Static, combine, on_rings, radial
 from walk import MOVE, REST, Walk, features
 ROOT = os.path.dirname(os.path.abspath(__file__))
 name, grid_id = sys.argv[1], int(sys.argv[2])
-args = json.load(open(os.path.join(ROOT, f"result_{name}_final.json")))["args"]
+args = json.load(open(os.path.join(ROOT, "results", f"result_{name}_final.json")))["args"]
 state = torch.load(os.path.join(ROOT, f"model_{name}.pt"), map_location="cpu")
 walk, static = Walk(args["types"], args["steps"]), Static(len(REST))
 walk.load_state_dict(state["walk"]); static.load_state_dict(state["static"])

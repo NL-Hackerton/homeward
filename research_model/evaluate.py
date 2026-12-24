@@ -169,7 +169,8 @@ def main():
         print("==", s, len({r["cluster"] for r in rows if r["set"] == s}), "blocks", len(R := [r for r in rows if r["set"] == s])); summary(R, names)
         H = [r for r in R if r["cat"] == "Hiker"]
         if len(H) < len(R): print("-- hikers", len(H)); summary(H, names)
-    json.dump(dict(args=vars(A), rows=rows), open(os.path.join(ROOT, f"result_{A.name}{'_final' if A.final else ''}.json"), "w"))
+    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
+    json.dump(dict(args=vars(A), rows=rows), open(os.path.join(ROOT, "results", f"result_{A.name}{'_final' if A.final else ''}.json"), "w"))
 
 
 if __name__ == "__main__":

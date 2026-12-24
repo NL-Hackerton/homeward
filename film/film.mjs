@@ -100,9 +100,19 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
 
   s = new Shot(p, "offline");
   await s.click(button(p, "Download GPX"));
-  await s.roll(0.6);
+  await s.roll(0.5);
   await s.click(button(p, "Download handover"));
-  await until(s, "offline", 0.8);
+  await s.settle(() => document.body.innerText.includes("saved on this device"), 180000);
+  await s.roll(0.8);
+  await context.setOffline(true);
+  await s.roll(0.5);
+  const crew = p.getByLabel("Teams", { exact: true });
+  await s.click(crew);
+  await crew.fill("6");
+  await crew.press("Enter");
+  await s.settle(() => document.querySelectorAll(".teams button.team").length > 3);
+  await until(s, "offline", 1.2);
+  await context.setOffline(false);
 
   if (wanted("hook")) {
     await button(p, "Start a new search").click();
@@ -111,7 +121,7 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
     await p.waitForFunction(() => document.querySelector("#place").value.length > 0);
     await button(p, "Map the search").click();
     await p.waitForFunction(ready, null, { timeout: 60000 });
-    await p.addStyleTag({ content: "main{grid-template-columns:0 1fr!important} aside,.timeline,#film-cursor,.maplibregl-ctrl-top-right,.pin-team{display:none!important}" });
+    await p.addStyleTag({ content: "main{grid-template-columns:1fr!important} aside,.timeline,#film-cursor,.maplibregl-ctrl-top-right,.pin-team{display:none!important}" });
     await p.locator('input[name="view"]').nth(1).evaluate((e) => e.click());
     await p.waitForTimeout(2500);
     await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 50));
@@ -131,11 +141,12 @@ if (wanted("world")) {
     const p = await app();
     await p.locator("#place").fill(at);
     await button(p, "Find").click();
-    await p.waitForTimeout(900);
+    await p.getByText("Marked at").waitFor();
+    await p.waitForFunction(() => [...document.querySelectorAll("button")].some((b) => b.textContent === "Map the search" && !b.disabled), null, { timeout: 90000 }).catch(async (e) => { throw new Error(await p.locator("aside").innerText(), { cause: e }); });
     await button(p, "Map the search").click();
     await p.waitForFunction(ready, null, { timeout: 60000 });
     await p.waitForTimeout(3600);
-    await p.addStyleTag({ content: "main{grid-template-columns:0 1fr!important} aside,.timeline,.maplibregl-ctrl-top-right,.pin{display:none!important} #where-name{position:fixed;left:56px;bottom:48px;font:600 44px 'Barlow Condensed';color:#fff;text-shadow:0 2px 12px #000}" });
+    await p.addStyleTag({ content: "main{grid-template-columns:1fr!important} aside,.timeline,.maplibregl-ctrl-top-right,.pin{display:none!important} #where-name{position:fixed;left:56px;bottom:48px;font:600 44px 'Barlow Condensed';color:#fff;text-shadow:0 2px 12px #000}" });
     await p.evaluate((n) => { const e = document.createElement("div"); e.id = "where-name"; e.textContent = n; document.body.append(e); }, name);
     await p.waitForTimeout(700);
     await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 50));

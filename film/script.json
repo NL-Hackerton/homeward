@@ -15,7 +15,7 @@
     },
     {
       "id": "walk",
-      "say": "Homeward reads the real ground: trails, streams, slopes, for twenty five kilometres around. Then it works out every way a person could have walked, and where they would come to rest. It gives each team the ground that matters most."
+      "say": "Homeward reads the real ground: trails, streams, slopes, for twenty five kilometres around. Then it follows how lost people tend to walk, and where they come to rest. Each team gets an area it can reach and search."
     },
     {
       "id": "why",
@@ -23,7 +23,7 @@
     },
     {
       "id": "field",
-      "say": "Then the radio starts. Marcy Brook, searched twice, nothing. The map goes dark there, and the probability moves. Footprints at Indian Falls. Now only the walks that pass there count, and the teams move with them."
+      "say": "Then the radio starts. Marcy Brook, searched twice, nothing. The map goes dark there, and the probability moves. Footprints at Indian Falls. Now walks that pass there count most, and the teams move with them."
     },
     {
       "id": "offline",
@@ -35,11 +35,11 @@
     },
     {
       "id": "result",
-      "say": "Then we opened a test it had never seen: two hundred and twenty six real searches. With circles, the typical person is found after eight point six square kilometres. With Homeward, five point eight. About a third less ground."
+      "say": "Then we opened a test it had never seen: two hundred and twenty six real searches. Searching the most likely ground first, circles reach the typical find after eight point six square kilometres. Homeward, after five point eight."
     },
     {
       "id": "world",
-      "say": "It runs anywhere on Earth with a map. You can test yourself against real past searches."
+      "say": "It runs wherever there is map data. And you can test yourself against real past searches."
     },
     {
       "id": "end",

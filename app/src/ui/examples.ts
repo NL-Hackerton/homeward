@@ -11,7 +11,7 @@ export const EXAMPLES: Example[] = [
     text: "\uc5b4\uba38\ub2c8\uac00 \uc624\ud6c4 2\uc2dc\ucbe4 \uc815\ub989\ub3d9 \uc9d1\uc5d0\uc11c \ub098\uac00\uc2e0 \ub4a4 \uc548 \ub3cc\uc544\uc624\uc168\uc5b4\uc694. 78\uc138\uc774\uace0 \uce58\ub9e4\uac00 \uc788\uc73c\uc138\uc694. \ubcf4\ub77c\uc0c9 \uc870\ub07c\uc5d0 \uac80\uc740 \ubc14\uc9c0\ub97c \uc785\uc73c\uc168\uace0 \ud608\uc555\uc57d\uc744 \ub4dc\uc154\uc57c \ud574\uc694.",
   },
   {
-    label: "Child, Blue Mountains", category: "child", at: { lat: -33.7278, lng: 150.3119 },
+    label: "Child, Blue Mountains", category: "child", setting: "mountain", at: { lat: -33.7278, lng: 150.3119 },
     text: "8 year old girl missing from the picnic area near Echo Point, last seen about 40 minutes ago. Pink hoodie, white sneakers. She was playing with her cousins and wandered off.",
   },
   {

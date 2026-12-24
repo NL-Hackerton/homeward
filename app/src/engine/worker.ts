@@ -194,16 +194,17 @@ async function load(at: LngLat): Promise<AreaInfo> {
 
   const mid = (N / 2) * N + N / 2;
   let built = 0, ways = 0, relief = 0, n = 0, low = Infinity, high = -Infinity;
+  // people walk from a doorstep, so the kilometre around it decides whether this is a town
+  for (let r = N / 2 - 10; r < N / 2 + 10; r++) for (let c = N / 2 - 10; c < N / 2 + 10; c++) built += grid.layers.built[r * N + c] / 400;
   for (let r = N / 2 - 30; r < N / 2 + 30; r++) for (let c = N / 2 - 30; c < N / 2 + 30; c++) {
     const i = r * N + c;
-    built += grid.layers.built[i];
     ways += terrain.way[i];
     relief += terrain.slope[i];
     low = Math.min(low, grid.dem[i]);
     high = Math.max(high, grid.dem[i]);
     n++;
   }
-  const setting: Setting = built / n > 0.3 ? "urban" : relief / n > 0.16 ? "mountain" : "flat";
+  const setting: Setting = built > 0.5 ? "urban" : relief / n > 0.16 ? "mountain" : "flat";
   return {
     dem: grid.dem,
     places: grid.places.map(({ name, kind }) => ({ name, kind })),

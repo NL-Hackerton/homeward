@@ -2,6 +2,16 @@
 
 Written 2026-12-24, before any score on the Yosemite or north-east incidents was computed.
 
+| Step | Time (KST) |
+|---|---|
+| Plan committed | 16:23 |
+| Selection rule committed | 17:59 |
+| Corrections after code review committed | 18:33 |
+| Configuration chosen and committed | 21:41 |
+| Test run started / result file written | 21:43 / 21:53 |
+
+The work was done in a private repository. Its commits were copied here with their original dates, without internal planning notes.
+
 ## Data
 
 - Train: Arizona incidents from the MapScore case file. 131 rows, minus duplicates and cases found outside the 25.6 km map, leaves 100.

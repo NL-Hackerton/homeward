@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import { APP } from "./rig.mjs";
 
 const browser = await chromium.launch({ headless: true, channel: "chromium", args: ["--mute-audio", "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const p = await browser.newPage({ viewport: { width: 1350, height: 900 }, deviceScaleFactor: 1.5, serviceWorkers: "block" });
+const p = await browser.newPage({ viewport: { width: 1350, height: 900 }, deviceScaleFactor: 1.5, locale: "en-US" });
 p.on("dialog", (d) => d.accept());
 const button = (name) => p.getByRole("button", { name }).first();
 const save = (name) => p.screenshot({ path: `../docs/images/${name}.jpg`, type: "jpeg", quality: 88 });
@@ -34,6 +34,7 @@ for (const message of ["Team 2 finished Marcy Brook twice, nothing found", "foot
   await p.locator('[aria-label="Check the message"]').waitFor({ state: "detached" });
   await p.waitForFunction(() => document.querySelector(".notice[role=status]")?.textContent.startsWith("Map updated"), null, { timeout: 120000 });
 }
+await p.waitForFunction(() => document.body.innerText.includes("saved on this device"), null, { timeout: 120000 });
 await p.waitForTimeout(6000);
 await save("field");
 await browser.close();

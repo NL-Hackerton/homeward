@@ -89,7 +89,7 @@ export function Practice() {
     <div class="stack" hidden={s.phase.value === "loading"}>
       <div>
         <h1 tabIndex={-1}>Beat the map</h1>
-        <p class="lead">{cases.length} real searches for lost hikers that the model never learned from. Choose {PICKS} squares of 1 km&sup2; to search, then see where the person was found.</p>
+        <p class="lead">{cases.length} real searches for lost hikers that the model never learned from. Choose {PICKS} squares of 1 km&sup2; to search, then see where the person was found. They come in order of distance, nearest first.</p>
       </div>
       {failed && <p class="problem">This area did not load. <button type="button" class="link" onClick={() => open(failed)}>Try again</button></p>}
       {!current && !failed && <button type="button" class="primary" onClick={() => open(cases[0])}>Start the first search</button>}

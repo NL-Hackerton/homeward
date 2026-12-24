@@ -246,7 +246,7 @@ export class SearchMap {
       el.style.background = colour;
       el.setAttribute("aria-label", `Team ${label}`);
     }
-    this.markers.set(id, new maplibregl.Marker({ element: el, anchor: colour ? "center" : "bottom", subpixelPositioning: true }).setLngLat([p.lng, p.lat]).addTo(this.map));
+    this.markers.set(id, new maplibregl.Marker({ element: el, anchor: colour ? "center" : "bottom", offset: colour ? [0, 0] : [0, -46], subpixelPositioning: true }).setLngLat([p.lng, p.lat]).addTo(this.map));
   }
 
   unpin(prefix: string) {

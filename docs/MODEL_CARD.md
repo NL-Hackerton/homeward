@@ -15,16 +15,16 @@ Predicts where on a 25.6 km map a missing person on foot is likely to be found. 
 
 **Primary measure:** log-likelihood gain over rings **+0.283, 95 % interval 0.214 to 0.398**. The interval resamples 71 squares of 5 km, because incidents close together share terrain. By the plan this makes Homeward the default map in the app.
 
-| Group | Searches | Gain over rings (95 % interval) | R, rings to Homeward |
-|---|---|---|---|
-| All | 226 | +0.283 (0.214 to 0.398) | 0.885 to 0.921 |
-| Yosemite | 204 | +0.299 (0.228 to 0.423) | 0.881 to 0.920 |
-| North-east (21) and Washington State (1) | 22 | +0.131 (-0.077 to 0.407) | 0.920 to 0.936 |
-| Hikers in Yosemite | 124 | +0.333 (0.227 to 0.474) | 0.848 to 0.904 |
+In plain words: on average (geometric mean) the find location got 1.33 times the probability that rings gave it, 95 % interval 1.24 to 1.49.
+
+| Group | Searches | Gain over rings (95 % interval) | R, rings to Homeward | Median area, km² | Homeward better in |
+|---|---|---|---|---|---|
+| All | 226 | +0.283 (0.214 to 0.398) | 0.885 to 0.921 | 8.6 to 5.8 | 145 |
+| Yosemite | 204 | +0.299 (0.228 to 0.423) | 0.881 to 0.920 | 8.6 to 5.6 | 133 |
+| North-east (21) and Washington State (1) | 22 | +0.131 (-0.077 to 0.407) | 0.920 to 0.936 | 7.7 to 7.5 | 12 |
+| Hikers in Yosemite | 124 | +0.333 (0.227 to 0.474) | 0.848 to 0.904 | 8.6 to 7.3 | 80 |
 
 For the 22 searches outside Yosemite alone, the interval includes zero: they do not show a reliable gain by themselves.
-
-Homeward gave the find location a higher probability than rings in 145 of 226 searches. In the other 81, rings were better.
 
 Descriptive figures computed after the test, not part of the plan: teams searching from the most to the least likely ground would have reached 45 % of people within the first 5 km² (rings: 38 %) and 59 % within 10 km² (rings: 54 %).
 
@@ -45,6 +45,15 @@ Descriptive figures computed after the test, not part of the plan: teams searchi
 The walk moves probability over 256 x 256 cells of 100 m and 8 headings for 180 steps. All steps are differentiable, so the loss at the find location trains the policy directly. The final map is the geometric mean of the walk and the static map, put back on the published ring distances.
 
 What it learned, in words: about three quarters of walkers keep their direction, follow trails and roads, drift towards streams and low ground and avoid climbing. About a quarter wander, turn more easily and stay off roads. People come to rest in woods, on trails and at junctions more than elsewhere. These are patterns that fit 100 searches, not proven causes.
+
+## Differences between the app and the test
+
+The test scored the terrain map alone. These parts of the app were not part of it:
+
+- **Time limit.** With a last seen time, the app hides ground that could not have been reached yet. The limit is cautious, and it can be switched off.
+- **Distances for each group.** The test used the published hiker distances for all cases. The app uses those of the chosen group and terrain.
+- **Clues and searched ground.** They follow probability rules and are covered by unit tests, not by real searches.
+- **Drawn walkers.** The 16,000 walkers come from the learned walk and are then redrawn to match the final map. "Walkers ended here" therefore also reflects the static ground model and the published distances.
 
 ## Data
 
@@ -67,7 +76,8 @@ Terrain comes from AWS Terrain Tiles, everything else from OpenStreetMap through
 ## Repeat it
 
 ```sh
-cd research_model
+cd research_model                  # evaluate.py needs an NVIDIA GPU
+pip install -r requirements.txt
 python prepare_incidents.py        # downloads and joins the incident tables
 python fetch_incidents.py          # downloads the map tiles and builds the grids
 sh cv.sh                           # five configurations inside Arizona
@@ -75,5 +85,7 @@ python select_model.py             # applies the written rule
 python evaluate.py --final --name k2_long --types 2 --epochs 12 --l2 1.0
 python export_model.py k2_long 2   # weights for the app
 ```
+
+`evaluate.py` writes to `results/`. The five Arizona runs and the totals of the final test (`final_summary.json`) are in the repository; scores of single Yosemite searches are not, because of the licence of that data.
 
 `app/test/walk.test.ts` checks that the browser gives the same final map as the evaluated model.
