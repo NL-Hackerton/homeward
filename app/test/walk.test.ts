@@ -1,0 +1,52 @@
+import { expect, test } from "bun:test";
+import { gunzipSync } from "bun";
+import { AREAS, type Grid, type Layer, LINES, N } from "../src/engine/grid";
+import { onRings, radial } from "../src/engine/search";
+import { Policy, prepare, walk } from "../src/engine/walk";
+import meta from "./fixtures/walk.json";
+
+const M = N * N;
+const raw = gunzipSync(new Uint8Array(await Bun.file(new URL("./fixtures/walk.bin.gz", import.meta.url)).arrayBuffer()));
+const height = new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + M * 2));
+const layers = Object.fromEntries(meta.layers.map((k, i) => [k, Float32Array.from(raw.subarray(M * 2 + i * M, M * 2 + (i + 1) * M), (v) => v / 16)])) as Record<Layer, Float32Array>;
+const at = raw.byteOffset + M * 2 + meta.layers.length * M;
+const expected = new Float32Array(raw.buffer.slice(at, at + M * 4));
+const grid: Grid = { origin: { lat: meta.origin[0], lng: meta.origin[1] }, dem: Float32Array.from(height, (v) => v / 4), layers, places: [], missingTiles: 0 };
+const terrain = prepare(grid);
+const policies = meta.weights.mix.map((_, k) => new Policy(terrain, meta.weights, k));
+const start = new Float32Array(M);
+for (const r of [127, 128]) for (const c of [127, 128]) start[r * N + c] = 0.25;
+const total = (p: Float32Array) => p.reduce((a, b) => a + b, 0);
+const square = (row: number, col: number) => {
+  const mask = new Uint8Array(M);
+  for (let r = row - 1; r <= row + 1; r++) for (let c = col - 1; c <= col + 1; c++) mask[r * N + c] = 1;
+  return mask;
+};
+
+test("the browser walk matches the training code", () => {
+  expect([...LINES, ...AREAS] as string[]).toEqual(meta.layers);
+  const got = walk(policies, meta.weights.steps, { start });
+  let apart = 0;
+  for (let i = 0; i < M; i++) apart += Math.abs(got[i] - expected[i]);
+  expect(apart / 2).toBeLessThan(1e-3); // total variation distance
+});
+
+test("walks through a clue are a subset of all walks, and certain clues change nothing", () => {
+  const all = walk(policies, 60, { start });
+  const some = walk(policies, 60, { start, via: [square(120, 128)] });
+  expect(total(some)).toBeGreaterThan(0);
+  expect(total(some)).toBeLessThan(total(all));
+  expect(some.every((v, i) => v <= all[i] + 1e-6)).toBe(true);
+  expect(total(walk(policies, 60, { start, via: [square(127, 127)] }))).toBeCloseTo(total(all), 4);
+});
+
+test("a time limit keeps every walk within reach", () => {
+  const p = walk(policies, 60, { start, maxSteps: 10 });
+  expect(p.every((v, i) => v === 0 || Math.max(Math.abs(((i / N) | 0) - 127.5), Math.abs((i % N) - 127.5)) < 11)).toBe(true);
+});
+
+test("the published distance distribution survives the terrain model", () => {
+  const w = radial([0.7, 1.9, 3.6, 11.3]);
+  const within = (p: Float32Array, km: number) => p.reduce((s, v, i) => s + (Math.hypot(((i / N) | 0) - 127.5, (i % N) - 127.5) * 0.1 <= km ? v : 0), 0);
+  for (const km of [1, 2, 4, 8]) expect(within(onRings(expected, w), km)).toBeCloseTo(within(onRings(null, w), km), 1);
+});

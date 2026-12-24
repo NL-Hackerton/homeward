@@ -93,9 +93,11 @@ export function restFeatures(t: Terrain, i: number, out: Float64Array) {
 /** Everything about one walker type that does not change during a walk. */
 export class Policy {
   readonly score = new Float32Array(M * 8); // exp of the move score, per cell and direction
-  readonly restScore = new Float32Array(M);
+  /** exp(-(resting score)) per cell; the step-dependent part is one factor per step. */
+  readonly restOdds = new Float32Array(M);
+  /** 1 / (sum of move weights) per cell and arrival heading. */
+  readonly norm = new Float32Array(M * 8);
   readonly turn = new Float32Array(64); // exp of the turn score, [from * 8 + to]
-  readonly rest0: number;
   readonly restT: number;
   readonly share: number;
 
@@ -115,17 +117,22 @@ export class Policy {
       restFeatures(t, i, r);
       let s = 0;
       for (let q = 0; q < r.length; q++) s += w.rest[k][q] * r[q];
-      this.restScore[i] = s;
+      this.restOdds[i] = Math.exp(-(w.rest0[k] + s));
     }
     for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) this.turn[a * 8 + b] = Math.exp(w.turn[k][Math.min((a - b + 8) % 8, (b - a + 8) % 8)]);
-    this.rest0 = w.rest0[k];
+    for (let i = 0; i < M; i++) for (let a = 0; a < 8; a++) {
+      let z = 0;
+      for (let d = 0; d < 8; d++) z += this.score[i * 8 + d] * this.turn[a * 8 + d];
+      this.norm[i * 8 + a] = 1 / z;
+    }
     this.restT = w.rest_t[k];
     const top = Math.max(...w.mix);
     this.share = Math.exp(w.mix[k] - top) / w.mix.reduce((s, m) => s + Math.exp(m - top), 0);
   }
 
-  stop(i: number, step: number, steps: number): number {
-    return step < 2 ? 0 : 1 / (1 + Math.exp(-(this.rest0 + this.restScore[i] + this.restT * ((step / steps) * 4))));
+  /** Factor on the resting odds at a step. Nobody rests in the first two steps. */
+  hold(step: number, steps: number): number {
+    return step < 2 ? Infinity : Math.exp(-this.restT * ((step / steps) * 4));
   }
 }
 
@@ -145,8 +152,9 @@ export function walk(policies: Policy[], steps: number, input: WalkInput): Float
   const via = input.via ?? [];
   const limit = Math.min(steps, input.maxSteps ?? steps);
   const result = new Float32Array(M);
-  const inflow = new Float32Array(8);
+  const inflow = new Float64Array(8);
   for (const pol of policies) {
+    const { score, turn, norm, restOdds } = pol;
     let states = via.concat([new Uint8Array(0)]).map(() => new Float32Array(M * 8));
     let next = states.map(() => new Float32Array(M * 8));
     let r0 = N, r1 = -1, c0 = N, c1 = -1;
@@ -160,31 +168,33 @@ export function walk(policies: Policy[], steps: number, input: WalkInput): Float
     const last = via.length;
     for (let t = 0; t < limit; t++) {
       for (const n of next) for (let y = Math.max(0, r0 - 1); y <= Math.min(N - 1, r1 + 1); y++) n.fill(0, (y * N + Math.max(0, c0 - 1)) * 8, (y * N + Math.min(N - 1, c1 + 1) + 1) * 8);
+      const hold = pol.hold(t, steps);
       for (let s = 0; s <= last; s++) {
         const p = states[s];
+        const own = next[s];
+        const clue = s < last ? via[s] : null;
         for (let y = r0; y <= r1; y++) for (let x = c0; x <= c1; x++) {
           const i = y * N + x, b = i * 8;
-          let any = 0;
-          for (let d = 0; d < 8; d++) any += inflow[d] = p[b + d];
-          if (any < 1e-12) continue;
-          const stay = pol.stop(i, t, steps);
-          if (s === last) result[i] += any * stay;
+          const any = p[b] + p[b + 1] + p[b + 2] + p[b + 3] + p[b + 4] + p[b + 5] + p[b + 6] + p[b + 7];
+          if (any < 1e-11) continue;
+          const stay = 1 / (1 + restOdds[i] * hold);
+          if (clue === null) result[i] += any * stay;
           const go = 1 - stay;
-          for (let from = 0; from < 8; from++) {
-            const m = inflow[from] * go;
-            if (m === 0) continue;
-            const a = from * 8;
-            let z = 0;
-            for (let d = 0; d < 8; d++) z += pol.score[b + d] * pol.turn[a + d];
-            const q = m / z;
-            for (let d = 0; d < 8; d++) {
+          for (let from = 0; from < 8; from++) inflow[from] = p[b + from] * go * norm[b + from];
+          const edge = y < 2 || x < 2 || y >= N - 2 || x >= N - 2;
+          for (let d = 0; d < 8; d++) {
+            if (edge) {
               const ny = y + DIRS[d][0], nx = x + DIRS[d][1];
               if (ny < 1 || nx < 1 || ny >= N - 1 || nx >= N - 1) continue;
-              const j = i + OFFSET[d];
-              let stage = s;
-              while (stage < last && via[stage][j]) stage++;
-              next[stage][j * 8 + d] += q * pol.score[b + d] * pol.turn[a + d];
             }
+            const m = score[b + d] * (inflow[0] * turn[d] + inflow[1] * turn[8 + d] + inflow[2] * turn[16 + d] + inflow[3] * turn[24 + d]
+              + inflow[4] * turn[32 + d] + inflow[5] * turn[40 + d] + inflow[6] * turn[48 + d] + inflow[7] * turn[56 + d]);
+            const j = i + OFFSET[d];
+            if (clue !== null && clue[j]) {
+              let stage = s + 1;
+              while (stage < last && via[stage][j]) stage++;
+              next[stage][j * 8 + d] += m;
+            } else own[j * 8 + d] += m;
           }
         }
       }
@@ -225,10 +235,9 @@ export function sampleWalks(policies: Policy[], steps: number, start: Float32Arr
     for (; t <= steps; t++) {
       path[base + t * 2] = ((i / N) | 0) + jr;
       path[base + t * 2 + 1] = (i % N) + jc;
-      if (t === steps || random() < pol.stop(i, t, steps)) break;
-      let z = 0;
-      for (let d = 0; d < 8; d++) z += w[d] = pol.score[i * 8 + d] * pol.turn[from * 8 + d];
-      let v = random() * z;
+      if (t === steps || random() < 1 / (1 + pol.restOdds[i] * pol.hold(t, steps))) break;
+      for (let d = 0; d < 8; d++) w[d] = pol.score[i * 8 + d] * pol.turn[from * 8 + d];
+      let v = random() / pol.norm[i * 8 + from];
       let d = 0;
       while (d < 7 && (v -= w[d]) > 0) d++;
       const j = i + OFFSET[d];

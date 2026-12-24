@@ -12,6 +12,7 @@ export type Search = { id: string; cells: number[]; pod: number };
 export type Query = { category: Category; hours: number | null; clues: Clue[]; searches: Search[] };
 
 export type AreaInfo = {
+  dem: Float32Array;
   places: { name: string; kind: string }[];
   setting: Setting;
   missingTiles: number;
@@ -155,6 +156,7 @@ async function load(at: LngLat): Promise<AreaInfo> {
   }
   const setting: Setting = built / n > 0.3 ? "urban" : relief / n > 0.16 ? "mountain" : "flat";
   return {
+    dem: grid.dem,
     places: grid.places.map(({ name, kind }) => ({ name, kind })),
     setting, missingTiles, wayShare: ways / n, low, high,
     onWater: grid.layers.water[mid] > 0.5,

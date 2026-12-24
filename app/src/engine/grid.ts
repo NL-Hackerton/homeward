@@ -89,42 +89,57 @@ function kindOf(layer: string, p: Record<string, unknown>): Layer | null {
   return null;
 }
 
-/** Marks every 25 m pixel a segment passes through. */
-function drawLine(px: Uint8Array, x0: number, y0: number, x1: number, y1: number, visit?: (i: number) => void) {
-  const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
-  if (Math.max(x0, x1) < 0 || Math.max(y0, y1) < 0 || Math.min(x0, x1) >= SIZE || Math.min(y0, y1) >= SIZE) return;
+/** Sets every 25 m pixel on a segment. End points are truncated to whole pixels first, as in the training code. */
+function drawLine(px: Uint8Array, ax: number, ay: number, bx: number, by: number, value: number, visit?: (i: number) => void) {
+  if (Math.max(ax, bx) < 0 || Math.max(ay, by) < 0 || Math.min(ax, bx) >= SIZE || Math.min(ay, by) >= SIZE) return;
+  const x0 = Math.trunc(ax), y0 = Math.trunc(ay);
+  const dx = Math.trunc(bx) - x0, dy = Math.trunc(by) - y0;
+  const steps = Math.max(1, Math.abs(dx), Math.abs(dy));
   for (let s = 0; s <= steps; s++) {
-    const x = Math.floor(x0 + ((x1 - x0) * s) / steps);
-    const y = Math.floor(y0 + ((y1 - y0) * s) / steps);
+    const x = Math.round(x0 + (dx * s) / steps);
+    const y = Math.round(y0 + (dy * s) / steps);
     if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) continue;
-    px[y * SIZE + x] = 1;
+    px[y * SIZE + x] = value;
     visit?.((y >> 2) * N + (x >> 2));
   }
 }
 
-/** Even-odd scanline fill of a polygon with holes. */
-function fill(px: Uint8Array, rings: number[][][]) {
+/** Fills one ring including its outline. Holes are drawn afterwards with value 0. */
+function fillRing(px: Uint8Array, r: number[][], value: number) {
   let lo = Infinity;
   let hi = -Infinity;
-  for (const r of rings) for (const p of r) {
+  for (const p of r) {
     lo = Math.min(lo, p[1]);
     hi = Math.max(hi, p[1]);
   }
   for (let y = Math.max(0, Math.floor(lo)); y <= Math.min(SIZE - 1, Math.floor(hi)); y++) {
-    const c = y + 0.5;
     const xs: number[] = [];
-    for (const r of rings) for (let i = 0; i < r.length; i++) {
+    for (let i = 0; i < r.length; i++) {
       const a = r[i];
       const b = r[(i + 1) % r.length];
-      if (a[1] <= c !== b[1] <= c) xs.push(a[0] + ((c - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
+      if (a[1] <= y + 0.5 !== b[1] <= y + 0.5) xs.push(a[0] + ((y + 0.5 - a[1]) / (b[1] - a[1])) * (b[0] - a[0]));
     }
     xs.sort((a, b) => a - b);
     for (let i = 0; i + 1 < xs.length; i += 2) {
       const from = Math.max(0, Math.ceil(xs[i] - 0.5));
       const to = Math.min(SIZE - 1, Math.floor(xs[i + 1] - 0.5));
-      if (to >= from) px.fill(1, y * SIZE + from, y * SIZE + to + 1);
+      if (to >= from) px.fill(value, y * SIZE + from, y * SIZE + to + 1);
     }
   }
+  for (let i = 0; i < r.length; i++) {
+    const b = r[(i + 1) % r.length];
+    drawLine(px, r[i][0], r[i][1], b[0], b[1], value);
+  }
+}
+
+/** Twice the signed area; tiles store holes with the opposite sign to outer rings. */
+function signedArea(r: number[][]): number {
+  let sum = 0;
+  for (let i = 0; i < r.length; i++) {
+    const b = r[(i + 1) % r.length];
+    sum += r[i][0] * b[1] - b[0] * r[i][1];
+  }
+  return sum;
 }
 
 export class Rasteriser {
@@ -169,9 +184,10 @@ export class Rasteriser {
           for (const r of rings) for (const [x, y] of r) if (x >= 0 && y >= 0 && x < SIZE && y < SIZE) visit?.((Math.floor(y) >> 2) * N + (Math.floor(x) >> 2));
         } else if (f.type === 2) {
           const px = kind ? this.px[kind] : SCRATCH;
-          for (const r of rings) for (let k = 0; k + 1 < r.length; k++) drawLine(px, r[k][0], r[k][1], r[k + 1][0], r[k + 1][1], visit);
+          for (const r of rings) for (let k = 0; k + 1 < r.length; k++) drawLine(px, r[k][0], r[k][1], r[k + 1][0], r[k + 1][1], 1, visit);
         } else if (kind) {
-          fill(this.px[kind], rings);
+          const outer = Math.sign(signedArea(rings[0]));
+          for (const r of rings) fillRing(this.px[kind], r, Math.sign(signedArea(r)) === outer ? 1 : 0);
         }
       }
     }
