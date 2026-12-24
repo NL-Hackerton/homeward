@@ -12,7 +12,7 @@ import type { AreaInfo, Clue, Result, Search, Why } from "../engine/worker";
 import type { loadReader, Reading } from "../engine/reader";
 import { SearchMap } from "./map";
 
-export type Report = { text: string; category: Category; age: number | null; lastSeen: Date | null; place: string; condition: string; clothing: string };
+export type Report = { text: string; category: Category; age: number | null; lastSeen: Date | null; place: string; condition: string; clothing: string; heading: string };
 export type Entry = {
   id: string;
   text: string;
@@ -27,7 +27,7 @@ export type Entry = {
 export type Draft = Omit<Entry, "id" | "at"> & { reading: Reading; source: number[]; tapped: boolean };
 export type Example = { label: string; text: string; at: LngLat; category: Category; setting?: Setting };
 
-const BLANK: Report = { text: "", category: "unknown", age: null, lastSeen: null, place: "", condition: "", clothing: "" };
+const BLANK: Report = { text: "", category: "unknown", age: null, lastSeen: null, place: "", condition: "", clothing: "", heading: "" };
 export const report = signal<Report>(BLANK);
 export const reading = signal<Reading | null>(null);
 export const point = signal<LngLat | null>(null);
@@ -138,7 +138,7 @@ export async function readReport(text: string) {
       map.flyTo(at, 13.2, 45);
     }
     readSeen = r.lastSeen && fromScene(r.lastSeen, zone.value);
-    report.value = { text, category: r.category, age: r.age, lastSeen: readSeen, place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM") };
+    report.value = { text, category: r.category, age: r.age, lastSeen: readSeen, place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM"), heading: join("HEADING") };
   } catch (e) {
     fail(e);
   } finally {

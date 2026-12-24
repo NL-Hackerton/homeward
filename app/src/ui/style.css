@@ -68,7 +68,6 @@ legend { font-family: "Barlow Condensed", Barlow, sans-serif; font-weight: 600; 
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 36px; padding: 0 12px; border-color: #82938f; border-radius: 99px; font-weight: 500; font-size: 15px; }
-.facts { display: grid; gap: 4px; }
 .notice, .problem { padding: 10px 12px; border-radius: var(--radius); background: #e3ebe9; }
 .notice.good { background: var(--good); }
 .proof { margin: 10px 0 0; font-size: 15px; }

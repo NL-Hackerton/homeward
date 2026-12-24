@@ -67,7 +67,15 @@ export function ReportStep() {
         <label class="field"><span>Time zone there</span>
           <select value={s.zone.value} onChange={(e) => s.setZone(e.currentTarget.value)}>{[...new Set([s.zone.value, ...ZONES])].map((z) => <option key={z} value={z}>{z.replaceAll("_", " ")}</option>)}</select>
         </label>
-        {(r.clothing || r.condition) && <p class="facts">{r.clothing && <span><b>Wearing or carrying</b> {r.clothing}</span>}{r.condition && <span><b>Condition</b> {r.condition}</span>}</p>}
+        {read && (
+          <>
+            <label class="field"><span>Wearing or carrying</span><input value={r.clothing} onInput={(e) => set({ clothing: e.currentTarget.value })} /></label>
+            <label class="field"><span>Health and condition</span><input value={r.condition} onInput={(e) => set({ condition: e.currentTarget.value })} /></label>
+            <label class="field"><span>Heading or destination</span><input value={r.heading} onInput={(e) => set({ heading: e.currentTarget.value })} />
+              {r.heading && <span class="hint">Kept for the handover. The map does not use a plan, because plans change. If someone saw them on the way, add it under Field reports.</span>}
+            </label>
+          </>
+        )}
         <div class="field">
           <label for="place">Last seen at</label>
           <div class="join">
