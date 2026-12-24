@@ -1,7 +1,8 @@
 /** Owns the terrain grid and every heavy computation, off the main thread. */
 import { CELL, type Grid, type LngLat, N, Rasteriser, sampleDem, tilesFor, toCell, Z_DEM, Z_VECTOR } from "./grid";
-import { applySearches, areaBefore, assign, type Assignment, type Category, combine, type Conditions, distanceQuantiles, onRings, radial, type Segment, segments, type Setting, travelTimes } from "./search";
-import { Policy, prepare, sampleWalks, staticMap, type Terrain, walk, type WalkWeights } from "./walk";
+import { CLUE_LIMIT } from "./limits";
+import { applySearches, areaBefore, assign, type Assignment, believe, type Category, combine, type Conditions, distanceQuantiles, onRings, radial, type Segment, segments, type Setting, travelTimes } from "./search";
+import { markBits, Policy, prepare, sampleWalks, staticMap, type Terrain, walk, type WalkWeights } from "./walk";
 
 const M = N * N;
 const CACHE = "homeward-tiles";
@@ -10,7 +11,7 @@ const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium";
 /** The person passed at least one of these cells. */
 export type Clue = { id: string; cells: number[]; trust: number };
 export type Search = { id: string; cells: number[]; pod: number };
-export type Query = { category: Category; hours: number | null; clues: Clue[]; searches: Search[] };
+export type Query = { category: Category; setting: Setting; hours: number | null; clues: Clue[]; searches: Search[] };
 
 export type AreaInfo = {
   dem: Float32Array;
@@ -28,7 +29,7 @@ export type Result = {
   rings: Float32Array;
   /** Share of the probability that searches so far have ruled out. */
   cleared: number;
-  /** False when no modelled walk passes all clues, so the clues could not be used together. */
+  /** False when no modelled walk passes all clues, so at least one of them has to be wrong. */
   cluesFit: boolean;
   segments: Segment[];
   /** Published 25, 50, 75 and 95 % distances in km. */
@@ -65,15 +66,22 @@ let planet: string | null = null;
 const SPEED: Record<Category, number> = { hiker: 3.5, hunter: 3.5, despondent: 3, unknown: 3.5, autism: 3, dementia: 2.5, child: 2.5 }; // km/h upper pace, assumption
 const DISPLAY = 16000;
 
+/** Vector tile addresses contain a build date. Stored tiles must stay usable after the next build, so the key leaves it out. */
+export const tileKey = (url: string) => url.replace(/\/planet\/[^/]+\//, "/planet/any/");
+
 async function tile(url: string, store: Cache | null): Promise<ArrayBuffer | null> {
-  const hit = await store?.match(url);
+  const key = tileKey(url);
+  const hit = await store?.match(key);
   if (hit) return hit.arrayBuffer();
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(url);
-      if (res.status === 204 || res.status === 404) return new ArrayBuffer(0);
+      if (res.status === 204 || res.status === 404) {
+        await store?.put(key, new Response(new ArrayBuffer(0)));
+        return new ArrayBuffer(0);
+      }
       if (res.ok) {
-        await store?.put(url, res.clone());
+        await store?.put(key, res.clone());
         return await res.arrayBuffer();
       }
     } catch {
@@ -203,18 +211,19 @@ function normalise(p: Float32Array): number {
   return total;
 }
 
-let setting: Setting = "mountain";
-
 function query(q: Query): Result {
   const t0 = performance.now();
   const start = new Float32Array(M);
   for (const r of [N / 2 - 1, N / 2]) for (const c of [N / 2 - 1, N / 2]) start[r * N + c] = 0.25;
-  const { km, borrowed } = distanceQuantiles(q.category, setting);
+  const { km, borrowed } = distanceQuantiles(q.category, q.setting);
   const reachKm = q.hours === null ? null : Math.max(0.5, q.hours * SPEED[q.category]);
   const maxSteps = reachKm === null ? weights.steps : Math.max(3, Math.ceil((reachKm * 1000) / 115));
 
   const w = radial(km);
-  const walked = walk(policies, weights.steps, { start, maxSteps });
+  const clues = q.clues.slice(-CLUE_LIMIT);
+  const marks = clues.map((c) => around(c.cells));
+  const ends = walk(policies, weights.steps, { start, maxSteps, marks });
+  const walked = ends[0].map((_, i) => ends.reduce((sum, e) => sum + e[i], 0));
   const rings = onRings(null, w);
   const learned = combine(walked, stillMap, w);
   const base = new Float32Array(M);
@@ -226,19 +235,8 @@ function query(q: Query): Result {
   normalise(rings);
   normalise(base);
 
-  // The distance statistics act on where a walk ends, so a clue is applied to whole walks and then to their ends.
-  let belief = base;
-  let cluesFit = true;
-  if (q.clues.length) {
-    const joint = walk(policies, weights.steps, { start, maxSteps, via: q.clues.map((c) => around(c.cells)) });
-    for (let i = 0; i < M; i++) joint[i] = walked[i] > 0 ? (joint[i] / walked[i]) * base[i] : 0;
-    cluesFit = normalise(joint) > 1e-9;
-    if (cluesFit) {
-      const trust = q.clues.reduce((t, c) => t * c.trust, 1);
-      belief = joint.map((v, i) => trust * v + (1 - trust) * base[i]);
-    }
-  }
-  const { map, cleared } = applySearches(belief, q.searches);
+  const belief = believe(base, ends, clues.map((c) => c.trust));
+  const { map, cleared } = applySearches(belief.map, q.searches);
 
   // Display walks are drawn from the policy, then re-drawn in proportion to the final map so that they show the same belief.
   const steps = Math.min(weights.steps, maxSteps);
@@ -249,15 +247,21 @@ function query(q: Query): Result {
   };
   const raw = sampleWalks(policies, weights.steps, start, DISPLAY * 2, random);
   const stride = (weights.steps + 1) * 2;
-  const vias = q.clues.map((c) => around(c.cells));
+  const bits = markBits(marks);
+  const missed = new Float32Array(M).fill(1);
+  for (const search of q.searches) for (const i of search.cells) missed[i] *= 1 - search.pod;
   const chance = new Float64Array(DISPLAY * 2);
   let sum = 0;
   for (let n = 0; n < chance.length; n++) {
     const e = Math.min(raw.stop[n], steps);
-    const end = Math.round(raw.path[n * stride + e * 2]) * N + Math.round(raw.path[n * stride + e * 2 + 1]);
-    let stage = 0;
-    for (let s = 0; s <= e && stage < vias.length; s++) if (vias[stage][Math.round(raw.path[n * stride + s * 2]) * N + Math.round(raw.path[n * stride + s * 2 + 1])]) stage++;
-    chance[n] = (stage === vias.length ? 1 : 0.02) * (map[end] / (walked[end] + 1e-9));
+    let end = 0;
+    let passed = 0;
+    for (let s = 0; s <= e; s++) {
+      end = Math.round(raw.path[n * stride + s * 2]) * N + Math.round(raw.path[n * stride + s * 2 + 1]);
+      passed |= bits[end];
+    }
+    const fit = belief.sets.reduce((f, k) => f + ((passed & k.bits) === k.bits ? k.weight / k.chance : 0), 0);
+    chance[n] = (fit * missed[end] * base[end]) / (walked[end] + 1e-9);
     sum += chance[n];
   }
   const path = new Float32Array(DISPLAY * (steps + 1) * 2);
@@ -271,7 +275,7 @@ function query(q: Query): Result {
   }
 
   last = {
-    homeward: map, rings: applySearches(rings, q.searches).map, cleared, cluesFit,
+    homeward: map, rings: applySearches(rings, q.searches).map, cleared, cluesFit: belief.allFit,
     segments: segments(map, grid), quantiles: km, borrowed, reachKm,
     walkers: { path, stop, count: DISPLAY, steps }, ms: performance.now() - t0,
   };
@@ -360,11 +364,8 @@ async function handle(m: Request): Promise<Reply[keyof Reply]> {
       still = m.still;
       blend = m.blend;
       return null;
-    case "load": {
-      const info = await load(m.origin);
-      setting = info.setting;
-      return info;
-    }
+    case "load":
+      return load(m.origin);
     case "save":
       return save();
     case "query":

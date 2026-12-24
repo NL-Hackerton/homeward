@@ -19,6 +19,8 @@ yy, xx = (N / 2 - np.arange(N) - .5) * CELL, (np.arange(N) + .5 - N / 2) * CELL
 DIST = np.maximum(np.hypot(xx[None], yy[:, None]), 38.0)
 EDGE = np.concatenate([[0], np.geomspace(150, 18200, 40)])
 BIN = np.clip(np.digitize(DIST, EDGE) - 1, 0, len(EDGE) - 2)
+# share of each distance ring that lies on the square map; rings beyond the map edge are only partly on it
+INSIDE = np.minimum(1, np.bincount(BIN.ravel(), minlength=len(EDGE) - 1) * CELL ** 2 / (math.pi * np.diff(EDGE ** 2)))
 # 25/50/75/95 % distances in km, hikers (Koester 2008 as printed in Sava et al. 2015, table 1)
 PUBLISHED = {"arizona": (1.0, 2.0, 4.0, 11.9), "yosemite": (0.7, 1.9, 3.6, 11.3), "northeast": (0.7, 1.9, 3.6, 11.3)}
 
@@ -32,7 +34,8 @@ def load(sets, dev):
     return items
 
 
-def clusters(items):
+def areas(items):
+    """Groups incidents whose 25.6 km maps overlap, directly or through others."""
     n = len(items); par = list(range(n))
     def root(i):
         while par[i] != i: i = par[i]
@@ -40,16 +43,23 @@ def clusters(items):
     for i in range(n):
         for j in range(i):
             a, b = items[i]["ipp"], items[j]["ipp"]
-            if max(abs(a[1] - b[1]) * 111.32 * math.cos(math.radians(a[0])), abs(a[0] - b[0]) * 110.574) < 12.8: par[root(i)] = root(j)
+            kx = 111.32 * math.cos(math.radians(min(abs(a[0]), abs(b[0]))))
+            if abs(a[1] - b[1]) * kx < 25.7 and abs(a[0] - b[0]) * 110.574 < 25.7: par[root(i)] = root(j)
     return [root(i) for i in range(n)]
 
 
 def folds(items, k):
     g = {}
-    for i, r in enumerate(clusters(items)): g.setdefault(r, []).append(i)
+    for i, r in enumerate(areas(items)): g.setdefault(r, []).append(i)
     out = [[] for _ in range(k)]
     for v in sorted(g.values(), key=lambda v: (-len(v), v[0])): min(out, key=len).extend(v)
     return out, len(g)
+
+
+def block(item, km=5.0):
+    """Fixed 5 km square that holds the planning point; the unit that is resampled for intervals."""
+    la, lo = item["ipp"]; row = math.floor(la * 110.574 / km)
+    return f"{item['set']}/{row}/{math.floor(lo * 111.32 * math.cos(math.radians((row + .5) * km / 110.574)) / km)}"
 
 
 def cell(find):
@@ -63,7 +73,7 @@ def radial(quart=None, train=None):
     else:
         l = np.log(np.maximum(train, DIST.min())); mu, sd = l.mean(), l.std(ddof=1)
     cdf = np.array([.5 * (1 + math.erf((math.log(max(e, 1)) - mu) / sd / math.sqrt(2))) for e in EDGE]); cdf[0] = 0
-    w = np.diff(cdf) + 1e-5
+    w = (np.diff(cdf) + 1e-5) * INSIDE  # only the part of a ring that is on the map
     return w / w.sum()
 
 
@@ -73,6 +83,11 @@ def on_rings(p, w, uniform=0.1):
     inside = np.where(m[BIN] > 1e-12, p / np.maximum(m[BIN], 1e-12), 1 / c[BIN])
     out = w[BIN] * ((1 - uniform) * inside + uniform / c[BIN])
     return out / out.sum()
+
+
+def combine(a, b, w):
+    """Geometric mean of two maps, put back on the distance distribution they share."""
+    return on_rings(np.sqrt(a * b), w, uniform=0)
 
 
 def score(p, find):
@@ -113,10 +128,11 @@ def train(items, idx, make, A, dev):
 
 def summary(rows, names, base="ring"):
     rs = np.random.RandomState(0); cl = np.array([r["cluster"] for r in rows]); u = np.unique(cl)
+    if len(u) < 10: print("  fewer than 10 blocks: no interval", flush=True)
     draws = [np.concatenate([np.flatnonzero(cl == c) for c in rs.choice(u, len(u))]) for _ in range(3000)]
     for n in names:
         v = {q: np.array([r[n][q] for r in rows]) for q in ("R", "ll", "km2")}; d = {q: v[q] - np.array([r[base][q] for r in rows]) for q in v}
-        ci = lambda q: np.round(np.quantile([d[q][s].mean() for s in draws], [.025, .975]), 3).tolist()
+        ci = lambda q: np.round(np.quantile([d[q][s].mean() for s in draws], [.025, .975]), 3).tolist() if len(u) >= 10 else None
         print(f"{n:8s} R {v['R'].mean():.3f}  area km2 median {np.median(v['km2']):.1f} mean {v['km2'].mean():.1f}  ll {v['ll'].mean():.3f}"
               + ("" if n == base else f" | vs {base}: dR {d['R'].mean():+.3f} {ci('R')} dll {d['ll'].mean():+.3f} {ci('ll')} wins {(d['ll'] > 0).sum()}/{len(rows)}"), flush=True)
 
@@ -125,31 +141,32 @@ def main():
     a = argparse.ArgumentParser()
     for k, v in dict(types=2, steps=180, epochs=6, lr=.12, l2=.5, dist=.3, folds=5, batch=8, seed=0, name="walk").items(): a.add_argument("--" + k, type=type(v), default=v)
     a.add_argument("--final", action="store_true"); a.add_argument("--static", action="store_true"); A = a.parse_args(); dev = "cuda"
-    items = load(["arizona"], dev); d = np.array([np.hypot(*i["find"]) for i in items]); cl = clusters(items); rows = []; t0 = time.time()
+    items = load(["arizona"], dev); d = np.array([np.hypot(*i["find"]) for i in items]); rows = []; t0 = time.time()
     with torch.no_grad(): nrest = features(items[0]["g"])[1].shape[1]
     mk = {"static": lambda: Static(nrest)}
     if not A.static: mk["walk"] = lambda: Walk(A.types, A.steps)
-    def run(models, its, w, cl):
-        for j, it in enumerate(its):
-            r = dict(id=it["id"], set=it["set"], cat=it["cat"], cluster=cl[j], d=float(np.hypot(*it["find"])), ring=score(on_rings(np.ones((N, N)), w[it["set"]]), it["find"])); ps = {}
+    def run(models, its, w):
+        for it in its:
+            r = dict(id=it["id"], set=it["set"], cat=it["cat"], cluster=block(it), d=float(np.hypot(*it["find"])), ring=score(on_rings(np.ones((N, N)), w[it["set"]]), it["find"])); ps = {}
             for n, m in models.items():
                 with torch.no_grad(): p = m(*features(it["g"]))[0].double().cpu().numpy()
                 ps[n] = on_rings(p, w[it["set"]]); r[n] = score(ps[n], it["find"])
-            if len(ps) == 2: g = np.sqrt(ps["static"] * ps["walk"]); r["both"] = score(g / g.sum(), it["find"])
+            if len(ps) == 2: r["both"] = score(combine(ps["static"], ps["walk"], w[it["set"]]), it["find"])
             rows.append(r)
     if A.final:
         models = {n: train(items, range(len(items)), f, A, dev)[0] for n, f in mk.items()}
         torch.save({n: m.state_dict() for n, m in models.items()}, os.path.join(ROOT, f"model_{A.name}.pt"))
-        test = load(["yosemite", "northeast"], dev); run(models, test, {k: radial(quart=v) for k, v in PUBLISHED.items()}, clusters(test))
+        test = load(["yosemite", "northeast"], dev); run(models, test, {k: radial(quart=v) for k, v in PUBLISHED.items()})
     else:
         fs, ng = folds(items, A.folds); print(len(items), "incidents,", ng, "separate areas", [len(f) for f in fs], flush=True)
         for te in fs:
             tr = [i for i in range(len(items)) if i not in te]; models = {}; msg = []
             for n, f in mk.items(): models[n], l = train(items, tr, f, A, dev); msg.append(f"{n} train {l:.3f}")
-            run(models, [items[i] for i in te], {"arizona": radial(train=d[tr])}, [cl[i] for i in te]); print(msg, f"{time.time()-t0:.0f}s", flush=True)
+            run(models, [items[i] for i in te], {"arizona": radial(train=d[tr])}); print(msg, f"{time.time()-t0:.0f}s", flush=True)
     names = [n for n in ("ring", "static", "walk", "both") if n in rows[0]]
+    if A.final: print("== PRIMARY: all test incidents", len(rows)); summary(rows, names)
     for s in sorted({r["set"] for r in rows}):
-        print("==", s, len(R := [r for r in rows if r["set"] == s])); summary(R, names)
+        print("==", s, len({r["cluster"] for r in rows if r["set"] == s}), "blocks", len(R := [r for r in rows if r["set"] == s])); summary(R, names)
         H = [r for r in R if r["cat"] == "Hiker"]
         if len(H) < len(R): print("-- hikers", len(H)); summary(H, names)
     json.dump(dict(args=vars(A), rows=rows), open(os.path.join(ROOT, f"result_{A.name}{'_final' if A.final else ''}.json"), "w"))

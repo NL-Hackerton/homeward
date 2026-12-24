@@ -1,10 +1,10 @@
 import type { LngLat } from "../engine/grid";
-import { toLngLat } from "../engine/grid";
+import { toLngLat, wrapLng } from "../engine/grid";
 import { sweepRoute } from "../engine/search";
-import { log, plan, point, report, result, teams, useTime, hoursMissing } from "./store";
+import { hoursMissing, log, plan, point, report, result, setting, teams, useTime } from "./store";
 
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-export const formatPoint = (p: LngLat) => `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`;
+export const formatPoint = (p: LngLat) => `${p.lat.toFixed(5)}, ${wrapLng(p.lng).toFixed(5)}`;
 
 export function download(name: string, type: string, body: string) {
   const url = URL.createObjectURL(new Blob([body], { type }));
@@ -16,7 +16,7 @@ export function download(name: string, type: string, body: string) {
 /** One GPX track per team, readable by phones and handheld GPS units. */
 export function gpx(only?: number): string {
   const tracks = plan.value.filter((a) => only === undefined || a.team === only).map((a) => {
-    const points = sweepRoute(a.segment, point.value!).map((p) => `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lng.toFixed(6)}"/>`).join("");
+    const points = sweepRoute(a.segment, point.value!).map((p) => `<trkpt lat="${p.lat.toFixed(6)}" lon="${wrapLng(p.lng).toFixed(6)}"/>`).join("");
     return `<trk><name>Team ${a.team + 1}</name><desc>${(a.segment.cells.length / 100).toFixed(2)} km2, chance of detection ${Math.round(a.pod * 100)}%</desc><trkseg>${points}</trkseg></trk>`;
   });
   const p = point.value!;
@@ -31,8 +31,8 @@ export function briefing(): string {
   const notes = log.value.map((e) => `<li><b>${e.effect}</b>${e.placeName ? `, ${escape(e.placeName)}` : ""}: ${escape(e.text)}</li>`).join("");
   return `<!doctype html><meta charset="utf-8"><title>Search handover</title><style>body{font:15px/1.45 system-ui;max-width:760px;margin:32px auto;padding:0 16px;color:#13211f}h1{font-size:24px}h2{font-size:17px;margin-top:28px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #b9c4c1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef2f1}</style>
 <h1>Search handover</h1><p>Prepared ${new Date().toLocaleString()} with Homeward. Decision support only. Low probability never means nobody is there.</p>
-<h2>Missing person</h2><table>${row("Report", r.text)}${row("Behaviour group", r.category)}${row("Age", r.age === null ? "" : String(r.age))}${row("Last seen", r.lastSeen ? r.lastSeen.toLocaleString() : "not known")}${row("Last seen at", `${r.place ? `${r.place}, ` : ""}${formatPoint(p)}`)}${row("Clothing and items", r.clothing)}${row("Condition", r.condition)}</table>
+<h2>Missing person</h2><table>${row("Report", r.text)}${row("Behaviour group", r.category)}${row("Terrain", { mountain: "hills or mountains", flat: "flat country", dry: "dry country or desert", urban: "town or city" }[setting.value])}${row("Age", r.age === null ? "" : String(r.age))}${row("Last seen", r.lastSeen ? r.lastSeen.toLocaleString() : "not known")}${row("Last seen at", `${r.place ? `${r.place}, ` : ""}${formatPoint(p)}`)}${row("Clothing and items", r.clothing)}${row("Condition", r.condition)}</table>
 <h2>First assignments</h2><p>${t.people} people per team, ${t.hours} hours, ${t.night ? "night" : "daylight"}.</p><table><tr><th>Team</th><th>Centre of area</th><th>Size</th><th>Walk in</th><th>Chance person is there</th><th>Chance to detect if there</th></tr>${list}</table>
 <h2>Field log</h2>${notes ? `<ol>${notes}</ol>` : "<p>No field reports yet.</p>"}
-<h2>Assumptions</h2><p>Distances follow published statistics (25/50/75/95 %: ${res.quantiles.join(", ")} km${res.borrowed ? ", borrowed from the closest documented group" : ""}).${useTime.value && hoursMissing.value !== null ? ` Missing for ${hoursMissing.value.toFixed(1)} hours.` : ""} Terrain preferences were learned from past searches for lost hikers and others in Arizona.</p>`;
+<h2>Assumptions</h2><p>Distances follow published statistics (25/50/75/95 %: ${res.quantiles.join(", ")} km${res.borrowed ? ", borrowed from the closest documented group" : ""}).${useTime.value && hoursMissing.value !== null ? ` Missing for ${hoursMissing.value.toFixed(1)} hours.` : ""} Terrain preferences were learned from 100 past searches in Arizona, just over half of them for hikers.</p>`;
 }

@@ -72,6 +72,14 @@ test("every dry cell on open ground can be reached", () => {
   expect(travelTimes(flat(), MID).every(Number.isFinite)).toBe(true);
 });
 
+test("teams can cross water on a bridge", () => {
+  const grid = flat();
+  for (let r = 0; r < N; r++) for (let c = 140; c < 145; c++) grid.layers.water[r * N + c] = 1;
+  expect(travelTimes(grid, MID)[MID + 40]).toBe(Infinity);
+  for (let c = 100; c < 200; c++) grid.layers.road[(N / 2) * N + c] = 1;
+  expect(travelTimes(grid, MID)[MID + 40]).toBeLessThan(2);
+});
+
 test("detection falls at night and rises with effort", () => {
   const [s] = segments(rings, flat());
   expect(detection(s, 3, 4, true)).toBeLessThan(detection(s, 3, 4, false));

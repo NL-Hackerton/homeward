@@ -14,17 +14,21 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 
+/* Same key as tileKey in worker.ts: without the build date. */
+const keyOf = (url) => url.replace(/\/planet\/[^/]+\//, "/planet/any/");
+
 async function tile(request) {
+  const key = keyOf(request.url);
   const cache = await caches.open(TILES);
   const index = request.url.endsWith("/planet");
   if (!index) {
-    const hit = await cache.match(request.url);
+    const hit = await cache.match(key);
     if (hit) return hit;
   }
   try {
     const res = await fetch(request);
     if (res.ok) {
-      await cache.put(request.url, res.clone());
+      await cache.put(key, res.clone());
       if (Math.random() < 0.01) {
         const keys = await cache.keys();
         for (const old of keys.slice(0, Math.max(0, keys.length - TILE_LIMIT))) await cache.delete(old);
@@ -32,7 +36,7 @@ async function tile(request) {
     }
     return res;
   } catch (error) {
-    const hit = await cache.match(request.url);
+    const hit = await cache.match(key);
     if (hit) return hit;
     throw error;
   }

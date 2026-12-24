@@ -37,6 +37,8 @@ for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
   BIN[r * N + c] = b;
   BIN_CELLS[b]++;
 }
+/** Share of each ring that lies on the square map. */
+const INSIDE = BIN_CELLS.map((n, b) => Math.min(1, (n * CELL * CELL) / (Math.PI * ((b + 1 < BINS ? EDGE[b + 1] : 18200) ** 2 - EDGE[b] ** 2))));
 
 function erf(x: number): number {
   const t = 1 / (1 + 0.3275911 * Math.abs(x));
@@ -64,7 +66,7 @@ export function radial(km: readonly number[]): Float64Array {
   for (let b = 0; b < BINS; b++) {
     const edge = b + 1 < BINS ? EDGE[b + 1] : 18200;
     const cdf = 0.5 * (1 + erf((Math.log(edge) - mu) / sd / Math.SQRT2));
-    w[b] = cdf - prev + 1e-5;
+    w[b] = (cdf - prev + 1e-5) * INSIDE[b];
     prev = cdf;
     total += w[b];
   }
@@ -87,14 +89,45 @@ export function onRings(walked: Float32Array | null, w: Float64Array, uniform = 
   return out;
 }
 
-/** The final terrain map: geometric mean of the walk and the static model, each on the same distance distribution. */
+/** The final terrain map: geometric mean of the walk and the static model, put back on the distances they share. */
 export function combine(walked: Float32Array, still: Float32Array, w: Float64Array): Float32Array {
   const a = onRings(walked, w);
   const b = onRings(still, w);
-  let total = 0;
-  for (let i = 0; i < M; i++) total += a[i] = Math.sqrt(a[i] * b[i]);
-  for (let i = 0; i < M; i++) a[i] /= total;
-  return a;
+  return onRings(a.map((v, i) => Math.sqrt(v * b[i])), w, 0);
+}
+
+export type Belief = {
+  map: Float32Array;
+  /** Weight and probability of every set of clues taken as true, as [bits, weight, chance a walk passes them]. */
+  sets: { bits: number; weight: number; chance: number }[];
+  /** False when no walk passes all clues, so at least one of them has to be wrong. */
+  allFit: boolean;
+};
+
+/**
+ * Belief given clues that may each be wrong. A true clue means the walk passed its place; a false one says nothing.
+ * `ends[c]` is the chance of ending in each cell having passed exactly the clues in c. `base` is the map without clues.
+ */
+export function believe(base: Float32Array, ends: Float32Array[], trust: number[]): Belief {
+  const all = new Float64Array(M);
+  for (const e of ends) for (let i = 0; i < M; i++) all[i] += e[i];
+  const map = new Float32Array(M);
+  const sets: Belief["sets"] = [];
+  for (let bits = 0; bits < ends.length; bits++) {
+    const joint = new Float64Array(M);
+    let chance = 0;
+    for (let c = 0; c < ends.length; c++) if ((c & bits) === bits) for (let i = 0; i < M; i++) joint[i] += ends[c][i];
+    // the distance statistics and the static model act on where a walk ends
+    for (let i = 0; i < M; i++) chance += joint[i] = bits === 0 ? base[i] : all[i] > 0 ? (joint[i] / all[i]) * base[i] : 0;
+    if (chance < 1e-9) continue;
+    const weight = trust.reduce((w, t, k) => w * (bits & (1 << k) ? t : 1 - t), 1);
+    sets.push({ bits, weight, chance });
+    for (let i = 0; i < M; i++) map[i] += (weight * joint[i]) / chance;
+  }
+  const total = sets.reduce((s, q) => s + q.weight, 0);
+  for (let i = 0; i < M; i++) map[i] /= total;
+  for (const q of sets) q.weight /= total;
+  return { map, sets, allFit: sets.some((q) => q.bits === ends.length - 1) };
 }
 
 /** Bayes update for searched ground. `pod` is the chance the team would have seen the person had they been in the cell. */
@@ -206,7 +239,7 @@ export function travelTimes(grid: Grid, start: number): Float32Array {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       if ((!dy && !dx) || y + dy < 0 || x + dx < 0 || y + dy >= N || x + dx >= N) continue;
       const j = (y + dy) * N + x + dx;
-      if (g.water[j] >= 0.5) continue;
+      if (g.water[j] >= 0.5 && !g.road[j] && !g.trail[j]) continue; // bridges stay open
       const len = Math.hypot(dy, dx) * CELL;
       const slope = (dem[j] - dem[i]) / len;
       const surface = Math.max(g.road[j], g.trail[j]) ? 1 : 0.6 - 0.2 * g.wood[j];

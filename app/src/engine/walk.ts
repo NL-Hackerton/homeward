@@ -151,47 +151,59 @@ export function staticMap(t: Terrain, weights: number[]): Float32Array {
 
 export type WalkInput = {
   start: Float32Array;
-  /** Cells the person is known to have passed, in order. The result only counts walks that pass them all. */
-  via?: Uint8Array[];
+  /** Places the person may have passed, as cell masks, in any order. */
+  marks?: Uint8Array[];
   /** Largest number of 100 m steps the person can have taken so far. */
   maxSteps?: number;
 };
 
+/** One byte per cell: bit k is set where mark k covers the cell. */
+export function markBits(marks: Uint8Array[]): Uint8Array {
+  const bits = new Uint8Array(M);
+  marks.forEach((m, k) => {
+    for (let i = 0; i < M; i++) if (m[i]) bits[i] |= 1 << k;
+  });
+  return bits;
+}
+
 /**
- * Exact forward pass over (cell, heading). With `via`, one copy of the state is kept for every clue already
- * reached, so the answer is the joint probability of the walk passing the clues and ending in each cell.
+ * Exact forward pass over (cell, heading). With marks, a separate state is kept for every combination of marks passed
+ * so far. Result [c] is the probability of ending in each cell having passed exactly the marks in the bits of c.
  */
-export function walk(policies: Policy[], steps: number, input: WalkInput): Float32Array {
-  const via = input.via ?? [];
+export function walk(policies: Policy[], steps: number, input: WalkInput): Float32Array[] {
+  const marks = input.marks ?? [];
+  const bits = markBits(marks);
+  const combinations = 1 << marks.length;
   const limit = Math.min(steps, input.maxSteps ?? steps);
-  const result = new Float32Array(M);
+  const result = Array.from({ length: combinations }, () => new Float32Array(M));
   const inflow = new Float64Array(8);
   for (const pol of policies) {
     const { score, turn, norm, restOdds } = pol;
-    let states = via.concat([new Uint8Array(0)]).map(() => new Float32Array(M * 8));
-    let next = states.map(() => new Float32Array(M * 8));
+    let states = result.map(() => new Float32Array(M * 8));
+    let next = result.map(() => new Float32Array(M * 8));
+    const live = new Uint8Array(combinations);
     let r0 = N, r1 = -1, c0 = N, c1 = -1;
     for (let i = 0; i < M; i++) if (input.start[i] > 0) {
-      let stage = 0;
-      while (stage < via.length && via[stage][i]) stage++;
-      for (let d = 0; d < 8; d++) states[stage][i * 8 + d] = (input.start[i] * pol.share) / 8;
+      for (let d = 0; d < 8; d++) states[bits[i]][i * 8 + d] = (input.start[i] * pol.share) / 8;
+      live[bits[i]] = 1;
       const y = (i / N) | 0, x = i % N;
       r0 = Math.min(r0, y); r1 = Math.max(r1, y); c0 = Math.min(c0, x); c1 = Math.max(c1, x);
     }
-    const last = via.length;
     for (let t = 0; t < limit; t++) {
       for (const n of next) for (let y = Math.max(0, r0 - 1); y <= Math.min(N - 1, r1 + 1); y++) n.fill(0, (y * N + Math.max(0, c0 - 1)) * 8, (y * N + Math.min(N - 1, c1 + 1) + 1) * 8);
       const hold = pol.hold(t, steps);
-      for (let s = 0; s <= last; s++) {
+      const before = Uint8Array.from(live);
+      for (let s = 0; s < combinations; s++) {
+        if (!before[s]) continue;
         const p = states[s];
         const own = next[s];
-        const clue = s < last ? via[s] : null;
+        const rested = result[s];
         for (let y = r0; y <= r1; y++) for (let x = c0; x <= c1; x++) {
           const i = y * N + x, b = i * 8;
           const any = p[b] + p[b + 1] + p[b + 2] + p[b + 3] + p[b + 4] + p[b + 5] + p[b + 6] + p[b + 7];
           if (any < 1e-11) continue;
           const stay = 1 / (1 + restOdds[i] * hold);
-          if (clue === null) result[i] += any * stay;
+          rested[i] += any * stay;
           const go = 1 - stay;
           for (let from = 0; from < 8; from++) inflow[from] = p[b + from] * go * norm[b + from];
           const edge = y < 2 || x < 2 || y >= N - 2 || x >= N - 2;
@@ -203,19 +215,19 @@ export function walk(policies: Policy[], steps: number, input: WalkInput): Float
             const m = score[b + d] * (inflow[0] * turn[d] + inflow[1] * turn[8 + d] + inflow[2] * turn[16 + d] + inflow[3] * turn[24 + d]
               + inflow[4] * turn[32 + d] + inflow[5] * turn[40 + d] + inflow[6] * turn[48 + d] + inflow[7] * turn[56 + d]);
             const j = i + OFFSET[d];
-            if (clue !== null && clue[j]) {
-              let stage = s + 1;
-              while (stage < last && via[stage][j]) stage++;
-              next[stage][j * 8 + d] += m;
-            } else own[j * 8 + d] += m;
+            const c = s | bits[j];
+            if (c === s) own[j * 8 + d] += m;
+            else {
+              next[c][j * 8 + d] += m;
+              live[c] = 1;
+            }
           }
         }
       }
       [states, next] = [next, states];
       r0 = Math.max(1, r0 - 1); c0 = Math.max(1, c0 - 1); r1 = Math.min(N - 2, r1 + 1); c1 = Math.min(N - 2, c1 + 1);
     }
-    const p = states[last];
-    for (let i = 0; i < M; i++) for (let d = 0; d < 8; d++) result[i] += p[i * 8 + d];
+    for (let s = 0; s < combinations; s++) if (live[s]) for (let i = 0; i < M; i++) for (let d = 0; d < 8; d++) result[s][i] += states[s][i * 8 + d];
   }
   return result;
 }

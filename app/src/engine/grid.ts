@@ -45,6 +45,8 @@ export const LAT_SCALE = 110574;
 /** Shortest signed longitude difference, so that maps can cross the date line. */
 const lngDelta = (a: number, b: number) => ((((a - b + 540) % 360) + 360) % 360) - 180;
 
+export const wrapLng = (lng: number) => lngDelta(lng, 0);
+
 export function toCell(origin: LngLat, p: LngLat): { row: number; col: number; index: number } | null {
   const col = Math.floor((lngDelta(p.lng, origin.lng) * lngScale(origin.lat) + HALF) / CELL);
   const row = Math.floor((HALF - (p.lat - origin.lat) * LAT_SCALE) / CELL);

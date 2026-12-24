@@ -21,21 +21,27 @@ function squareOf(from: LngLat, p: LngLat): number | null {
 export function Practice() {
   const [current, setCurrent] = useState<Case | null>(null);
   const [picks, setPicks] = useState<number[]>([]);
+  const [failed, setFailed] = useState<Case | null>(null);
+  const [add, setAdd] = useState<() => void>(() => () => {});
   const [score, setScore] = useState<Score | null>(null);
   const [tally, setTally] = useState({ played: 0, you: 0, homeward: 0, rings: 0 });
 
   const open = async (c: Case) => {
-    setCurrent(c);
+    s.map.onTap = () => {};
+    setCurrent(null);
+    setFailed(null);
     setPicks([]);
     setScore(null);
     s.map.showSquares([]);
     s.map.pin("find", null, "", "");
     s.map.showProbability(null);
     await s.practiceQuery(c.from);
-    if (s.error.value) return;
+    if (!s.practising.value) return;
+    if (s.phase.value !== "practice" || s.error.value) return setFailed(c);
+    setCurrent(c);
     s.map.walkers.clear();
     let chosen: number[] = [];
-    s.map.onTap = (p) => {
+    const place = (p: LngLat) => {
       const corner = squareOf(c.from, p);
       if (corner === null) return;
       if (chosen.includes(corner)) chosen = chosen.filter((q) => q !== corner);
@@ -43,6 +49,8 @@ export function Practice() {
       s.map.showSquares(chosen);
       setPicks(chosen);
     };
+    s.map.onTap = place;
+    setAdd(() => () => place(s.mapCentre()));
   };
 
   const reveal = async () => {
@@ -73,12 +81,14 @@ export function Practice() {
         <h1>Beat the map</h1>
         <p class="lead">{cases.length} real searches for lost hikers that the model never learned from. Choose {PICKS} squares of 1 km&sup2; to search, then see where the person was found.</p>
       </div>
-      {!current && <button type="button" class="primary" onClick={() => open(cases[0])}>Start the first search</button>}
+      {failed && <p class="problem">This area did not load. <button type="button" class="link" onClick={() => open(failed)}>Try again</button></p>}
+      {!current && !failed && <button type="button" class="primary" onClick={() => open(cases[0])}>Start the first search</button>}
       {current && !score && (
         <>
           <p>The hiker was last known at the marked point. Tap the map to place your squares, tap again to remove one. <b>{PICKS - picks.length} left.</b></p>
           <div class="row">
             <button type="button" class="primary" disabled={picks.length < PICKS} onClick={reveal}>Show where they were found</button>
+            <button type="button" disabled={picks.length >= PICKS} onClick={add}>Add square at map centre</button>
             <button type="button" onClick={() => open(current)} disabled={!picks.length}>Clear squares</button>
           </div>
         </>
