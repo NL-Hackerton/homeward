@@ -19,7 +19,7 @@ const style: StyleSpecification = {
     map: { type: "vector", url: `${OFM}/planet` },
     dem: {
       type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12,
-      attribution: '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>',
+      attribution: '<a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>',
     },
     shade: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 12 },
   },
@@ -201,11 +201,13 @@ export class SearchMap {
       const m = this.map;
       m.setTerrain({ source: "dem", exaggeration: EXAGGERATION });
       m.setSky({ "sky-color": "#0b1416", "horizon-color": "#2a3f42", "fog-color": "#16211f", "sky-horizon-blend": 0.7, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.85 });
-      for (const id of ["searched", "team", "focus", "rings", "route"]) m.addSource(id, { type: "geojson", data: EMPTY });
+      for (const id of ["searched", "draft", "team", "focus", "rings", "route"]) m.addSource(id, { type: "geojson", data: EMPTY });
       m.addLayer({ id: "searched-fill", type: "fill", source: "searched", paint: { "fill-color": "#0a1113", "fill-opacity": 0.5 } }, "way-name");
+      m.addLayer({ id: "draft-fill", type: "fill", source: "draft", paint: { "fill-color": "#7fd1ff", "fill-opacity": 0.55 } }, "way-name");
       m.addLayer({ id: "rings-line", type: "line", source: "rings", paint: { "line-color": "#f4f7f6", "line-opacity": 0.75, "line-width": 1.4, "line-dasharray": [2, 2] } }, "way-name");
       m.addLayer({ id: "team-line", type: "line", source: "team", layout: { "line-cap": "round" }, paint: { "line-color": ["get", "colour"], "line-width": 2.6 } }, "way-name");
       m.addLayer({ id: "route-line", type: "line", source: "route", layout: { "line-join": "round" }, paint: { "line-color": ["get", "colour"], "line-width": 1.3, "line-opacity": 0.8 } }, "way-name");
+      m.addLayer({ id: "focus-casing", type: "line", source: "focus", layout: { "line-cap": "round" }, paint: { "line-color": "#0a1113", "line-width": 7 } }, "way-name");
       m.addLayer({ id: "focus-line", type: "line", source: "focus", layout: { "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 3.4 } }, "way-name");
       m.addLayer(this.walkers);
       resolve();
@@ -284,6 +286,26 @@ export class SearchMap {
 
   showSearched(cells: number[]) {
     this.set("searched", collect(cells.length ? [{ type: "Feature", properties: {}, geometry: area(this.origin, new Uint32Array(new Set(cells))) }] : []));
+  }
+
+  /** Ground an open message is about, shown before it changes the map. */
+  showDraft(cells: number[]) {
+    this.set("draft", collect(cells.length ? [{ type: "Feature", properties: {}, geometry: area(this.origin, cells) }] : []));
+    if (cells.length) this.fit(cells);
+  }
+
+  fitTeams(list: Assignment[]) {
+    if (list.length) this.fit([...list.flatMap((a) => Array.from(a.segment.cells)), (N / 2) * N + N / 2]);
+  }
+
+  private fit(cells: number[]) {
+    const bounds = new maplibregl.LngLatBounds();
+    for (const i of cells) {
+      const p = toLngLat(this.origin, (i / N) | 0, i % N);
+      bounds.extend([p.lng, p.lat]);
+    }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.map.fitBounds(bounds, { padding: { top: 80, bottom: 120, left: 60, right: 60 }, maxZoom: 13.2, pitch: this.map.getPitch(), bearing: this.map.getBearing(), duration: still ? 0 : 900 });
   }
 
   showTeams(list: Assignment[], routes: LngLat[][]) {

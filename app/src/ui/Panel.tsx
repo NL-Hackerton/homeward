@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { type Category, detection, type Setting } from "../engine/search";
 import { CLUE_LIMIT } from "../engine/limits";
 import { EXAMPLES } from "./examples";
@@ -21,13 +21,14 @@ export function ReportStep() {
   return (
     <form class="stack" onSubmit={(e) => { e.preventDefault(); void s.begin(); }}>
       <div>
-        <h1>Where to search first</h1>
+        <h1 tabIndex={-1}>Where to search first</h1>
         <p class="lead">Paste a missing-person report. Homeward maps where that person is most likely to be, from how people were really found.</p>
       </div>
       <p class="notice">Call your emergency number first. This is a planning aid for search managers.</p>
       <label class="field">
         <span>Missing-person report</span>
-        <textarea rows={6} value={text} onInput={(e) => setText(e.currentTarget.value)} placeholder="Who is missing, age, when and where they were last seen, clothing, health" />
+        <textarea rows={6} value={text} onInput={(e) => setText(e.currentTarget.value)} />
+        <span class="hint">Who, age, when and where they were last seen, clothing, health.</span>
       </label>
       <div class="chips" role="group" aria-label="Invented examples">
         {EXAMPLES.map((x) => (
@@ -56,9 +57,10 @@ export function ReportStep() {
             <input id="place" value={r.place} placeholder="Place name or coordinates" onInput={(e) => set({ place: e.currentTarget.value })} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (r.place.trim()) void s.findPlace(r.place); } }} />
             <button type="button" disabled={!r.place.trim() || s.busy.value} onClick={() => s.findPlace(r.place)}>Find</button>
           </div>
-          <p class="hint">{s.point.value ? <>Marked at {formatPoint(s.point.value)}. Tap the map to move it.</> : <>Tap the map, or find a place. Only the text in this field is sent to OpenStreetMap search.</>}</p>
+          <p class="hint">{s.point.value ? <>{s.pointName.value && <b>{s.pointName.value}. </b>}Marked at {formatPoint(s.point.value)}. Tap the map to move it.</> : <>Tap the map, or find a place. Only the text in this field is sent to OpenStreetMap search.</>}</p>
         </div>
       </fieldset>
+      {!s.point.value && read && <p class="problem">Add where they were last seen to continue.</p>}
       <button type="submit" class="primary" disabled={!s.point.value || s.busy.value || !s.engineReady.value}>Map the search</button>
       <button type="button" class="link" disabled={!s.engineReady.value} onClick={() => { s.practising.value = true; s.phase.value = "practice"; }}>Practise on real past searches</button>
     </form>
@@ -69,9 +71,10 @@ export function Loading() {
   const { share, bytes } = s.progress.value;
   return (
     <div class="stack" role="status">
-      <h1>Reading the ground</h1>
+      <h1 tabIndex={-1}>Reading the ground</h1>
       <progress value={share} max={1} aria-label="Map data loaded" />
       <p>{share < 1 ? `Terrain, trails, roads and water for 25 by 25 km. ${Math.round(share * 100)}%, ${(bytes / 1e6).toFixed(1)} MB` : "Walking the ground in every direction\u2026"}</p>
+      {!s.practising.value && <button type="button" onClick={() => s.editReport()}>Back to the report</button>}
     </div>
   );
 }
@@ -86,16 +89,20 @@ function areaFor(map: Float32Array, share: number): number {
 
 function WhyHere() {
   const id = s.chosen.value;
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    card.current?.scrollIntoView({ block: "nearest" });
+  }, [id, s.why.value]);
   if (id === null || !s.result.value) return null;
   const segment = s.result.value.segments[id];
   const w = s.why.value;
   return (
-    <section class="card why" aria-live="polite">
-      <header><h2>Why here</h2><button type="button" class="link" onClick={() => { s.chosen.value = null; s.map.focus(null); }}>Close</button></header>
-      <p class="figure"><b>{percent(segment.p)}</b> chance the person is in this {(segment.cells.length / 100).toFixed(2)} km&sup2;</p>
+    <section class="card why" aria-live="polite" ref={card}>
+      <header><h2>Why here</h2><button type="button" class="link" onClick={() => { const team = s.plan.value.findIndex((a) => a.segment.id === id); s.chosen.value = null; s.map.focus(null); document.querySelectorAll<HTMLElement>(".teams button.team")[team]?.focus(); }}>Close</button></header>
+      <p class="figure"><b>{percent(segment.p)}</b> chance they are in this area of {(segment.cells.length / 100).toFixed(2)} km&sup2;</p>
       {w && (
         <ul>
-          <li><b>{w.lift >= 1 ? `${w.lift.toFixed(1)} times` : `${Math.round(w.lift * 100)}% of`}</b> what distance rings give the same ground.</li>
+          <li><b>{w.lift >= 1 ? `${w.lift.toFixed(1)} times more` : `${Math.round((1 - w.lift) * 100)}% less`}</b> likely than distance alone suggests.</li>
           <li><b>{w.walkers.toLocaleString()}</b> of {w.total.toLocaleString()} modelled walkers ended here.</li>
           {w.walkers > 0 && <li>They spent {percent(w.onWay)} of the way on roads and trails, {percent(w.onStream)} along streams and {percent(w.offTrail)} across open ground.</li>}
           {w.via.length > 0 && <li>Common routes: {w.via.map((v) => `${v.name} (${Math.round(v.share * 100)}%)`).join(", ")}.</li>}
@@ -122,11 +129,12 @@ function Teams() {
           <ol class="teams">
             {s.plan.value.map((a) => (
               <li key={a.team}>
-                <button type="button" onClick={() => s.choose(a.segment.id)} aria-pressed={s.chosen.value === a.segment.id}>
+                <button type="button" class="team" onClick={() => s.choose(a.segment.id)} aria-pressed={s.chosen.value === a.segment.id}>
                   <i style={{ background: TEAM_COLOURS[a.team % TEAM_COLOURS.length] }} aria-hidden="true">{a.team + 1}</i>
                   <span><b>Team {a.team + 1}</b> {(a.segment.cells.length / 100).toFixed(2)} km&sup2;, {Math.max(1, Math.round(a.travel * 60))} min walk in</span>
-                  <span class="num"><b>{percent(a.segment.p)}</b> there<br />{percent(detection(a.segment, a.hours, t.people, t.night))} seen if there</span>
+                  <span class="num"><b>{percent(a.segment.p)}</b> chance here<br />{percent(detection(a.segment, a.hours, t.people, t.night))} spotted if here</span>
                 </button>
+                {s.chosen.value === a.segment.id && <WhyHere />}
               </li>
             ))}
           </ol>
@@ -151,7 +159,7 @@ function Field() {
       <h2>Field reports</h2>
       {!d && (
         <form class="stack" onSubmit={(e) => { e.preventDefault(); void s.readMessage(text).then((ok) => { if (ok) setText(""); }); }}>
-          <label class="field"><span>Radio message or text</span><textarea rows={2} value={text} onInput={(e) => setText(e.currentTarget.value)} placeholder="Team 2 finished the brook up to the dam, nothing found" /></label>
+          <label class="field"><span>Radio message or text</span><textarea rows={2} value={text} onInput={(e) => setText(e.currentTarget.value)} /><span class="hint">For example: Team 2 finished Marcy Brook, nothing found</span></label>
           <button type="submit" disabled={text.trim().length < 4 || s.readerState.value !== "ready" || s.busy.value}>Read message</button>
         </form>
       )}
@@ -168,11 +176,11 @@ function Field() {
               {s.placeMissing.value ? (
                 <div class="field">
                   <label for="where">Where was this?</label>
-                  <div class="join"><input id="where" value={where} placeholder="Name on the map or coordinates" onInput={(e) => setWhere(e.currentTarget.value)} /><button type="button" disabled={!where.trim()} onClick={() => s.findForDraft(where)}>Find</button></div>
+                  <div class="join"><input id="where" value={where} placeholder="Name on the map or coordinates" onInput={(e) => setWhere(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter" && where.trim()) { e.preventDefault(); void s.findForDraft(where); } }} /><button type="button" disabled={!where.trim()} onClick={() => s.findForDraft(where)}>Find</button></div>
                   <p class="hint">Or tap the map, or <button type="button" class="link" onClick={() => s.placeDraft(s.mapCentre())}>use the map centre</button>.</p>
                 </div>
               ) : (
-                <p><b>{d.placeName}</b>{d.effect === "searched" && `, ${(d.cells.length / 100).toFixed(2)} km\u00b2`} <button type="button" class="link" onClick={() => { setWhere(""); s.draft.value = { ...d, source: [], cells: [] }; s.picking.value = "draft"; }}>Change place</button></p>
+                <p><b>{d.placeName}</b>{d.effect === "searched" && `, ${(d.cells.length / 100).toFixed(2)} km\u00b2`}, shown in blue on the map. <button type="button" class="link" onClick={() => { setWhere(""); s.draft.value = { ...d, source: [], cells: [] }; s.picking.value = "draft"; }}>Change place</button></p>
               )}
               {d.effect === "clue" && !d.tapped && d.cells.length > 6 && <p class="hint">The map will assume they passed somewhere along {d.placeName}. If you know the exact spot, choose Change place.</p>}
               <label class="field"><span>{d.effect === "searched" ? "Chance they would have seen the person" : "How sure is this clue"}: {Math.round(d.weight * 100)}%</span>
@@ -180,12 +188,13 @@ function Field() {
               </label>
             </>
           )}
-          <div class="row"><button type="button" class="primary" disabled={s.placeMissing.value || s.busy.value} onClick={() => s.applyDraft()}>{d.effect === "note" ? "Keep note" : "Update the map"}</button><button type="button" onClick={() => s.cancelDraft()}>Discard</button></div>
+          <div class="row"><button type="button" class="primary" disabled={s.placeMissing.value || s.busy.value} onClick={() => s.applyDraft()}>{d.effect === "note" ? "Keep note" : d.effect === "found" ? "Record as found" : "Update the map"}</button><button type="button" onClick={() => s.cancelDraft()}>Discard</button></div>
         </div>
       )}
+      {s.notice.value && <p class="notice" role="status">{s.notice.value}</p>}
       {s.log.value.length > 0 && (
         <ol class="log">
-          {s.log.value.map((e) => <li key={e.id}><span><b>{effects[e.effect]}</b>{e.placeName && `, ${e.placeName}`}<br />{e.text}</span><button type="button" class="link" aria-label={`Undo: ${e.text}`} onClick={() => s.undo(e.id)}>Undo</button></li>)}
+          {s.log.value.map((e) => <li key={e.id}><span>{e.at.toTimeString().slice(0, 5)} <b>{effects[e.effect]}</b>{e.placeName && `, ${e.placeName}`}<br />{e.text}</span><button type="button" class="link" aria-label={`Undo: ${e.text}`} onClick={() => s.undo(e.id)}>Undo</button></li>)}
         </ol>
       )}
     </section>
@@ -201,27 +210,29 @@ export function SearchStep() {
   const halfRings = areaFor(r.rings, 0.5);
   return (
     <div class="stack">
-      {found && <p class="notice good" role="status"><b>Person found.</b> Recall all teams and keep the handover for the record.</p>}
+      {found && <p class="notice good pinned" role="status"><b>Person found.</b> Recall all teams and keep the handover for the record.</p>}
       <div>
-        <h1>{half.toFixed(half < 10 ? 1 : 0)} km&sup2; to search first</h1>
-        <p class="lead">The model puts half of its probability there. Distance rings spread the same half over {halfRings.toFixed(halfRings < 10 ? 1 : 0)} km&sup2;.</p>
+        <h1 tabIndex={-1}>{half.toFixed(half < 10 ? 1 : 0)} km&sup2; to search first</h1>
+        <p class="lead">There is about an even chance that they are inside it. Distance rings need {halfRings.toFixed(halfRings < 10 ? 1 : 0)} km&sup2;.</p>
+        <p class="legend"><i class="glow" /> brighter is more likely <i class="dark" /> already searched{s.view.value === "rings" && <> <i class="ring" /> 25, 50, 75 and 95% found within {r.quantiles.join(", ")} km</>}</p>
+        <button type="button" class="link" onClick={() => s.editReport()}>Edit report or move the point</button>
       </div>
       <div class="segmented" role="radiogroup" aria-label="Map shown">
         {(["homeward", "rings"] as const).map((v) => <label key={v}><input type="radio" name="view" checked={s.view.value === v} onChange={() => { s.view.value = v; s.show(); }} /><span>{v === "homeward" ? "Homeward" : "Distance rings"}</span></label>)}
       </div>
-      <label class="field"><span>Kind of country</span>
+      <label class="field"><span>Terrain</span>
         <select value={s.setting.value} onChange={(e) => { s.setting.value = e.currentTarget.value as Setting; void s.refresh(); }}>
           <option value="mountain">Hills or mountains</option><option value="flat">Flat country</option><option value="dry">Dry country or desert</option><option value="urban">Town or city</option>
         </select>
       </label>
-      {s.hoursMissing.value !== null && <label class="check"><input type="checkbox" checked={s.useTime.value} onChange={(e) => { s.useTime.value = e.currentTarget.checked; void s.refresh(); }} /> Limit to ground reachable in {s.hoursMissing.value.toFixed(1)} h</label>}
-      {a.onWater && <p class="problem">The last seen point is on water. Move it to the shore for a useful map.</p>}
+      {s.hoursMissing.value !== null && <label class="check"><input type="checkbox" checked={s.useTime.value} onChange={(e) => { s.useTime.value = e.currentTarget.checked; void s.refresh(); }} /> Only show ground they could have reached in {s.hoursMissing.value.toFixed(1)} h</label>}
+      {a.onWater && <p class="problem">The last seen point is on water. Move it to the shore for a useful map. <button type="button" class="link" onClick={() => s.editReport()}>Move it</button></p>}
       {a.wayShare < 0.01 && <p class="problem">Almost no roads or trails are mapped here, so this map is less certain.</p>}
-      {a.missingTiles > 0 && <p class="problem">{a.missingTiles} map tiles did not load. Parts of this map ignore local terrain. <button type="button" class="link" onClick={() => s.begin(true)}>Load again</button></p>}
+      {a.missingTiles > 0 && <p class="problem">{a.missingTiles} map tiles did not load. Parts of this map ignore local terrain. <button type="button" class="link" onClick={() => s.begin()}>Load again</button></p>}
       {s.log.value.filter((e) => e.effect === "clue").length > CLUE_LIMIT && <p class="problem">Only the {CLUE_LIMIT} newest clues shape the map. Undo the ones that no longer matter.</p>}
       {!r.cluesFit && <p class="problem">No modelled walk passes all of these clues, so at least one is probably wrong or misplaced. The map weighs each possibility.</p>}
-      {s.log.value.some((e) => e.effect === "searched") && <p>Searches so far have ruled out <b>{percent(r.cleared)}</b> of the probability.</p>}
-      <WhyHere />
+      {s.log.value.some((e) => e.effect === "searched") && <p>Before these searches there was a <b>{percent(r.cleared)}</b> chance they would have found the person.</p>}
+      {!s.plan.value.some((a) => a.segment.id === s.chosen.value) && <WhyHere />}
       <Teams />
       <Field />
       <p class="hint" role="status">{s.savedApp.value && s.savedArea.value ? "This area is saved on this device. It works without a connection." : "Not saved for offline use yet."}</p>

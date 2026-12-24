@@ -3,6 +3,7 @@ import { computed, signal } from "@preact/signals";
 import { Engine } from "../engine/client";
 import { CELL, type LngLat, N, toCell, toLngLat, wrapLng } from "../engine/grid";
 import { type Assignment, type Category, type Setting, sweepRoute } from "../engine/search";
+import { findCoordinates, looksNumeric } from "../engine/coordinates";
 import type { AreaInfo, Clue, Result, Search, Why } from "../engine/worker";
 import type { loadReader, Reading } from "../engine/reader";
 import { SearchMap } from "./map";
@@ -16,15 +17,18 @@ export type Entry = {
   cells: number[];
   /** Detection chance for a search, or trust for a clue. */
   weight: number;
+  at: Date;
 };
 /** `source` is the map feature or tapped point the message is about, before it is shaped for its meaning. */
-export type Draft = Omit<Entry, "id"> & { reading: Reading; source: number[]; tapped: boolean };
+export type Draft = Omit<Entry, "id" | "at"> & { reading: Reading; source: number[]; tapped: boolean };
 export type Example = { label: string; text: string; at: LngLat; category: Category };
 
 const BLANK: Report = { text: "", category: "unknown", age: null, lastSeen: null, place: "", condition: "", clothing: "" };
 export const report = signal<Report>(BLANK);
 export const reading = signal<Reading | null>(null);
 export const point = signal<LngLat | null>(null);
+/** What a place search says is at the point. */
+export const pointName = signal("");
 export const phase = signal<"report" | "loading" | "search" | "practice">("report");
 export const practising = signal(false);
 export const progress = signal({ share: 0, bytes: 0 });
@@ -33,7 +37,8 @@ export const result = signal<Result | null>(null);
 export const view = signal<"homeward" | "rings">("homeward");
 export const useTime = signal(false);
 export const setting = signal<Setting>("mountain");
-export const teams = signal({ count: 3, people: 4, hours: 3, night: false });
+const TEAMS = { count: 3, people: 4, hours: 3, night: false };
+export const teams = signal(TEAMS);
 export const plan = signal<Assignment[]>([]);
 export const chosen = signal<number | null>(null);
 export const why = signal<Why | null>(null);
@@ -43,6 +48,8 @@ export const picking = signal<"point" | "draft" | null>(null);
 export const busy = signal(false);
 export const engineReady = signal(false);
 export const error = signal<string | null>(null);
+/** Short word on what the last change did. */
+export const notice = signal<string | null>(null);
 export const readerState = signal<"idle" | "loading" | "ready" | "failed">("idle");
 export const clock = signal({ step: 0, playing: false });
 /** True once every app file is stored on the device. */
@@ -117,6 +124,11 @@ export async function readReport(text: string) {
     if (mine !== session) return;
     const join = (label: string) => r.spans.filter((s) => s.label === label).map((s) => s.text).join(", ");
     reading.value = r;
+    const at = findCoordinates(text);
+    if (at) {
+      setPoint(at);
+      map.flyTo(at, 13.2, 45);
+    }
     report.value = { text, category: r.category, age: r.age, lastSeen: r.lastSeen, place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM") };
   } catch (e) {
     fail(e);
@@ -125,14 +137,10 @@ export async function readReport(text: string) {
   }
 }
 
-export function setPoint(p: LngLat) {
+export function setPoint(p: LngLat, name = "") {
   point.value = p;
+  pointName.value = name;
   map.setOrigin(p);
-}
-
-function coordinates(text: string): LngLat | null {
-  const m = /^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(text);
-  return m && Math.abs(+m[1]) <= 85 && Math.abs(+m[2]) <= 180 ? { lat: +m[1], lng: +m[2] } : null;
 }
 
 /** Looks up one place name. Only the name typed in the field is sent. */
@@ -140,19 +148,29 @@ export async function findPlace(name: string) {
   busy.value = true;
   error.value = null;
   try {
-    let p = coordinates(name);
+    let p = findCoordinates(name);
+    let label = "";
     if (!p) {
+      if (looksNumeric(name)) throw new Error("These coordinates could not be read. Use degrees, for example 45.3736, -121.6960 or 45.3736 N, 121.6960 W, or tap the map.");
+      if (!online.value) throw new Error("Place search needs a connection. Type coordinates or tap the map.");
       const url = new URL("https://nominatim.openstreetmap.org/search");
       url.search = new URLSearchParams({ q: name, format: "jsonv2", limit: "1" }).toString();
-      const hits = await (await fetch(url)).json();
+      const hits = await fetch(url).then((res) => (res.ok ? res.json() : Promise.reject(new Error())), () => Promise.reject(new Error())).catch(() => {
+        throw new Error("Place search is not responding. Type coordinates or tap the map.");
+      });
       if (!hits.length) throw new Error(`No place called "${name}" was found. Try a nearby town, or tap the map.`);
       p = { lat: +hits[0].lat, lng: +hits[0].lon };
+      label = String(hits[0].display_name);
     }
-    setPoint(p);
+    setPoint(p, label);
     map.flyTo(p, 13.2, 45);
     picking.value = "point";
   } catch (e) {
-    fail(online.value ? e : new Error("You are offline. Type coordinates or tap the map instead."));
+    // an earlier point must not pass for the place that was just asked for
+    point.value = null;
+    pointName.value = "";
+    map.pin("origin", null, "", "");
+    fail(e);
   } finally {
     busy.value = false;
   }
@@ -175,6 +193,7 @@ export const placeMissing = computed(() => draft.value !== null && (draft.value.
 export function setMeaning(effect: Entry["effect"]) {
   const d = draft.value!;
   draft.value = { ...d, effect, cells: shape(effect, d.source, d.tapped), weight: usual(effect, d.reading) };
+  map.showDraft(draft.value.cells);
   picking.value = placeMissing.value ? "draft" : null;
 }
 
@@ -185,12 +204,13 @@ export function placeDraft(p: LngLat) {
   if (!c) return fail(new Error("That point is outside the 25 km search map."));
   draft.value = { ...d, source: [c.index], tapped: true, cells: shape(d.effect, [c.index], true), placeName: "Point on the map" };
   picking.value = null;
+  map.showDraft(draft.value.cells);
   map.pin("draft", p, "pin pin-clue", "Here");
 }
 
 /** Puts the open message at coordinates or at a feature named on the loaded map. */
 export async function findForDraft(name: string) {
-  const at = coordinates(name);
+  const at = findCoordinates(name);
   if (at) return placeDraft(at);
   const hit = await engine.ask({ type: "resolve", name });
   const d = draft.value;
@@ -198,6 +218,7 @@ export async function findForDraft(name: string) {
   if (!hit) return fail(new Error(`"${name}" is not named on this map. Type coordinates or mark the place on the map.`));
   error.value = null;
   draft.value = { ...d, source: hit.cells, tapped: false, cells: shape(d.effect, hit.cells, false), placeName: hit.name };
+  map.showDraft(draft.value.cells);
   picking.value = null;
 }
 
@@ -215,9 +236,28 @@ export function tapped(p: LngLat) {
   if (hit) void choose(hit.id);
 }
 
-/** Loads the ground around the point and computes the first map. `keep` reloads the same search with its field log. */
-export async function begin(keep = false) {
+/** The point the current field log belongs to. */
+let loaded: LngLat | null = null;
+
+const mayDiscard = (what: string) => !log.value.length || confirm(`${what} Download the handover first if you need them. Continue?`);
+addEventListener("beforeunload", (e) => {
+  if (log.value.length) e.preventDefault();
+});
+
+/** Back to the report with everything kept, to correct it or to move the point. */
+export function editReport() {
+  session++;
+  busy.value = false;
+  cancelDraft();
+  phase.value = "report";
+}
+
+/** Loads the ground around the point and computes the map. A search that is only corrected keeps its field reports. */
+export async function begin() {
   if (!point.value) return;
+  // the field log belongs to the ground around one point
+  const keep = loaded !== null && loaded.lat === point.value.lat && loaded.lng === point.value.lng;
+  if (!keep && !mayDiscard("Moving the last seen point clears the field reports.")) return;
   const mine = ++session;
   error.value = null;
   phase.value = "loading";
@@ -231,6 +271,7 @@ export async function begin(keep = false) {
     const info = await engine.ask({ type: "load", origin: point.value });
     if (mine !== session) return;
     area.value = info;
+    loaded = point.value;
     if (!keep) {
       setting.value = info.setting;
       useTime.value = report.value.lastSeen !== null;
@@ -244,7 +285,7 @@ export async function begin(keep = false) {
   } catch (e) {
     if (mine !== session) return;
     fail(e);
-    phase.value = practising.value ? "practice" : keep && result.value ? "search" : "report";
+    phase.value = practising.value ? "practice" : "report";
   }
 }
 
@@ -306,6 +347,7 @@ function thoroughness(r: Reading): number {
 /** Reads one field message into a draft. Returns false when it could not be read. */
 export async function readMessage(text: string): Promise<boolean> {
   if (!reader) return false;
+  notice.value = null;
   const mine = session;
   busy.value = true;
   error.value = null;
@@ -323,6 +365,7 @@ export async function readMessage(text: string): Promise<boolean> {
     }
     if (mine !== session) return false;
     draft.value = { text, reading: r, effect, placeName, source, tapped: false, cells: shape(effect, source, false), weight: usual(effect, r) };
+    map.showDraft(draft.value.cells);
     if (placeMissing.value) picking.value = "draft";
     return true;
   } catch (e) {
@@ -361,18 +404,24 @@ function nearest(cells: number[]): number {
 export async function applyDraft() {
   const d = draft.value;
   if (!d) return;
-  const entry: Entry = { id: crypto.randomUUID(), text: d.text, effect: d.effect, placeName: d.cells.length ? d.placeName : "", cells: d.cells, weight: d.weight };
+  const first = plan.value.map((a) => a.segment.id).join();
+  const entry: Entry = { id: crypto.randomUUID(), text: d.text, effect: d.effect, placeName: d.cells.length ? d.placeName : "", cells: d.cells, weight: d.weight, at: new Date() };
   log.value = [...log.value, entry];
   cancelDraft();
   const spot = entry.effect === "clue" ? nearest(entry.cells) : 0;
   if (entry.effect === "clue") map.pin(`log-${entry.id}`, toLngLat(point.value!, (spot / N) | 0, spot % N), "pin pin-clue", "Clue");
-  if (entry.effect === "clue" || entry.effect === "searched") await refresh().catch(fail);
+  notice.value = entry.effect === "found" || entry.effect === "note" ? "Kept in the field reports." : null;
+  if (entry.effect !== "clue" && entry.effect !== "searched") return;
+  await refresh().catch(fail);
+  notice.value = `Map updated.${plan.value.map((a) => a.segment.id).join() === first ? "" : " Team areas changed, so tell teams already out."}`;
+  map.fitTeams(plan.value);
 }
 
 export function cancelDraft() {
   draft.value = null;
   picking.value = null;
   map.unpin("draft");
+  map.showDraft([]);
 }
 
 export async function undo(id: string) {
@@ -387,6 +436,11 @@ function clearLog() {
 }
 
 export function restart() {
+  if (!practising.value && !mayDiscard("A new search clears the report and the field reports.")) return;
+  loaded = null;
+  teams.value = TEAMS;
+  pointName.value = "";
+  notice.value = null;
   session++;
   busy.value = false;
   practising.value = false;

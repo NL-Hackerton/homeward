@@ -22,7 +22,7 @@ export function Practice() {
   const [current, setCurrent] = useState<Case | null>(null);
   const [picks, setPicks] = useState<number[]>([]);
   const [failed, setFailed] = useState<Case | null>(null);
-  const [add, setAdd] = useState<() => void>(() => () => {});
+  const [act, setAct] = useState({ add: () => {}, clear: () => {} });
   const [score, setScore] = useState<Score | null>(null);
   const [tally, setTally] = useState({ played: 0, you: 0, homeward: 0, rings: 0 });
 
@@ -50,7 +50,17 @@ export function Practice() {
       setPicks(chosen);
     };
     s.map.onTap = place;
-    setAdd(() => () => place(s.mapCentre()));
+    setAct({
+      add: () => {
+        const corner = squareOf(c.from, s.mapCentre());
+        if (corner !== null && !chosen.includes(corner)) place(s.mapCentre());
+      },
+      clear: () => {
+        chosen = [];
+        s.map.showSquares(chosen);
+        setPicks(chosen);
+      },
+    });
   };
 
   const reveal = async () => {
@@ -78,7 +88,7 @@ export function Practice() {
   return (
     <div class="stack" hidden={s.phase.value === "loading"}>
       <div>
-        <h1>Beat the map</h1>
+        <h1 tabIndex={-1}>Beat the map</h1>
         <p class="lead">{cases.length} real searches for lost hikers that the model never learned from. Choose {PICKS} squares of 1 km&sup2; to search, then see where the person was found.</p>
       </div>
       {failed && <p class="problem">This area did not load. <button type="button" class="link" onClick={() => open(failed)}>Try again</button></p>}
@@ -88,8 +98,8 @@ export function Practice() {
           <p>The hiker was last known at the marked point. Tap the map to place your squares, tap again to remove one. <b>{PICKS - picks.length} left.</b></p>
           <div class="row">
             <button type="button" class="primary" disabled={picks.length < PICKS} onClick={reveal}>Show where they were found</button>
-            <button type="button" disabled={picks.length >= PICKS} onClick={add}>Add square at map centre</button>
-            <button type="button" onClick={() => open(current)} disabled={!picks.length}>Clear squares</button>
+            <button type="button" disabled={picks.length >= PICKS} onClick={act.add}>Add square at map centre</button>
+            <button type="button" onClick={act.clear} disabled={!picks.length}>Clear squares</button>
           </div>
         </>
       )}

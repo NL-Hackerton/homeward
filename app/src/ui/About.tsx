@@ -10,11 +10,11 @@ export function About({ close }: { close: () => void }) {
       <p>Reports and messages are read on this device. Map tiles for the area are downloaded, and the place name is sent to OpenStreetMap only when you press Find.</p>
       <h3>Data and software</h3>
       <ul>
-        <li>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), served by <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a></li>
-        <li>Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> on AWS</li>
-        <li>Training searches: <a href="https://github.com/ctwardy/mapscore">MapScore</a> Arizona cases</li>
-        <li>Practice searches: <a href="https://doi.org/10.1038/s41598-022-09502-4">Hashimoto et al. 2022</a>, CC BY 4.0</li>
-        <li>Distances: Koester 2008 in <a href="http://geoinf.psu.edu/publications/2015_TransGIS_Search_Sava.pdf">Sava et al. 2015</a>; <a href="https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf">US Land SAR Addendum</a>; Koester 2020</li>
+        <li>Map data &copy; <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), served by <a target="_blank" rel="noopener" href="https://openfreemap.org">OpenFreeMap</a> &copy; <a target="_blank" rel="noopener" href="https://openmaptiles.org">OpenMapTiles</a></li>
+        <li>Terrain: <a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> on AWS</li>
+        <li>Training searches: <a target="_blank" rel="noopener" href="https://github.com/ctwardy/mapscore">MapScore</a> Arizona cases</li>
+        <li>Practice searches: <a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41598-022-09502-4">Hashimoto et al. 2022</a>, CC BY 4.0</li>
+        <li>Distances: Koester 2008 in <a target="_blank" rel="noopener" href="http://geoinf.psu.edu/publications/2015_TransGIS_Search_Sava.pdf">Sava et al. 2015</a>; <a target="_blank" rel="noopener" href="https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf">US Land SAR Addendum</a>; Koester 2020</li>
         <li>MapLibre GL JS (BSD-3-Clause), ONNX Runtime Web (MIT), Preact (MIT), Barlow typeface (OFL), multilingual-e5-small (MIT), fine-tuned</li>
       </ul>
     </dialog>

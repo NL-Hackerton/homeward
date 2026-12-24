@@ -18,7 +18,7 @@ function Timeline() {
   const steps = r.walkers.steps;
   return (
     <div class="timeline">
-      <button type="button" onClick={() => (s.clock.value = { step: step >= steps ? 0 : step, playing: !playing })}>{playing ? "Pause" : step >= steps ? "Replay the walk" : "Play"}</button>
+      <button type="button" onClick={() => (s.clock.value = { step: step >= steps ? 0 : step, playing: !playing })}>{playing ? "Pause" : step >= steps ? "Replay" : "Play"}</button>
       <input type="range" min={0} max={steps} step={0.1} value={step} aria-label="Distance walked" aria-valuetext={`${(step * 0.115).toFixed(1)} km walked`} onInput={(e) => (s.clock.value = { step: +e.currentTarget.value, playing: false })} />
       <output>{(step * 0.115).toFixed(1)} km walked</output>
     </div>
@@ -32,17 +32,26 @@ function App() {
     s.start(map.current!).catch((e) => (s.error.value = e instanceof Error ? e.message : String(e)));
   }, []);
   const phase = s.phase.value;
+  const panel = useRef<HTMLElement>(null);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) {
+      panel.current!.scrollTop = 0;
+      panel.current!.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+    }
+    opened.current = true;
+  }, [phase]);
   return (
     <>
       <main>
-        <aside aria-label="Search plan">
+        <aside aria-label="Search plan" ref={panel}>
           <div class="brand">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 11 13l5 7 4-5 10 11Z" /><circle cx="16" cy="20" r="3.4" /></svg>
             <strong>Homeward</strong>
             {!s.online.value && <span class="offline">Offline</span>}
             <button type="button" class="link" onClick={() => setAbout(true)}>About and data</button>
           </div>
-          {s.error.value && <p class="problem" role="alert">{s.error.value} <button type="button" class="link" onClick={() => (s.error.value = null)}>Dismiss</button></p>}
+          {s.error.value && <p class="problem pinned" role="alert">{s.error.value} <button type="button" class="link" onClick={() => (s.error.value = null)}>Dismiss</button></p>}
           {phase === "report" && <ReportStep />}
           {phase === "loading" && <Loading />}
           {phase === "search" && <SearchStep />}
@@ -50,6 +59,7 @@ function App() {
         </aside>
         <div class="stage">
           <div ref={map} class="map" role="region" aria-label="Search map" />
+          {(s.picking.value === "draft" || phase === "practice") && <span class="cross" aria-hidden="true" />}
           {s.picking.value === "draft" && <p class="prompt" role="status">Tap the place this message is about</p>}
           {s.busy.value && phase === "search" && <p class="prompt quiet" role="status">Updating the map…</p>}
           <Timeline />
