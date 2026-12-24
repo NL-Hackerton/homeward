@@ -59,6 +59,8 @@ export const teamPos = computed(() => plan.value.reduce((sum, a) => sum + a.pos,
 const engine = new Engine();
 engine.onProgress = (share, bytes) => (progress.value = { share, bytes: progress.value.bytes + bytes });
 export let map: SearchMap;
+/** Settles once the reader is loaded or has failed. */
+let loadingReader: Promise<void> | null = null;
 let reader: Awaited<ReturnType<typeof loadReader>> | null = null;
 
 function fail(e: unknown) {
@@ -75,8 +77,12 @@ export async function start(container: HTMLElement) {
   await prepareReader();
 }
 
-export async function prepareReader() {
-  if (reader || readerState.value === "loading") return;
+export function prepareReader(): Promise<void> {
+  if (!reader && readerState.value !== "loading") loadingReader = openReader();
+  return loadingReader ?? Promise.resolve();
+}
+
+async function openReader() {
   readerState.value = "loading";
   try {
     const m = await import("../engine/reader");
@@ -89,6 +95,7 @@ export async function prepareReader() {
 }
 
 export async function readReport(text: string) {
+  await prepareReader();
   if (!reader) return;
   busy.value = true;
   try {
@@ -235,7 +242,7 @@ export async function readMessage(text: string) {
     const effect = r.intent === "searched" ? "searched" : r.intent === "clue" || r.intent === "sighting" ? "clue" : r.intent === "found" ? "found" : "note";
     let cells: number[] = [];
     let placeName = "";
-    for (const span of r.spans.filter((s) => s.label === "PLACE")) {
+    if (effect === "searched" || effect === "clue") for (const span of r.spans.filter((s) => s.label === "PLACE")) {
       const hit = await engine.ask({ type: "resolve", name: span.text });
       if (!hit) continue;
       placeName = hit.name;

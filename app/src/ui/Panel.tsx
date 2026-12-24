@@ -203,7 +203,7 @@ export function SearchStep() {
       {a.wayShare < 0.01 && <p class="problem">Almost no roads or trails are mapped here, so this map is less certain.</p>}
       {a.missingTiles > 0 && <p class="problem">{a.missingTiles} map tiles did not load. Parts of this map ignore local terrain. <button type="button" class="link" onClick={() => s.begin()}>Load again</button></p>}
       {!r.cluesFit && <p class="problem">No modelled walk passes all clues in this order. The clues are not used. Check their places or undo one.</p>}
-      {r.cleared > 0 && <p>Searches so far have ruled out <b>{percent(r.cleared)}</b> of the probability.</p>}
+      {s.log.value.some((e) => e.effect === "searched") && <p>Searches so far have ruled out <b>{percent(r.cleared)}</b> of the probability.</p>}
       <WhyHere />
       <Teams />
       <Field />

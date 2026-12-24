@@ -327,7 +327,10 @@ function resolve(name: string): { name: string; cells: number[] } | null {
     const a = new Set(want.split(" "));
     const b = new Set(have.split(" "));
     const shared = [...a].filter((w) => b.has(w)).length;
-    const score = have === want ? 2 : have.length > 3 && want.length > 3 && (want.includes(have) || have.includes(want)) ? 1 + Math.min(have.length, want.length) / Math.max(have.length, want.length) : shared / Math.max(a.size, b.size);
+    // One name inside the other counts only when it covers most of it: "the lake" is not "Lake Road".
+    const inside = want.includes(have) || have.includes(want);
+    const cover = Math.min(have.length, want.length) / Math.max(have.length, want.length);
+    const score = have === want ? 2 : inside && cover >= 0.55 && Math.min(have.length, want.length) > 2 ? 1 + cover : shared / Math.max(a.size, b.size);
     const near = Math.min(...place.cells.map((c) => Math.hypot(((c / N) | 0) - N / 2, (c % N) - N / 2)));
     const total = score - near / 2000;
     if (score >= 0.6 && (!best || total > best.score)) best = { score: total, place };
