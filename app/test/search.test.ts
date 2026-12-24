@@ -60,6 +60,10 @@ test("no team, no time and unreachable ground give no assignment", () => {
   expect(assign(far, travelTimes(island, MID), 3, day)).toEqual([]);
 });
 
+test("every dry cell on open ground can be reached", () => {
+  expect(travelTimes(flat(), MID).every(Number.isFinite)).toBe(true);
+});
+
 test("detection falls at night and rises with effort", () => {
   const [s] = segments(rings, flat());
   expect(detection(s, 3, 4, true)).toBeLessThan(detection(s, 3, 4, false));

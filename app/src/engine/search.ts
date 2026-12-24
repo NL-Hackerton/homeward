@@ -200,7 +200,8 @@ export function travelTimes(grid: Grid, start: number): Float32Array {
       const len = Math.hypot(dy, dx) * CELL;
       const slope = (dem[j] - dem[i]) / len;
       const surface = Math.max(g.road[j], g.trail[j]) ? 1 : 0.6 - 0.2 * g.wood[j];
-      const nt = t + len / (6000 * Math.exp(-3.5 * Math.abs(slope + 0.05)) * surface);
+      // rounded like the stored value, otherwise the queue entry looks older than it is
+      const nt = Math.fround(t + len / (6000 * Math.exp(-3.5 * Math.abs(slope + 0.05)) * surface));
       if (nt >= time[j]) continue;
       time[j] = nt;
       let k = heap.push([nt, j]) - 1;
