@@ -7,7 +7,8 @@ const M = N * N;
 const CACHE = "homeward-tiles";
 const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium";
 
-export type Clue = { id: string; cell: number; trust: number };
+/** The person passed at least one of these cells. */
+export type Clue = { id: string; cells: number[]; trust: number };
 export type Search = { id: string; cells: number[]; pod: number };
 export type Query = { category: Category; hours: number | null; clues: Clue[]; searches: Search[] };
 
@@ -184,11 +185,14 @@ async function save(): Promise<boolean> {
   return ok && grid.missingTiles === 0;
 }
 
-function around(cell: number, r: number): Uint8Array {
+/** The cells and their direct neighbours, because places are only known to about one cell. */
+function around(cells: number[]): Uint8Array {
   const mask = new Uint8Array(M);
-  const y = (cell / N) | 0;
-  const x = cell % N;
-  for (let a = Math.max(0, y - r); a <= Math.min(N - 1, y + r); a++) for (let b = Math.max(0, x - r); b <= Math.min(N - 1, x + r); b++) mask[a * N + b] = 1;
+  for (const cell of cells) {
+    const y = (cell / N) | 0;
+    const x = cell % N;
+    for (let a = Math.max(0, y - 1); a <= Math.min(N - 1, y + 1); a++) for (let b = Math.max(0, x - 1); b <= Math.min(N - 1, x + 1); b++) mask[a * N + b] = 1;
+  }
   return mask;
 }
 
@@ -226,7 +230,7 @@ function query(q: Query): Result {
   let belief = base;
   let cluesFit = true;
   if (q.clues.length) {
-    const joint = walk(policies, weights.steps, { start, maxSteps, via: q.clues.map((c) => around(c.cell, 1)) });
+    const joint = walk(policies, weights.steps, { start, maxSteps, via: q.clues.map((c) => around(c.cells)) });
     for (let i = 0; i < M; i++) joint[i] = walked[i] > 0 ? (joint[i] / walked[i]) * base[i] : 0;
     cluesFit = normalise(joint) > 1e-9;
     if (cluesFit) {
@@ -245,7 +249,7 @@ function query(q: Query): Result {
   };
   const raw = sampleWalks(policies, weights.steps, start, DISPLAY * 2, random);
   const stride = (weights.steps + 1) * 2;
-  const vias = q.clues.map((c) => around(c.cell, 1));
+  const vias = q.clues.map((c) => around(c.cells));
   const chance = new Float64Array(DISPLAY * 2);
   let sum = 0;
   for (let n = 0; n < chance.length; n++) {

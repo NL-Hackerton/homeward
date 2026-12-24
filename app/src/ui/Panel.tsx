@@ -164,6 +164,7 @@ function Field() {
           {(d.effect === "searched" || d.effect === "clue") && (
             <>
               <p>{d.needsPlace ? <b>Tap the map to show where.</b> : <><b>{d.placeName}</b>{d.effect === "searched" && `, ${(d.cells.length / 100).toFixed(2)} km\u00b2`} <button type="button" class="link" onClick={() => { s.draft.value = { ...d, cells: [], needsPlace: true }; s.picking.value = "draft"; }}>Change place</button></>}</p>
+              {d.effect === "clue" && d.cells.length > 6 && <p class="hint">The map will assume they passed somewhere along {d.placeName}. If you know the exact spot, choose Change place.</p>}
               <label class="field"><span>{d.effect === "searched" ? "Chance they would have seen the person" : "How sure is this clue"}: {Math.round(d.weight * 100)}%</span>
                 <input type="range" min={10} max={95} step={5} value={d.weight * 100} onInput={(e) => (s.draft.value = { ...d, weight: +e.currentTarget.value / 100 })} />
               </label>

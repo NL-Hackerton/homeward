@@ -186,7 +186,7 @@ export async function begin() {
 export async function refresh() {
   busy.value = true;
   try {
-    const clues: Clue[] = log.value.filter((e) => e.effect === "clue").map((e) => ({ id: e.id, cell: e.cells[Math.floor(e.cells.length / 2)], trust: e.weight }));
+    const clues: Clue[] = log.value.filter((e) => e.effect === "clue").map((e) => ({ id: e.id, cells: e.cells, trust: e.weight }));
     const searches: Search[] = log.value.filter((e) => e.effect === "searched").map((e) => ({ id: e.id, cells: e.cells, pod: e.weight }));
     const r = await engine.ask({ type: "query", query: { category: report.value.category, hours: useTime.value ? hoursMissing.value : null, clues, searches } });
     result.value = r;
@@ -246,7 +246,7 @@ export async function readMessage(text: string) {
       const hit = await engine.ask({ type: "resolve", name: span.text });
       if (!hit) continue;
       placeName = hit.name;
-      cells = effect === "searched" ? widen(hit.cells) : [nearest(hit.cells)];
+      cells = effect === "searched" ? widen(hit.cells) : hit.cells;
       break;
     }
     const wanted = effect === "searched" || effect === "clue";
@@ -289,7 +289,8 @@ export async function applyDraft() {
   const entry: Entry = { id: crypto.randomUUID(), text: d.text, effect: d.effect, placeName: d.placeName, cells: d.cells, weight: d.weight };
   log.value = [...log.value, entry];
   cancelDraft();
-  if (entry.effect === "clue") map.pin(`log-${entry.id}`, toLngLat(point.value!, (entry.cells[0] / N) | 0, entry.cells[0] % N), "pin pin-clue", "Clue");
+  const spot = entry.effect === "clue" ? nearest(entry.cells) : 0;
+  if (entry.effect === "clue") map.pin(`log-${entry.id}`, toLngLat(point.value!, (spot / N) | 0, spot % N), "pin pin-clue", "Clue");
   if (entry.effect === "clue" || entry.effect === "searched") await refresh().catch(fail);
 }
 
