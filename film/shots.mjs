@@ -37,4 +37,8 @@ for (const message of ["Team 2 finished Marcy Brook twice, nothing found", "foot
 await p.waitForFunction(() => document.body.innerText.includes("saved on this device"), null, { timeout: 120000 });
 await p.waitForTimeout(6000);
 await save("field");
+await p.setViewportSize({ width: 1500, height: 1000 });
+await p.goto(new URL("cards/diagram.html", import.meta.url).href);
+await p.evaluate(() => document.fonts.ready);
+await save("diagram");
 await browser.close();

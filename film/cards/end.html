@@ -1,6 +1,8 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="card.css">
+<img id="map" src="end.jpg" alt=""><div id="shade"></div>
 <svg viewBox="0 0 32 32" width="96" style="margin-bottom:24px"><path fill="#5d837c" d="M2 26 11 13l5 7 4-5 10 11Z"/><circle cx="16" cy="20" r="3.4" fill="#ffc27a"/></svg>
 <h1>Homeward</h1><p style="font-size:34px;margin-top:10px">Where to search first.</p>
 <p style="font-size:34px;margin-top:34px"><em style="font-style:normal;color:#ffc27a">nl-hackerton.github.io/homeward</em></p>
 <small id="links">Free and open source. Runs on your device. No account.<br>Map data &copy; OpenStreetMap contributors, OpenFreeMap, OpenMapTiles, Terrain Tiles. Music: Google Flow Music. Voice: Kokoro.<br>The reports in this video are invented. The practice search is a real one (Hashimoto et al. 2022, CC BY 4.0). Low probability never means nobody is there.</small>
-<script>window.at = () => {};</script>
+<style>#map,#shade{position:fixed;inset:0;width:1280px;height:720px;z-index:-1}#map{transform-origin:70% 45%}#shade{background:linear-gradient(90deg,#14211f 34%,#14211fd9 60%,#14211f40)} small{max-width:640px;color:#cfdbd7}</style>
+<script>window.at = (t) => { map.style.transform = `scale(${1.12 + 0.1 * t})`; };</script>

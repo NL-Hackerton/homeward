@@ -53,7 +53,7 @@ button.link:hover { color: var(--signal-deep); background: none; }
 h1:focus { outline: none; }
 
 .field { display: grid; gap: 4px; min-width: 0; }
-.field > span:not(.hint), .field > label { font-weight: 600; font-size: 14px; }
+.field > span:not(.hint, .problem), .field > label { font-weight: 600; font-size: 14px; }
 input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #82938f; border-radius: var(--radius); background: var(--raised); }
 textarea { resize: vertical; }
 select { appearance: none; padding-right: 36px; background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2313211f' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px; }

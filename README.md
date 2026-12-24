@@ -2,7 +2,7 @@
 
 **Paste a missing-person report. Get a map of where to search first.**
 
-[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/67GoytWVQlA) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
+[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/SEyYfThHCVY) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
 
 ![Homeward showing where a lost hiker is most likely to be in the Adirondacks](docs/images/hero.jpg)
 
@@ -58,22 +58,22 @@ The test plan, the baseline and what we would claim for each outcome were [writt
 7. **Keep working without a signal.** Once an area is loaded, it is stored on the device and works offline.
 8. **Practise** on 22 real past searches and see whether you beat the map.
 
+## Fits the paperwork teams already use
+
+The handover was compared with a published [SAR 104 team assignment form](https://www.nstsar.org/Sar_Documents/Team_Forms/SAR104-Team_Assignment.pdf) (Nicolet Search Team). We have not yet tried it with a search team.
+
+| Form field | From Homeward | Left to the manager |
+|---|---|---|
+| Segment, area, map | team area with centre, size and GPX track | segment name |
+| Time to search, searchers assigned | hours and people per team, walk in | names, agencies, spacing |
+| Previous and present search efforts | field log with times and searched ground | |
+| Subject information | age, clothing, condition, last seen with time zone | name, description, name to call |
+| Clue handling | place and trust of each clue, updated map | follow-up of the clue |
+| Equipment, drop-off, radio plan | | all of it |
+
 ## How it works
 
-```mermaid
-flowchart LR
-  R[Report or radio message] --> T[Reader model<br/>on the device]
-  T -->|person, time| D[Published distances<br/>and time limit]
-  T -->|places, clues| C[Clues and searched ground]
-  M[Terrain and map tiles] --> G[256 x 256 grid<br/>100 m cells]
-  G --> W[Learned walk<br/>180 steps]
-  G --> S[Learned resting ground]
-  W --> P[Probability map]
-  S --> P
-  D --> P
-  C --> P
-  P --> A[Areas, teams, reasons]
-```
+![From the report and the map tiles to the probability map and team areas, with the training loop](docs/images/diagram.jpg)
 
 **A walk that learns from where people were found.** We treat a person as a probability spread over 65,536 map cells and 8 headings. At each step, a small learned model, the policy, looks at slope, roads, trails, streams, water, forest, rock and buildings, and moves the probability along. Some of the probability comes to rest at each step. After 180 steps, the resting probability is the walk's map. Every step is differentiable. This means the error at each find can be traced back through the whole walk to correct the policy. The walk has 70 weights (learned numbers). A second model with 11 weights learns which ground people are found on, and the final map combines both. With so few weights, we can read and check what was learned.
 
@@ -89,7 +89,7 @@ flowchart LR
 - The terrain model was trained on 100 searches in Arizona and tested in the United States only, mostly on hikers. The test included 27 searches for children, and Homeward was the better map in 21. We looked at this group only after the test, with hiker distances for both maps, so treat the result as a first sign. **The test included only one person with dementia, so that group is untested.** For people with dementia, the app uses published distances, and the choice of ground is unproven.
 - It assumes that the person is on foot and is found within the 25.6 km map.
 - Walking speeds for the time limit are cautious assumptions, not measurements.
-- Similar tools exist. [SearchLight](https://github.com/shawn-d123/SearchLight), [Sim2Find](https://github.com/srikar1209/rescuers), [İzsürer](https://github.com/numan-ak/izsurer) and the [WiSAR range-ring tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) also use terrain or walkers.
+- Similar tools exist, and we do not claim to be the first to walk people over terrain. By their own documentation, [SearchLight](https://github.com/shawn-d123/SearchLight) has not scored its map yet, [Sim2Find](https://github.com/srikar1209/rescuers) covers one town and tests on simulated cases, [İzsürer](https://github.com/numan-ak/izsurer) needs a database server, and the [WiSAR tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) uses US map data and adjusts travel distances to real cases. Homeward learns the walk itself from real finds and is scored on other searches.
 
 ## Run it
 

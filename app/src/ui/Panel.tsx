@@ -1,4 +1,4 @@
-import { fromScene, toScene, ZONES } from "../engine/zone";
+import { clockAt, fromScene, toScene, zoneLooksWrong, ZONES } from "../engine/zone";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { type Category, detection, type Setting } from "../engine/search";
 import { CLUE_LIMIT } from "../engine/limits";
@@ -58,6 +58,7 @@ export function ReportStep() {
         </div>
         <label class="field"><span>Time zone there</span>
           <select value={s.zone.value} onChange={(e) => { const shown = r.lastSeen && toScene(r.lastSeen, s.zone.value); s.zone.value = e.currentTarget.value; if (shown) set({ lastSeen: fromScene(shown, s.zone.value) }); }}>{ZONES.map((z) => <option key={z} value={z}>{z.replaceAll("_", " ")}</option>)}</select>
+          {s.point.value && zoneLooksWrong(s.point.value.lng, s.zone.value, new Date()) && <span class="problem">The marked point is probably in another time zone. Check this, because it changes how long they have been missing.</span>}
         </label>
         {(r.clothing || r.condition) && <p class="facts">{r.clothing && <span><b>Wearing or carrying</b> {r.clothing}</span>}{r.condition && <span><b>Condition</b> {r.condition}</span>}</p>}
         <div class="field">
@@ -204,7 +205,7 @@ function Field() {
       {s.notice.value && <p class="notice" role="status">{s.notice.value}</p>}
       {s.log.value.length > 0 && (
         <ol class="log">
-          {s.log.value.map((e) => <li key={e.id}><span>{e.at.toTimeString().slice(0, 5)} <b>{effects[e.effect]}</b>{e.placeName && `, ${e.placeName}`}<br />{e.text}</span><button type="button" class="link" aria-label={`Undo: ${e.text}`} onClick={() => s.undo(e.id)}>Undo</button></li>)}
+          {s.log.value.map((e) => <li key={e.id}><span>{clockAt(e.at, s.zone.value)} <b>{effects[e.effect]}</b>{e.placeName && `, ${e.placeName}`}<br />{e.text}</span><button type="button" class="link" aria-label={`Undo: ${e.text}`} onClick={() => s.undo(e.id)}>Undo</button></li>)}
         </ol>
       )}
     </section>
@@ -219,13 +220,14 @@ export function SearchStep() {
   const half = areaFor(r.homeward, 0.5);
   const halfRings = areaFor(r.rings, 0.5);
   const rings = s.view.value === "rings";
+  const clued = s.log.value.some((e) => e.effect === "clue");
   const km2 = (v: number) => `${v.toFixed(v < 10 ? 1 : 0)} km\u00b2`;
   return (
     <div class="stack">
       {found && <p class="notice good pinned" role="status"><b>Person found.</b> Recall all teams and keep the handover for the record.</p>}
       <div>
         <h1 tabIndex={-1}>{km2(rings ? halfRings : half)} to search first</h1>
-        <p class="lead">There is about an even chance that they are inside it. {rings ? `Homeward needs ${km2(half)}. The teams below follow the Homeward map.` : `Distance rings need ${km2(halfRings)}.`}</p>
+        <p class="lead">There is about an even chance that they are inside it. {clued ? "The clue counts only for Homeward. Rings cannot use it, so the two areas do not compare." : rings ? `Homeward needs ${km2(half)}. The teams below follow the Homeward map.` : `Distance rings need ${km2(halfRings)}.`}</p>
         <p class="legend"><i class="glow" /> brighter is more likely <i class="dark" /> already searched{rings && <> <i class="ring" /> 25, 50, 75 and 95% found within {r.quantiles.join(", ")} km</>}</p>
         <button type="button" class="link" onClick={() => s.editReport()}>Edit report or move the point</button>
       </div>

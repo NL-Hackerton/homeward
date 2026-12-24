@@ -14,3 +14,15 @@ export function fromScene(shown: Date, zone: string): Date {
   for (let i = 0; i < 2; i++) real = new Date(real.getTime() + shown.getTime() - toScene(real, zone).getTime());
   return real;
 }
+
+/** Clock at the scene, such as 14:05. */
+export const clockAt = (real: Date, zone: string) => real.toLocaleTimeString("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit" });
+/** Date and clock at the scene with the zone named, for documents that leave this device. */
+export const stampAt = (real: Date, zone: string) => `${real.toLocaleString("en-US", { timeZone: zone, dateStyle: "medium", timeStyle: "short" })} (${zone.replaceAll("_", " ")})`;
+
+/** Whether the clock of `zone` is far from what the longitude suggests. Real zones stray up to about two hours. */
+export function zoneLooksWrong(lng: number, zone: string, now: Date): boolean {
+  const offset = (toScene(now, zone).getTime() - toScene(now, "UTC").getTime()) / 3600000;
+  const gap = Math.abs(offset - lng / 15) % 24;
+  return Math.min(gap, 24 - gap) > 2.6;
+}

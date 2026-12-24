@@ -1,4 +1,5 @@
 /** Records every scene. Lengths follow the narration in audio/voice.json. Usage: node film.mjs [scene ...] */
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { APP, openStage, Shot } from "./rig.mjs";
@@ -121,6 +122,9 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
     await p.waitForFunction(() => document.querySelector("#place").value.length > 0);
     await button(p, "Map the search").click();
     await p.waitForFunction(ready, null, { timeout: 60000 });
+    await p.getByLabel("Teams", { exact: true }).fill("0");
+    await p.getByLabel("Teams", { exact: true }).press("Enter");
+    await p.waitForFunction(() => document.body.innerText.includes("Add a team"));
     await p.addStyleTag({ content: "main{grid-template-columns:1fr!important} aside,.timeline,#film-cursor,.maplibregl-ctrl-top-right,.pin-team{display:none!important}" });
     await p.locator('input[name="view"]').nth(1).evaluate((e) => e.click());
     await p.waitForTimeout(2500);
@@ -180,6 +184,7 @@ if (wanted("practice")) {
 await card("problem", 1.2);
 await card("how", 1.2);
 await card("result", 1.6);
+execFileSync("ffmpeg", ["-y", "-v", "error", "-sseof", "-0.2", "-i", "out/hook.mp4", "-frames:v", "1", "-vf", "crop=1600:900:320:0,scale=1920:1080", "cards/end.jpg"]);
 await card("end", 2.2);
 writeFileSync("out/lengths.json", JSON.stringify(lengths, null, 1));
 await browser.close();
