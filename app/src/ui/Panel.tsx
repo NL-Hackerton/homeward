@@ -123,7 +123,7 @@ function Teams() {
             {s.plan.value.map((a) => (
               <li key={a.team}>
                 <button type="button" onClick={() => s.choose(a.segment.id)} aria-pressed={s.chosen.value === a.segment.id}>
-                  <i style={{ background: TEAM_COLOURS[a.team % TEAM_COLOURS.length] }} />
+                  <i style={{ background: TEAM_COLOURS[a.team % TEAM_COLOURS.length] }} aria-hidden="true">{a.team + 1}</i>
                   <span><b>Team {a.team + 1}</b> {(a.segment.cells.length / 100).toFixed(2)} km&sup2;, {Math.max(1, Math.round(a.travel * 60))} min walk in</span>
                   <span class="num"><b>{percent(a.segment.p)}</b> there<br />{percent(detection(a.segment, a.hours, t.people, t.night))} seen if there</span>
                 </button>

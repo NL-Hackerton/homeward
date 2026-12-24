@@ -233,14 +233,18 @@ export class SearchMap {
     el?.removeAttribute("open");
   }
 
-  pin(id: string, p: LngLat | null, className: string, label: string) {
+  pin(id: string, p: LngLat | null, className: string, label: string, colour?: string) {
     this.markers.get(id)?.remove();
     this.markers.delete(id);
     if (!p) return;
     const el = document.createElement("div");
     el.className = className;
     el.textContent = label;
-    this.markers.set(id, new maplibregl.Marker({ element: el, anchor: "bottom", subpixelPositioning: true }).setLngLat([p.lng, p.lat]).addTo(this.map));
+    if (colour) {
+      el.style.background = colour;
+      el.setAttribute("aria-label", `Team ${label}`);
+    }
+    this.markers.set(id, new maplibregl.Marker({ element: el, anchor: colour ? "center" : "bottom", subpixelPositioning: true }).setLngLat([p.lng, p.lat]).addTo(this.map));
   }
 
   unpin(prefix: string) {
@@ -286,7 +290,7 @@ export class SearchMap {
     this.unpin("team");
     this.set("team", collect(list.map((a) => ({ type: "Feature", properties: { colour: TEAM_COLOURS[a.team % TEAM_COLOURS.length] }, geometry: outline(this.origin, a.segment.cells) }))));
     this.set("route", collect(routes.map((r, i) => ({ type: "Feature", properties: { colour: TEAM_COLOURS[list[i].team % TEAM_COLOURS.length] }, geometry: { type: "LineString", coordinates: r.map((p) => [p.lng, p.lat]) } }))));
-    for (const a of list) this.pin(`team${a.team}`, toLngLat(this.origin, a.segment.row, a.segment.col), "pin pin-team", `Team ${a.team + 1}`);
+    for (const a of list) this.pin(`team${a.team}`, toLngLat(this.origin, a.segment.row, a.segment.col), "pin-team", `${a.team + 1}`, TEAM_COLOURS[a.team % TEAM_COLOURS.length]);
   }
 
   /** Practice squares of 1 km, given by their top-left cell. */

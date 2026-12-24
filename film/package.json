@@ -1,0 +1,11 @@
+{
+  "name": "homeward-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
