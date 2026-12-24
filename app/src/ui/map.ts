@@ -226,6 +226,13 @@ export class SearchMap {
     this.map.flyTo({ center: [p.lng, p.lat], zoom, pitch, bearing: -18, duration: still ? 0 : 3200, essential: false });
   }
 
+  /** Folds the data credits behind their button, so they do not cover the playback bar on a phone. */
+  foldCredits() {
+    const el = this.map.getContainer().querySelector(".maplibregl-ctrl-attrib");
+    el?.classList.remove("maplibregl-compact-show");
+    el?.removeAttribute("open");
+  }
+
   pin(id: string, p: LngLat | null, className: string, label: string) {
     this.markers.get(id)?.remove();
     this.markers.delete(id);

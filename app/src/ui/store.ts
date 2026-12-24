@@ -226,6 +226,7 @@ export async function begin(keep = false) {
   if (!keep) clearLog();
   try {
     map.flyTo(point.value);
+    map.foldCredits();
     savedArea.value = false;
     const info = await engine.ask({ type: "load", origin: point.value });
     if (mine !== session) return;
