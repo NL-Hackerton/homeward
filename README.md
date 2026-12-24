@@ -2,7 +2,7 @@
 
 **Paste a missing-person report. Get a map of where to search first.**
 
-[Open the app](https://nl-hackerton.github.io/homeward/) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
+[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/yUJYMkQa1wo) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
 
 ![Homeward showing where a lost hiker is most likely to be in the Adirondacks](docs/images/hero.jpg)
 
