@@ -31,3 +31,9 @@ Any design or hyperparameter is chosen by 5-fold cross-validation inside Arizona
 | Interval below zero | Rings, with terrain as an optional layer | "Did not beat rings", with numbers |
 
 Every result, including per-region results, goes in the README.
+
+## Added 2026-12-24 18:00 KST, still before any test score
+
+- The map under test is the geometric mean of two maps on the same distance distribution: the learned walk, and a static model of which ground people are found on. Cross-validation showed the combination ahead of either part in every configuration finished so far.
+- Five configurations are compared in Arizona: `k1`, `k2`, `k2_strong`, `k3`, `k2_long` (`research_model/cv.sh`). The one with the highest mean log-likelihood of the combined map goes to the test. If others are within 0.01 of it, the one among them with the narrowest interval over rings is taken, because the means cannot tell them apart.
+- The walk alone and the static model alone are reported next to it as ablations.
