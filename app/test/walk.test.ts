@@ -2,8 +2,9 @@ import { expect, test } from "bun:test";
 import { gunzipSync } from "bun";
 import { AREAS, type Grid, type Layer, LINES, N } from "../src/engine/grid";
 import { believe, combine, onRings, radial } from "../src/engine/search";
-import { Policy, prepare, walk } from "../src/engine/walk";
+import { Policy, prepare, staticMap, walk } from "../src/engine/walk";
 import meta from "./fixtures/walk.json";
+import model from "../public/models/walk.json";
 
 const M = N * N;
 const raw = gunzipSync(new Uint8Array(await Bun.file(new URL("./fixtures/walk.bin.gz", import.meta.url)).arrayBuffer()));
@@ -73,4 +74,15 @@ test("the published distance distribution survives the terrain model", () => {
   const within = (p: Float32Array, km: number) => p.reduce((s, v, i) => s + (Math.hypot(((i / N) | 0) - 127.5, (i % N) - 127.5) * 0.1 <= km ? v : 0), 0);
   const tilted = Float32Array.from({ length: M }, (_, i) => Math.exp(((i % N) - 128) / 40));
   for (const km of [1, 2, 4, 8]) for (const p of [onRings(expected, w), combine(expected, tilted, w)]) expect(within(p, km)).toBeCloseTo(within(onRings(null, w), km), 1);
+});
+
+test("the released model gives the same final map as the evaluated one", async () => {
+  const data = gunzipSync(new Uint8Array(await Bun.file(new URL("./fixtures/final.bin.gz", import.meta.url)).arrayBuffer()));
+  const at = data.byteOffset + M * 2 + meta.layers.length * M;
+  const reference = new Float32Array(data.buffer.slice(at, at + M * 4)); // same grid as the first fixture
+  const w = radial([0.7, 1.9, 3.6, 11.3]);
+  const released = model.walk.mix.map((_, k) => new Policy(terrain, model.walk, k));
+  const [walked] = walk(released, model.walk.steps, { start });
+  const got = combine(walked, staticMap(terrain, model.static), w);
+  expect(got.reduce((s, v, i) => s + Math.abs(v - reference[i]), 0) / 2).toBeLessThan(2e-3);
 });

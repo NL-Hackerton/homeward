@@ -13,6 +13,7 @@ const ready = () => document.body.innerText.includes("Send teams") && !document.
 
 async function app() {
   const p = await context.newPage();
+  p.on("dialog", (d) => d.accept());
   await p.clock.install();
   await p.goto(APP);
   await p.locator(".chip").first().waitFor();
@@ -77,7 +78,7 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
   await until(s, "walk", 1.4);
 
   s = new Shot(p, "why");
-  await s.click(p.locator(".teams button").nth(1));
+  await s.click(p.locator(".teams button.team").nth(1));
   await s.settle(() => document.querySelectorAll(".why li").length > 2);
   await p.locator(".why").scrollIntoViewIfNeeded();
   await until(s, "why", 1.6);
@@ -93,7 +94,7 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
     await s.settle(() => ![...document.querySelectorAll("[role=status]")].some((e) => e.textContent.includes("Updating")) && !document.querySelector('[aria-label="Check the message"]'));
   };
   await say("Team 2 finished Marcy Brook twice, nothing found", 1.4);
-  await s.roll(1.6);
+  await s.roll(2.0);
   await say("footprints at Indian Falls", 0.9);
   await until(s, "field", 1.8);
 
@@ -139,10 +140,28 @@ if (wanted("world")) {
     await p.waitForTimeout(700);
     await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 50));
     const s = new Shot(p, `world${i}`);
-    await s.roll(2.1, orbit(p, 60));
+    await s.roll(1.5, orbit(p, 60));
     lengths[`world${i}`] = await s.end();
     await p.close();
   }
+}
+if (wanted("practice")) {
+  const p = await app();
+  await button(p, "Practise").click();
+  await button(p, "Start the first search").click();
+  await p.waitForFunction(() => document.body.innerText.includes("5 left"), null, { timeout: 90000 });
+  await p.waitForTimeout(3500);
+  const s = new Shot(p, "practice");
+  await Shot.freeze(p);
+  for (const [x, y] of [[850, 300], [905, 330], [800, 345], [870, 385], [940, 280]]) {
+    await p.mouse.click(x, y);
+    await s.roll(0.22);
+  }
+  await s.click(button(p, "Show where they were found"), 0.3);
+  await s.settle(() => !!document.querySelector(".compare"));
+  await s.roll(2.6);
+  lengths.practice = await s.end();
+  await p.close();
 }
 await card("problem", 1.2);
 await card("how", 1.2);

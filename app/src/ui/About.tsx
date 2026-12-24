@@ -4,6 +4,8 @@ export function About({ close }: { close: () => void }) {
       <header><h2 id="about-title">About Homeward</h2><button type="button" onClick={(e) => e.currentTarget.closest("dialog")!.close()}>Close</button></header>
       <h3>What it does</h3>
       <p>A search manager decides where to send the first teams. The usual aid is a set of distance rings around the last seen point. Homeward keeps those published distances and learns, from where people were really found, which ground on each ring is more likely.</p>
+      <h3>How well it works</h3>
+      <p>On 226 real searches it had never seen, the typical person was found after 5.8 km² searched in Homeward's order, against 8.6 km² with distance rings. Rings were still the better map in 81 of them, so compare both.</p>
       <h3>What it does not do</h3>
       <p>It does not replace a trained search manager. Its terrain preferences come from 100 past searches in Arizona and were tested on 226 others, 204 in Yosemite, 21 in the north-eastern United States and one in Washington State. Elsewhere, and for people with dementia and children, treat it as a starting point.</p>
       <h3>Privacy</h3>

@@ -1,16 +1,49 @@
 {
   "voice": "af_heart",
   "beats": [
-    { "id": "hook", "say": "Someone is missing. The first map a search team gets is a set of circles. But people don't walk in circles. They follow trails, water, and the shape of the land." },
-    { "id": "problem", "say": "Time decides. In one Virginia study, every person with dementia found within a day survived. After that, barely half did. In Japan alone, police took over nineteen thousand dementia missing reports in a single year." },
-    { "id": "report", "say": "This is Homeward. Paste the report, as it came in. A small model on your own device reads who, when and where. You check it, and map the search." },
-    { "id": "walk", "say": "Homeward reads the real ground: trails, streams, slopes, for twenty five kilometres around. Then it works out every way a person could have walked, and where they would come to rest. It gives each team the ground that matters most." },
-    { "id": "why", "say": "Every area can explain itself: how many modelled walkers ended here, and which trail brought them." },
-    { "id": "field", "say": "Then the radio starts. Marcy Brook, searched twice, nothing. The map goes dark there, and the probability moves. Footprints at Indian Falls. Now only the walks that pass there count, and the teams move with them." },
-    { "id": "offline", "say": "It hands over G P X tracks and a written briefing. And once an area is loaded, it works with no signal at all." },
-    { "id": "how", "say": "Under it is a walk we can train. Each step is learned from terrain, and the error at the place where someone was really found flows back through the whole walk. We trained it on one hundred real searches in Arizona." },
-    { "id": "result", "say": "" },
-    { "id": "world", "say": "It runs anywhere on Earth with a map. You can test yourself against real past searches." },
-    { "id": "end", "say": "It is decision support, not a replacement for a search manager. But the first teams don't have to start with circles. Homeward. Where to search first." }
+    {
+      "id": "hook",
+      "say": "Someone is missing. The first map a search team gets is a set of circles. But people don't walk in circles. They follow trails, water, and the shape of the land."
+    },
+    {
+      "id": "problem",
+      "say": "Time decides. In one Virginia study, every person with dementia found within a day survived. After that, barely half did. In Japan alone, police took over nineteen thousand dementia missing reports in a single year."
+    },
+    {
+      "id": "report",
+      "say": "This is Homeward. Paste the report, as it came in. A small model on your own device reads who, when and where. You check it, and map the search."
+    },
+    {
+      "id": "walk",
+      "say": "Homeward reads the real ground: trails, streams, slopes, for twenty five kilometres around. Then it works out every way a person could have walked, and where they would come to rest. It gives each team the ground that matters most."
+    },
+    {
+      "id": "why",
+      "say": "Every area can explain itself: how many modelled walkers ended here, and which trail brought them."
+    },
+    {
+      "id": "field",
+      "say": "Then the radio starts. Marcy Brook, searched twice, nothing. The map goes dark there, and the probability moves. Footprints at Indian Falls. Now only the walks that pass there count, and the teams move with them."
+    },
+    {
+      "id": "offline",
+      "say": "It hands over G P X tracks and a written briefing. And once an area is loaded, it works with no signal at all."
+    },
+    {
+      "id": "how",
+      "say": "Under it is a walk we can train. Each step is learned from terrain, and the error at the place where someone was really found flows back through the whole walk. We trained it on one hundred real searches in Arizona."
+    },
+    {
+      "id": "result",
+      "say": "Then we opened a test it had never seen: two hundred and twenty six real searches. With circles, the typical person is found after eight point six square kilometres. With Homeward, five point eight. About a third less ground."
+    },
+    {
+      "id": "world",
+      "say": "It runs anywhere on Earth with a map. You can test yourself against real past searches."
+    },
+    {
+      "id": "end",
+      "say": "It is decision support, not a replacement for a search manager. But the first teams don't have to start with circles. Homeward. Where to search first."
+    }
   ]
 }
