@@ -1,0 +1,142 @@
+report|dementia|La abuela no está. Tiene demencia. {A:84 años}. Estaba en el jardín {L:a las 2} y ahora no
+report|dementia|estuvo en el {P:centro de día San Blas} hasta {L:las 3:15} y después nadie sabe de él, problemas de memoria, {A:79 años}, {I:pantalón marrón de pana}
+report|dementia|residente ausente, salió de {P:Villa Pinar} sin que nadie lo notara {L:sobre la medianoche}, {C:solo lleva un camisón}
+report|dementia|mi suegra tiene alzheimer, {A:72}, cogió el autobús y creemos que bajó en {P:Puerto Viejo}. última llamada {L:11:50 am}
+report|dementia|mi papá insiste en irse a la casa del pueblo que ya no existe. {A:86 años}. falta desde {L:las 4 de la tarde}. {I:camisa a cuadros}
+report|dementia|el abuelo se ha vuelto a escapar tiene {A:90} y demencia y está helando y va {C:sin abrigo}
+report|dementia|Demencia precoz, varón {A:61 años}, última imagen {L:ayer a las 18:22} en las cámaras de {P:Residencial del Lago}
+report|dementia|se nos perdió mi mamá, se le olvidan las cosas por el Alzheimer, {A:ochenta años}, salió {L:después del desayuno}, {C:anda con bastón}
+report|hiker|Mi novia subió sola al {P:monte Hollín} y tendría que haber bajado hace rato. {A:27 años}. Me escribió desde el {P:collado} {L:a la 1:05}
+report|hiker|excursionista retrasado {P:sendero del Cobre}, varón {A:35 años}, {I:mochila verde}, último contacto {L:14:30}
+report|hiker|Nos separamos en la {P:cresta} {L:hace como dos horas} con la niebla, mi amigo no tiene mapa, tiene {A:41 años}
+report|hiker|Escalador no ha vuelto al coche. {P:Corredor norte del Averil}. Salió {L:a las 3 de la madrugada}. {I:Casco rojo}. {A:33}.
+report|hiker|dos personas hacían la {P:ruta del Lago Largo} y volvió solo una. La otra, mujer de {A:unos 55}, {C:se torció la rodilla}, quedó en la {P:tercera curva} {L:al mediodía}
+report|hiker|mi hijo está haciendo la travesía y no llama desde {L:el domingo}, iba por {P:Paso Pelado} hacia el {H:norte}
+report|hiker|senderista perdido en la niebla en {P:Loma de la Garza}, {A:sesenta y pico}, sin batería, último mensaje {L:16:10}
+report|hiker|Montañera de {A:22 años}, no hizo el contacto previsto {L:anoche}. Iba a acampar en {P:Laguna Espejo}
+report|hiker|mi esposo fue con raquetas al {P:refugio de los Alisos}, {A:48}, {C:sin linterna}, salió {L:a las 7 de la mañana}
+report|child|MI HIJA NO ESTÁ TIENE {A:4 AÑOS} POR FAVOR {P:PARQUE DEL RÍO} {L:HACE CINCO MINUTOS}
+report|child|Chico de {A:12 años} no llegó de la escuela, suele cruzar el {P:bosque Molina}, salió de clase {L:a las 2:45}
+report|child|niño de {A:3 años} salió de la tienda en la {P:parcela 14}, {C:solo con el pañal}, lo vieron por última vez {L:a medianoche}
+report|child|Niño perdido en la {P:granja de calabazas}, {A:cinco años}, {I:jersey de rayas}, {L:hace unos 20 min}
+report|child|nena de {A:8 años} salió corriendo tras una discusión {L:ayer al anochecer} hacia el {P:arroyo}, {I:botas moradas}
+report|child|bebé de {A:26 meses} desaparecido del patio en {P:calle Pinar Hondo}, tampoco está el perro. {L:10:40}
+report|child|los chicos hacían una cabaña junto a las {P:vías}. {A:9} y {A:11 años}. nadie los ve desde {L:después de comer}
+report|child|falta un scout del {P:campamento Tamarindo}, {A:13 años}, visto por última vez en {L:el recuento de las 8}, {C:necesita su autoinyector}
+report|autism|Niño de {A:8 años} con autismo salió corriendo del coche en el {P:área de servicio Río Concha} {L:hace 10 min}, teme a los perros, le atrae el agua
+report|autism|mi nieto es autista no habla tiene {A:14 años} salió {L:como a las 7 de la noche} {I:audífonos} y {I:pants grises}
+report|autism|Adulto autista, {A:32 años}, camina rápido, puede esconderse de los que lo buscan. {P:Urbanización Los Cedros}. Desde {L:ayer al mediodía}.
+report|autism|tiene asperger y se agobió en la feria, {A:16 años}, {P:recinto ferial}, {L:seis y cuarto}
+report|hunter|cazador con arco retrasado, {A:63 años}, el coche sigue en la {P:comarcal 18}. entró {L:a las 5}
+report|hunter|Mi tío seguía a un ciervo herido más allá del {P:pantano del Castor} {L:al anochecer} y perdimos la radio. {A:55 años}
+report|hunter|Cazador de {A:70 años}, {C:marcapasos}, {I:chaqueta de camuflaje}, entró en el {P:coto 12} {L:esta mañana}
+report|hunter|mi compañero de caza no apareció en el {P:cruce de la pista}. última radio {L:3:30 de la tarde}, {A:39}, {I:gorra naranja}
+report|despondent|Mi compañero de piso se despidió de todos y apagó el teléfono. {A:21 años}. Salió {L:sobre las 2 de la madrugada}
+report|despondent|varón con ideas suicidas, {A:44 años}, entró en el bosque detrás de la {P:clínica Buenavista} {L:hace 45 minutos}, quizá no quiera que lo encuentren
+report|despondent|Está muy deprimida desde el divorcio. Condujo hasta {P:Cabo Lorno} y dejó el {I:bolso} en el asiento. {A:50 años}. {L:Anoche}
+report|despondent|Mujer de {A:19 años}, publicó un mensaje de despedida {L:a las 23:47}, ubicación cerca del {P:puente de hierro}
+report|despondent|mi hermano dice que quiere quitarse la vida, {A:treinta y tantos}, a pie desde {P:Las Lomas}, {L:hace una hora}
+report|unknown|Mi madre de {A:58 años} salió a caminar {L:antes de cenar} y no vuelve. {C:Asmática}.
+report|unknown|persona desaparecida en {P:Hoya del Zorro} desde {L:el viernes por la tarde}. {A:47 años}. {I:Forro polar negro}.
+report|unknown|kayakista retrasado {P:bajo río Arenas}, {A:36 años}, {I:kayak amarillo}, salió {L:a las 9:30}
+report|unknown|mi marido fue por leña {L:hace 3 h} tiene {A:65} y {C:está mal del corazón}
+report|unknown|topógrafo, {A:71 años}, no volvió del {P:bloque 9}. {C:Necesita insulina}. Último contacto {L:13:20}
+report|unknown|esquiador perdió el último remonte. {A:24 años}. Iba a saltarse la cuerda en {P:Cuenco Este} {L:poco antes de las 4}
+report|unknown|hola mire llamo por mi vecina que tiene {A:77 años} y todos los días {L:a eso de las diez} va al {P:estanque} a dar de comer a los pájaros y hoy no ha vuelto y ya está oscureciendo
+report|unknown|señora que recogía moras perdida. {P:Turberas al norte del campo 5}. {A:54 años}. {L:A media mañana}. {I:cubo blanco}
+report|unknown|corredora de {A:unos 30 años} no volvió del {P:paseo del embalse}, salió {L:6:15 am}
+report|unknown|adulto desaparecido, {A:40 años}, última señal del móvil {P:Punta Gaviota} {L:18:05}, vehículo sin localizar
+report|unknown|se marchó del {P:hospital Santa Brígida} {L:hace 2 horas} con {I:bata de hospital}, {A:69 años}, {C:confuso tras la operación}
+searched|unknown|{P:Campo de Cobos} despejado
+searched|unknown|E2 a mando, segmento 5 hecho, {V:POD 60 %}, sin hallazgos
+searched|unknown|{P:Arroyo bajo} revisado {V:a fondo}, nada
+searched|unknown|terminado el {P:barranco oeste}. nada de nada.
+searched|unknown|hicimos una {V:búsqueda rápida} en el {P:sendero del Sauce}, ni rastro
+searched|unknown|Miramos las {P:cabañas} {V:tres veces} ya. No hay nadie.
+searched|unknown|dimos la vuelta a la {P:gravera}, {V:por encima} nada más, sin resultado
+searched|unknown|{P:Zona B} negativa, {V:peine cada 10 metros}
+searched|unknown|Nada a lo largo de {P:Quebrada Culebra}, seguimos
+searched|unknown|los perros pasaron la {P:orilla} {V:una vez}, sin rastro
+searched|unknown|{P:escuela vieja} revisada aula por aula
+searched|unknown|Terminada la batida en línea del {P:prado del Heno} {V:hombro con hombro}, cero indicios
+searched|unknown|fuimos por el {P:tendido eléctrico} desde la {P:subestación} hasta {P:Arroyo Seco}, sin huellas, nadie contesta
+searched|unknown|en las {P:cuevas} tampoco. entramos {V:hasta donde se pudo}
+searched|unknown|{P:esquina noreste} hecha, mala visibilidad, {V:un 30 por ciento quizá}, no lo vimos
+searched|unknown|MANDO, EQUIPO 6. {P:CERRO ABETO} COMPLETO. NEGATIVO.
+searched|unknown|la lancha rastreó la {P:cala}, sin contacto
+searched|unknown|térmica sobre {P:Loma Tejón} {V:dos veces}, solo ciervos
+searched|unknown|quebrada revisada, no hay nada
+searched|child|Vimos todos los parques de la {P:calle Olmo} y el niño no está en ninguno
+searched|dementia|buscamos en la {P:iglesia} y el {P:cementerio} al señor con demencia, no está
+searched|hiker|el guarda miró en el {P:refugio de los Alisos} y la {P:leñera}, no está el senderista
+searched|hunter|recorridos todos los puestos del {P:coto 12}, ni rastro del cazador
+clue|unknown|{I:bufanda roja} en el camino cerca de {P:Campo de Cobos}
+clue|unknown|Encontramos {I:huellas} junto al {P:puente}
+clue|unknown|tengo un {I:guante} aquí, mano izquierda, negro, {P:kilómetro 6}
+clue|unknown|huellas cruzando el {P:nevero}, una persona, hacia el {H:oeste}
+clue|unknown|E4 localizó {I:botella de agua} en {P:parcela 3}, todavía fría
+clue|unknown|Encontramos su {I:coche} en el {P:inicio del sendero}, cerrado con llave
+clue|unknown|el sabueso tiene rastro y va {H:cuesta arriba} desde la {P:barrera}
+clue|unknown|hay una {I:mochila} flotando en {P:Arroyo Seco}
+clue|unknown|{I:ramas rotas} y una {I:marca de resbalón} en el talud hacia la {P:ciénaga}
+clue|unknown|marcaje del perro en la {P:orilla sur}, otro marcaje 40 m más allá
+clue|unknown|{I:Cartera} con su documento en la {P:cuneta de la ruta 4}
+clue|unknown|Revisamos el {P:sendero del Sauce} y apareció un {I:audífono}
+clue|unknown|{I:CARPA} EN PIE EN {P:LAGUNA ESPEJO}, NADIE DENTRO, FALTA EL {I:SACO DE DORMIR}
+clue|unknown|se oyó un silbato por {P:Paso Pelado}, tres pitidos
+clue|unknown|{I:restos de fogata} aún calientes en el {P:refugio Halcón}
+clue|unknown|{I:Calcetín} enganchado en la cerca a las 13:05, {P:prado del Heno}
+clue|unknown|el dron detectó una fuente de calor en los {P:juncos}, vamos a ver
+clue|unknown|no es él pero encontramos su {I:sombrero} en el {P:arroyo}
+clue|child|{I:osito de peluche} en el camino cerca de la {P:parcela 14}
+clue|child|{I:pisadas descalzas} pequeñas en la arena, {P:playa sur}, tamaño de niño, hacia el {H:noreste}
+clue|hiker|el senderista firmó el {I:libro de cumbre} del {P:monte Hollín}
+clue|hunter|{I:escopeta} apoyada en un árbol en el {P:pantano del Castor}
+clue|dementia|el {I:andador} de la abuela con demencia está junto a la {P:puerta de la capilla}
+sighting|unknown|alguien lo vio en la {P:cafetería} {L:sobre las 9}
+sighting|unknown|Un testigo la vio cerca de {P:Arroyo Seco} {L:hace media hora}, caminando al {H:este}
+sighting|unknown|El de la tienda reconoció la foto, compró tabaco {L:ayer a mediodía}, {P:calle Mayor}
+sighting|unknown|un camionero avisa por radio, hombre a pie en el arcén de la {P:ruta 4}, dirección {H:norte}, {L:hace 2 min}
+sighting|unknown|vi a una mujer sentada en una roca en {P:Punta Gaviota}, {I:chaqueta azul}, {L:10:30} más o menos
+sighting|unknown|dos pescadores hablaron con él junto a la {P:presa} {L:esta tarde}. Preguntó cómo ir a {P:Hoya del Zorro}
+sighting|unknown|El piloto informa de una persona haciendo señas en {P:Loma Tejón}
+sighting|unknown|la cámara del timbre la muestra pasando por {P:calle Huerta 12} {L:a la 01:17}, {C:descalza}
+sighting|unknown|llamó uno que cree que llevó al desaparecido a {P:Puerto Viejo} {L:anoche sobre las 8}
+sighting|unknown|un guardabosques se lo cruzó {L:esta mañana temprano} cerca del {P:refugio Halcón}, {C:se veía agotado}
+sighting|unknown|LO VI IBA CAMINANDO AL {H:SUR} POR LAS {P:VÍAS} {L:AHORITA MISMO}
+sighting|hiker|unos escaladores vieron a un excursionista solo debajo del {P:collado} {L:a las 3 de la tarde}, {H:bajando}
+sighting|child|hay un niñito llorando al lado del {P:quiosco} {L:ahora mismo}, sin padres
+sighting|autism|una pasajera vio al adolescente autista del cartel bajar en {P:Los Cedros} {L:hace 20 min}
+sighting|hunter|otro cazador se lo encontró en el {P:pantano del Castor} {L:a media mañana}, dijo que seguía un rastro de sangre
+found|unknown|¡Encontrado! vivo
+found|unknown|la tenemos. {P:cobertizo de las barcas}. tiene frío, {C:deshidratada}, pero bien
+found|unknown|Persona hallada, sale caminando con el equipo 1
+found|unknown|ya volvió, estaba en casa de un amigo todo el rato, perdonen
+found|unknown|HALLAZGO. HALLAZGO. Cara oeste del {P:Cerro Abeto}. Hace falta médico, {C:inconsciente}
+found|unknown|La recogió la policía en {P:Puerto Viejo}, se cancela la búsqueda
+found|child|la niña está a salvo, se había escondido en el armario
+found|hiker|el excursionista llegó solo a la caseta del guarda, todos los equipos regresen
+found|dementia|la señora con demencia apareció en la {P:estación de autobuses}, {C:tiritando}, familia avisada
+other|unknown|todavía no hemos mirado en el {P:arroyo}
+other|unknown|¿alguien ha revisado las {P:cabañas}?
+other|unknown|vamos de camino a la {P:zona B}
+other|unknown|necesitamos relevo en {P:Loma Tejón}
+other|unknown|base aquí equipo 5 me recibe
+other|unknown|Parte del tiempo: viento del norte 30 nudos, lluvia a partir de las 5
+other|unknown|Sin empezar {P:Quebrada Culebra}. esperando cuerdas
+other|unknown|quién tiene las llaves de la barrera
+other|unknown|por favor no llamen a la familia, lo hace el enlace
+other|unknown|Nos falta la {P:orilla sur}
+other|unknown|preguntamos a todos en el {P:camping}, nadie lo ha visto
+other|unknown|ese guante es mío, no hagan caso
+other|unknown|la comida está en el puesto de mando
+other|unknown|el {P:prado del Heno} es el siguiente de la lista
+other|unknown|medio equipo atascado en el {P:vado}, no podemos cruzar
+other|unknown|Gracias a todos por venir hoy
+other|unknown|queda poca batería en la radio, cambiamos al canal 3
+other|unknown|las {P:cuevas} están sin tocar
+other|unknown|no llegamos al {P:sendero del Sauce}, se hizo de noche
+other|unknown|uno de los nuestros {C:se torció el tobillo}, vuelve a base
+other|unknown|los voluntarios nuevos se apuntan en el {P:parque de bomberos} antes de las 8
+other|unknown|¿cuántos años tiene la persona que buscamos?
+other|child|¿tenemos foto de la niña?

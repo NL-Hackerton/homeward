@@ -1,0 +1,116 @@
+{"lang": "en", "intent": "report", "category": "dementia", "text": "Mr. Okafor from Garden Court slipped past the front desk about 5:20, he's 83 and has dementia", "spans": [[16, 28, "PLACE"], [57, 67, "LAST_SEEN"], [74, 76, "AGE"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "hiker", "text": "My wife hiked out to Teacup Lake first thing this morning, she's 51, no rain gear, and the river's up", "spans": [[21, 32, "PLACE"], [33, 57, "LAST_SEEN"], [65, 67, "AGE"], [69, 81, "CONDITION"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "child", "text": "we can't find Lily, 7 years old, she was picking flowers by the stone wall 15 minutes ago", "spans": [[20, 31, "AGE"], [64, 74, "PLACE"], [75, 89, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "autism", "text": "he's autistic and he runs, 9, red crocs, out the side gate at quarter past eight", "spans": [[27, 28, "AGE"], [30, 39, "ITEM"], [49, 58, "PLACE"], [62, 80, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "hunter", "text": "muzzleloader hunter, 66, was supposed to walk out at Gate 4 by dark. Last heard 2:15 pm", "spans": [[21, 23, "AGE"], [53, 59, "PLACE"], [80, 87, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "despondent", "text": "My daughter wrote that we'd be better off without her. 17. Since about nine last night", "spans": [[55, 57, "AGE"], [65, 86, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "unknown", "text": "Male 59 walked away from his broken down truck on Forest Road 212, west, two nights ago", "spans": [[5, 7, "AGE"], [50, 65, "PLACE"], [67, 71, "HEADING"], [73, 87, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "report", "category": "unknown", "text": "coworker didn't come back from checking the pump station, 42, type 1 diabetes", "spans": [[44, 56, "PLACE"], [58, 60, "AGE"], [62, 77, "CONDITION"]], "src": "authored"}
+{"lang": "en", "intent": "searched", "category": "unknown", "text": "the old orchard road is finished, both ditches, zero", "spans": [[4, 20, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "searched", "category": "unknown", "text": "We've done Tract 9 one time through, visibility okay, nobody there", "spans": [[11, 18, "PLACE"], [19, 35, "COVERAGE"]], "src": "authored"}
+{"lang": "en", "intent": "searched", "category": "unknown", "text": "horse team rode the rim end to end, no sign of the subject", "spans": [[20, 23, "PLACE"], [24, 34, "COVERAGE"]], "src": "authored"}
+{"lang": "en", "intent": "searched", "category": "child", "text": "kid isn't in any of the hay barns, looked carefully", "spans": [[24, 33, "PLACE"], [42, 51, "COVERAGE"]], "src": "authored"}
+{"lang": "en", "intent": "clue", "category": "unknown", "text": "one crutch leaning on the guardrail", "spans": [[4, 10, "ITEM"], [26, 35, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "clue", "category": "unknown", "text": "possible heel mark heading upstream just past the weir", "spans": [[9, 18, "ITEM"], [27, 35, "HEADING"], [50, 54, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "clue", "category": "unknown", "text": "dog went crazy at the drain pipe", "spans": [[22, 32, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "clue", "category": "hiker", "text": "trekking pole matches the hiker's, Teacup Lake outlet", "spans": [[0, 13, "ITEM"], [35, 46, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "sighting", "category": "unknown", "text": "the mailman passed him right around 11 on Sutter Road, going north", "spans": [[23, 38, "LAST_SEEN"], [42, 53, "PLACE"], [61, 66, "HEADING"]], "src": "authored"}
+{"lang": "en", "intent": "sighting", "category": "unknown", "text": "My kids saw a man lying in the ditch yesterday before supper", "spans": [[31, 36, "PLACE"], [37, 60, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "sighting", "category": "unknown", "text": "webcam at the ski lodge has her at 6:58 am, white hat", "spans": [[14, 23, "PLACE"], [35, 42, "LAST_SEEN"], [44, 53, "ITEM"]], "src": "authored"}
+{"lang": "en", "intent": "sighting", "category": "child", "text": "there's a girl alone on the swings right this minute, maybe that's her", "spans": [[28, 34, "PLACE"], [35, 52, "LAST_SEEN"]], "src": "authored"}
+{"lang": "en", "intent": "found", "category": "unknown", "text": "he's alive, drain pipe, hypothermic, send the ambulance to Gate 4", "spans": [[12, 22, "PLACE"], [24, 35, "CONDITION"], [59, 65, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "found", "category": "unknown", "text": "cancel everyone, she's at her sister's", "spans": [], "src": "authored"}
+{"lang": "en", "intent": "found", "category": "child", "text": "kid found, happy and muddy", "spans": [], "src": "authored"}
+{"lang": "en", "intent": "other", "category": "unknown", "text": "we're not done with Tract 9, don't mark it", "spans": [[20, 27, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "other", "category": "unknown", "text": "when is the next briefing", "spans": [], "src": "authored"}
+{"lang": "en", "intent": "other", "category": "unknown", "text": "I need two people with chainsaws at Forest Road 212", "spans": [[36, 51, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "other", "category": "unknown", "text": "no one's been to the rim since the snow started", "spans": [[21, 24, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "other", "category": "unknown", "text": "heading back for fuel then we'll start the hay barns", "spans": [[43, 52, "PLACE"]], "src": "authored"}
+{"lang": "en", "intent": "other", "category": "unknown", "text": "is the white hat hers or not? family says no", "spans": [[7, 16, "ITEM"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "dementia", "text": "은빛마을 3단지 사시는 83세 어르신이 5시 20분쯤 나가셨는데 치매가 있으십니다", "spans": [[0, 8, "PLACE"], [13, 16, "AGE"], [22, 29, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "hiker", "text": "집사람이 오늘 새벽같이 찻잔봉에 등산 갔는데 51세고 비옷도 없어요", "spans": [[5, 12, "LAST_SEEN"], [13, 16, "PLACE"], [25, 28, "AGE"], [30, 37, "CONDITION"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "child", "text": "일곱 살 딸아이가 돌담 옆에서 꽃 꺾고 있었는데 15분 전부터 안 보여요", "spans": [[0, 4, "AGE"], [10, 12, "PLACE"], [27, 32, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "autism", "text": "자폐가 있고 자꾸 뛰어다니는 아이예요 9살 빨간 크록스 8시 15분에 옆문으로 나갔어요", "spans": [[21, 23, "AGE"], [24, 30, "ITEM"], [31, 37, "LAST_SEEN"], [39, 41, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "hunter", "text": "엽총 들고 노루 잡으러 간 66세 남자분이 4번 차단문으로 안 나오셨어요 마지막 연락 오후 2시 15분", "spans": [[15, 18, "AGE"], [24, 30, "PLACE"], [48, 57, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "despondent", "text": "딸이 자기 없는 게 낫겠다고 써 놓고 나갔어요 17살 어젯밤 9시부터요", "spans": [[26, 29, "AGE"], [30, 36, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "unknown", "text": "59세 남자, 고장 난 트럭 두고 산림도로 212에서 서쪽으로 걸어감, 그저께 밤", "spans": [[0, 3, "AGE"], [19, 27, "PLACE"], [30, 32, "HEADING"], [40, 45, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ko", "intent": "report", "category": "unknown", "text": "동료가 펌프장 점검하러 갔다가 안 와요 42세, 1형 당뇨", "spans": [[4, 7, "PLACE"], [22, 25, "AGE"], [27, 32, "CONDITION"]], "src": "authored"}
+{"lang": "ko", "intent": "searched", "category": "unknown", "text": "옛 과수원길 끝났습니다 도랑 양쪽 다 봤고 없어요", "spans": [[0, 6, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "searched", "category": "unknown", "text": "9번 필지 한 차례 돌았고 시야 괜찮았는데 아무도 없었어요", "spans": [[0, 5, "PLACE"], [6, 10, "COVERAGE"]], "src": "authored"}
+{"lang": "ko", "intent": "searched", "category": "unknown", "text": "기마대가 분지 가장자리 끝까지 돌았는데 흔적 없답니다", "spans": [[5, 12, "PLACE"], [13, 16, "COVERAGE"]], "src": "authored"}
+{"lang": "ko", "intent": "searched", "category": "child", "text": "건초 창고들 조심히 다 봤는데 애는 없네요", "spans": [[0, 5, "PLACE"], [7, 10, "COVERAGE"]], "src": "authored"}
+{"lang": "ko", "intent": "clue", "category": "unknown", "text": "가드레일에 목발 하나 기대어 있어요", "spans": [[0, 4, "PLACE"], [6, 8, "ITEM"]], "src": "authored"}
+{"lang": "ko", "intent": "clue", "category": "unknown", "text": "보 지나자마자 뒤꿈치 자국 같은 게 상류로 나 있습니다", "spans": [[0, 1, "PLACE"], [8, 14, "ITEM"], [20, 22, "HEADING"]], "src": "authored"}
+{"lang": "ko", "intent": "clue", "category": "unknown", "text": "개가 배수관 앞에서 난리입니다", "spans": [[3, 6, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "clue", "category": "hiker", "text": "등산 스틱 그 등산객 거랑 같아요 찻잔봉 아래", "spans": [[0, 5, "ITEM"], [19, 22, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "sighting", "category": "unknown", "text": "집배원이 11시쯤 서당길에서 북쪽으로 가는 걸 지나쳤대요", "spans": [[5, 9, "LAST_SEEN"], [10, 13, "PLACE"], [16, 18, "HEADING"]], "src": "authored"}
+{"lang": "ko", "intent": "sighting", "category": "unknown", "text": "우리 애들이 어제 저녁 먹기 전에 도랑에 누워 있는 남자를 봤대요", "spans": [[7, 17, "LAST_SEEN"], [19, 21, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "sighting", "category": "unknown", "text": "스키장 산장 웹캠에 아침 6시 58분에 나옵니다 흰 모자", "spans": [[0, 6, "PLACE"], [11, 20, "LAST_SEEN"], [27, 31, "ITEM"]], "src": "authored"}
+{"lang": "ko", "intent": "sighting", "category": "child", "text": "지금 그네에 여자애 혼자 있는데 그 애 아닐까요", "spans": [[0, 2, "LAST_SEEN"], [3, 5, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "found", "category": "unknown", "text": "살아 있습니다 배수관 안이고 저체온증 구급차 4번 차단문으로 보내 주세요", "spans": [[8, 11, "PLACE"], [16, 20, "CONDITION"], [25, 31, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "found", "category": "unknown", "text": "다 취소해 주세요 언니네 집에 있었대요", "spans": [], "src": "authored"}
+{"lang": "ko", "intent": "found", "category": "child", "text": "애 찾았습니다 흙투성이지만 멀쩡해요", "spans": [], "src": "authored"}
+{"lang": "ko", "intent": "other", "category": "unknown", "text": "9번 필지 아직 안 끝났으니 표시하지 마세요", "spans": [[0, 5, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "other", "category": "unknown", "text": "다음 회의 언제입니까", "spans": [], "src": "authored"}
+{"lang": "ko", "intent": "other", "category": "unknown", "text": "산림도로 212에 톱 가진 사람 두 명 필요", "spans": [[0, 8, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "other", "category": "unknown", "text": "눈 온 뒤로 분지 가장자리에는 아무도 안 갔어요", "spans": [[7, 14, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "other", "category": "unknown", "text": "기름 넣고 와서 건초 창고 시작할게요", "spans": [[9, 14, "PLACE"]], "src": "authored"}
+{"lang": "ko", "intent": "other", "category": "unknown", "text": "흰 모자 그분 거 맞나요? 가족은 아니라는데", "spans": [[0, 4, "ITEM"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "dementia", "text": "ガーデンコートの83歳の男性が5時20分ごろ受付をすり抜けて外へ。認知症です", "spans": [[0, 7, "PLACE"], [8, 11, "AGE"], [15, 22, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "hiker", "text": "家内が今朝早く茶碗岳へハイキングに出ました。51歳、雨具なし、川は増水しています", "spans": [[3, 7, "LAST_SEEN"], [7, 10, "PLACE"], [22, 25, "AGE"], [26, 30, "CONDITION"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "child", "text": "7歳の娘が見つかりません 石垣のそばで花を摘んでいました 15分前です", "spans": [[0, 2, "AGE"], [13, 15, "PLACE"], [29, 33, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "autism", "text": "自閉症で走り出す子です 9歳 赤いクロックス 8時15分に脇の門から出ました", "spans": [[12, 14, "AGE"], [15, 22, "ITEM"], [23, 28, "LAST_SEEN"], [29, 32, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "hunter", "text": "銃猟の66歳男性が日暮れまでに4番ゲートへ出てくるはずが来ない。最後の連絡は午後2時15分", "spans": [[3, 6, "AGE"], [15, 20, "PLACE"], [38, 45, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "despondent", "text": "娘が「私がいない方がいい」と書き置きして出ました 17歳 昨夜9時ごろから", "spans": [[25, 28, "AGE"], [29, 35, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "unknown", "text": "59歳男性、故障した車を置いて林道212号を西へ歩いた、おとといの夜", "spans": [[0, 3, "AGE"], [15, 21, "PLACE"], [22, 23, "HEADING"], [28, 34, "LAST_SEEN"]], "src": "authored"}
+{"lang": "ja", "intent": "report", "category": "unknown", "text": "同僚がポンプ場の点検から戻りません。42歳、1型糖尿病", "spans": [[3, 7, "PLACE"], [18, 21, "AGE"], [22, 27, "CONDITION"]], "src": "authored"}
+{"lang": "ja", "intent": "searched", "category": "unknown", "text": "旧果樹園道終わりました、両側の溝も見てゼロです", "spans": [[0, 5, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "searched", "category": "unknown", "text": "9番地区を一回通りました、視界は良好、誰もいません", "spans": [[0, 4, "PLACE"], [5, 7, "COVERAGE"]], "src": "authored"}
+{"lang": "ja", "intent": "searched", "category": "unknown", "text": "騎馬隊が外輪を端まで回りましたが形跡なし", "spans": [[4, 6, "PLACE"], [7, 10, "COVERAGE"]], "src": "authored"}
+{"lang": "ja", "intent": "searched", "category": "child", "text": "干し草小屋は注意深く見たけど子どもはいない", "spans": [[0, 5, "PLACE"], [6, 10, "COVERAGE"]], "src": "authored"}
+{"lang": "ja", "intent": "clue", "category": "unknown", "text": "ガードレールに松葉杖が一本立てかけてある", "spans": [[0, 6, "PLACE"], [7, 10, "ITEM"]], "src": "authored"}
+{"lang": "ja", "intent": "clue", "category": "unknown", "text": "堰を過ぎてすぐ、かかとの跡らしきものが上流へ", "spans": [[0, 1, "PLACE"], [8, 13, "ITEM"], [19, 21, "HEADING"]], "src": "authored"}
+{"lang": "ja", "intent": "clue", "category": "unknown", "text": "排水管で犬が大騒ぎしています", "spans": [[0, 3, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "clue", "category": "hiker", "text": "トレッキングポール、登山者のと同じ物です、茶碗岳の下", "spans": [[0, 9, "ITEM"], [21, 24, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "sighting", "category": "unknown", "text": "郵便屋さんが11時ごろ寺子屋通りを北へ行くのを見ています", "spans": [[6, 11, "LAST_SEEN"], [11, 16, "PLACE"], [17, 18, "HEADING"]], "src": "authored"}
+{"lang": "ja", "intent": "sighting", "category": "unknown", "text": "うちの子たちが昨日の夕飯前に溝で横になっている男の人を見たって", "spans": [[7, 13, "LAST_SEEN"], [14, 15, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "sighting", "category": "unknown", "text": "スキー場のロッジのカメラに朝6時58分に映ってます 白い帽子", "spans": [[0, 8, "PLACE"], [13, 19, "LAST_SEEN"], [26, 30, "ITEM"]], "src": "authored"}
+{"lang": "ja", "intent": "sighting", "category": "child", "text": "今ブランコに女の子が一人でいるけど、その子では？", "spans": [[0, 1, "LAST_SEEN"], [1, 5, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "found", "category": "unknown", "text": "生きてます、排水管の中、低体温、救急車を4番ゲートへ", "spans": [[6, 9, "PLACE"], [12, 15, "CONDITION"], [20, 25, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "found", "category": "unknown", "text": "全部中止してください、お姉さんの家にいました", "spans": [], "src": "authored"}
+{"lang": "ja", "intent": "found", "category": "child", "text": "子ども見つかりました、泥だらけだけど元気です", "spans": [], "src": "authored"}
+{"lang": "ja", "intent": "other", "category": "unknown", "text": "9番地区はまだ途中です、済みにしないで", "spans": [[0, 4, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "other", "category": "unknown", "text": "次のミーティングはいつですか", "spans": [], "src": "authored"}
+{"lang": "ja", "intent": "other", "category": "unknown", "text": "林道212号にチェーンソーを持った人を2人お願いします", "spans": [[0, 6, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "other", "category": "unknown", "text": "雪が降り始めてから外輪には誰も行っていません", "spans": [[9, 11, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "other", "category": "unknown", "text": "給油してから干し草小屋を始めます", "spans": [[6, 11, "PLACE"]], "src": "authored"}
+{"lang": "ja", "intent": "other", "category": "unknown", "text": "その白い帽子は本人の？ご家族は違うと言ってます", "spans": [[2, 6, "ITEM"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "dementia", "text": "El señor Okafor de Jardines de la Corte se escabulló de recepción como a las 5:20, tiene 83 y demencia", "spans": [[19, 39, "PLACE"], [66, 81, "LAST_SEEN"], [89, 91, "AGE"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "hiker", "text": "Mi mujer se fue de ruta a la laguna Tacita a primera hora de la mañana, 51 años, sin ropa de lluvia, y el río viene crecido", "spans": [[29, 42, "PLACE"], [43, 70, "LAST_SEEN"], [72, 79, "AGE"], [81, 99, "CONDITION"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "child", "text": "no encontramos a Lucía, 7 años, cogía flores junto al muro de piedra hace 15 minutos", "spans": [[24, 30, "AGE"], [54, 68, "PLACE"], [69, 84, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "autism", "text": "es autista y se escapa corriendo, 9 años, crocs rojos, salió por el portillo lateral a las ocho y cuarto", "spans": [[34, 40, "AGE"], [42, 53, "ITEM"], [68, 84, "PLACE"], [85, 104, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "hunter", "text": "cazador con escopeta, 66 años, tenía que salir por la puerta 4 antes de anochecer. Última señal 2:15 pm", "spans": [[22, 29, "AGE"], [54, 62, "PLACE"], [96, 103, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "despondent", "text": "Mi hija escribió que estaríamos mejor sin ella. 17 años. Desde anoche a las nueve", "spans": [[48, 55, "AGE"], [63, 81, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "unknown", "text": "Varón de 59 dejó su camión averiado en la pista forestal 212 y echó a andar al oeste, anteanoche", "spans": [[9, 11, "AGE"], [42, 60, "PLACE"], [79, 84, "HEADING"], [86, 96, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "report", "category": "unknown", "text": "un compañero no vuelve de revisar la estación de bombeo, 42 años, diabetes tipo 1", "spans": [[37, 55, "PLACE"], [57, 64, "AGE"], [66, 81, "CONDITION"]], "src": "authored"}
+{"lang": "es", "intent": "searched", "category": "unknown", "text": "el camino del huerto viejo está acabado, las dos cunetas, cero", "spans": [[3, 26, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "searched", "category": "unknown", "text": "Pasamos una sola vez por el lote 9, buena visibilidad, no había nadie", "spans": [[8, 20, "COVERAGE"], [28, 34, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "searched", "category": "unknown", "text": "los de a caballo hicieron el borde del cráter entero, ni señal", "spans": [[29, 45, "PLACE"], [46, 52, "COVERAGE"]], "src": "authored"}
+{"lang": "es", "intent": "searched", "category": "child", "text": "el crío no está en los pajares, miramos con calma", "spans": [[23, 30, "PLACE"], [40, 49, "COVERAGE"]], "src": "authored"}
+{"lang": "es", "intent": "clue", "category": "unknown", "text": "una muleta apoyada en el quitamiedos", "spans": [[4, 10, "ITEM"], [25, 36, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "clue", "category": "unknown", "text": "posible marca de talón aguas arriba pasado el azud", "spans": [[8, 22, "ITEM"], [23, 35, "HEADING"], [46, 50, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "clue", "category": "unknown", "text": "el perro se volvió loco en el tubo de desagüe", "spans": [[30, 45, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "clue", "category": "hiker", "text": "el bastón de trekking es igual al del senderista, salida de la laguna Tacita", "spans": [[3, 21, "ITEM"], [63, 76, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "sighting", "category": "unknown", "text": "el cartero se lo cruzó sobre las 11 en la calle Zapatero, iba al norte", "spans": [[23, 35, "LAST_SEEN"], [42, 56, "PLACE"], [65, 70, "HEADING"]], "src": "authored"}
+{"lang": "es", "intent": "sighting", "category": "unknown", "text": "Mis hijos vieron a un hombre tumbado en la zanja ayer antes de la cena", "spans": [[43, 48, "PLACE"], [49, 70, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "sighting", "category": "unknown", "text": "la webcam del albergue de esquí la tiene a las 6:58, gorro blanco", "spans": [[14, 31, "PLACE"], [41, 51, "LAST_SEEN"], [53, 65, "ITEM"]], "src": "authored"}
+{"lang": "es", "intent": "sighting", "category": "child", "text": "hay una niña sola en los columpios en este momento, igual es ella", "spans": [[25, 34, "PLACE"], [35, 50, "LAST_SEEN"]], "src": "authored"}
+{"lang": "es", "intent": "found", "category": "unknown", "text": "está vivo, tubo de desagüe, hipotérmico, manden la ambulancia a la puerta 4", "spans": [[11, 26, "PLACE"], [28, 39, "CONDITION"], [67, 75, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "found", "category": "unknown", "text": "cancelen todo, está en casa de su hermana", "spans": [], "src": "authored"}
+{"lang": "es", "intent": "found", "category": "child", "text": "crío encontrado, contento y lleno de barro", "spans": [], "src": "authored"}
+{"lang": "es", "intent": "other", "category": "unknown", "text": "no hemos terminado el lote 9, no lo marquen", "spans": [[22, 28, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "other", "category": "unknown", "text": "cuándo es la próxima reunión", "spans": [], "src": "authored"}
+{"lang": "es", "intent": "other", "category": "unknown", "text": "Necesito dos personas con motosierra en la pista forestal 212", "spans": [[43, 61, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "other", "category": "unknown", "text": "nadie ha ido al borde del cráter desde que empezó a nevar", "spans": [[16, 32, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "other", "category": "unknown", "text": "volvemos a repostar y luego empezamos con los pajares", "spans": [[46, 53, "PLACE"]], "src": "authored"}
+{"lang": "es", "intent": "other", "category": "unknown", "text": "¿el gorro blanco es suyo o no? la familia dice que no", "spans": [[4, 16, "ITEM"]], "src": "authored"}

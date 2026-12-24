@@ -1,0 +1,29 @@
+report|dementia|{P:은빛마을 3단지} 사시는 {A:83세} 어르신이 {L:5시 20분쯤} 나가셨는데 치매가 있으십니다
+report|hiker|집사람이 {L:오늘 새벽같이} {P:찻잔봉}에 등산 갔는데 {A:51세}고 {C:비옷도 없어요}
+report|child|{A:일곱 살} 딸아이가 {P:돌담} 옆에서 꽃 꺾고 있었는데 {L:15분 전}부터 안 보여요
+report|autism|자폐가 있고 자꾸 뛰어다니는 아이예요 {A:9살} {I:빨간 크록스} {L:8시 15분}에 {P:옆문}으로 나갔어요
+report|hunter|엽총 들고 노루 잡으러 간 {A:66세} 남자분이 {P:4번 차단문}으로 안 나오셨어요 마지막 연락 {L:오후 2시 15분}
+report|despondent|딸이 자기 없는 게 낫겠다고 써 놓고 나갔어요 {A:17살} {L:어젯밤 9시}부터요
+report|unknown|{A:59세} 남자, 고장 난 트럭 두고 {P:산림도로 212}에서 {H:서쪽}으로 걸어감, {L:그저께 밤}
+report|unknown|동료가 {P:펌프장} 점검하러 갔다가 안 와요 {A:42세}, {C:1형 당뇨}
+searched|unknown|{P:옛 과수원길} 끝났습니다 도랑 양쪽 다 봤고 없어요
+searched|unknown|{P:9번 필지} {V:한 차례} 돌았고 시야 괜찮았는데 아무도 없었어요
+searched|unknown|기마대가 {P:분지 가장자리} {V:끝까지} 돌았는데 흔적 없답니다
+searched|child|{P:건초 창고}들 {V:조심히} 다 봤는데 애는 없네요
+clue|unknown|{P:가드레일}에 {I:목발} 하나 기대어 있어요
+clue|unknown|{P:보} 지나자마자 {I:뒤꿈치 자국} 같은 게 {H:상류}로 나 있습니다
+clue|unknown|개가 {P:배수관} 앞에서 난리입니다
+clue|hiker|{I:등산 스틱} 그 등산객 거랑 같아요 {P:찻잔봉} 아래
+sighting|unknown|집배원이 {L:11시쯤} {P:서당길}에서 {H:북쪽}으로 가는 걸 지나쳤대요
+sighting|unknown|우리 애들이 {L:어제 저녁 먹기 전}에 {P:도랑}에 누워 있는 남자를 봤대요
+sighting|unknown|{P:스키장 산장} 웹캠에 {L:아침 6시 58분}에 나옵니다 {I:흰 모자}
+sighting|child|{L:지금} {P:그네}에 여자애 혼자 있는데 그 애 아닐까요
+found|unknown|살아 있습니다 {P:배수관} 안이고 {C:저체온증} 구급차 {P:4번 차단문}으로 보내 주세요
+found|unknown|다 취소해 주세요 언니네 집에 있었대요
+found|child|애 찾았습니다 흙투성이지만 멀쩡해요
+other|unknown|{P:9번 필지} 아직 안 끝났으니 표시하지 마세요
+other|unknown|다음 회의 언제입니까
+other|unknown|{P:산림도로 212}에 톱 가진 사람 두 명 필요
+other|unknown|눈 온 뒤로 {P:분지 가장자리}에는 아무도 안 갔어요
+other|unknown|기름 넣고 와서 {P:건초 창고} 시작할게요
+other|unknown|{I:흰 모자} 그분 거 맞나요? 가족은 아니라는데

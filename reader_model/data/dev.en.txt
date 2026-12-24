@@ -1,0 +1,29 @@
+report|dementia|Mr. Okafor from {P:Garden Court} slipped past the front desk {L:about 5:20}, he's {A:83} and has dementia
+report|hiker|My wife hiked out to {P:Teacup Lake} {L:first thing this morning}, she's {A:51}, {C:no rain gear}, and the river's up
+report|child|we can't find Lily, {A:7 years old}, she was picking flowers by the {P:stone wall} {L:15 minutes ago}
+report|autism|he's autistic and he runs, {A:9}, {I:red crocs}, out the {P:side gate} at {L:quarter past eight}
+report|hunter|muzzleloader hunter, {A:66}, was supposed to walk out at {P:Gate 4} by dark. Last heard {L:2:15 pm}
+report|despondent|My daughter wrote that we'd be better off without her. {A:17}. Since {L:about nine last night}
+report|unknown|Male {A:59} walked away from his broken down truck on {P:Forest Road 212}, {H:west}, {L:two nights ago}
+report|unknown|coworker didn't come back from checking the {P:pump station}, {A:42}, {C:type 1 diabetes}
+searched|unknown|the {P:old orchard road} is finished, both ditches, zero
+searched|unknown|We've done {P:Tract 9} {V:one time through}, visibility okay, nobody there
+searched|unknown|horse team rode the {P:rim} {V:end to end}, no sign of the subject
+searched|child|kid isn't in any of the {P:hay barns}, looked {V:carefully}
+clue|unknown|one {I:crutch} leaning on the {P:guardrail}
+clue|unknown|possible {I:heel mark} heading {H:upstream} just past the {P:weir}
+clue|unknown|dog went crazy at the {P:drain pipe}
+clue|hiker|{I:trekking pole} matches the hiker's, {P:Teacup Lake} outlet
+sighting|unknown|the mailman passed him {L:right around 11} on {P:Sutter Road}, going {H:north}
+sighting|unknown|My kids saw a man lying in the {P:ditch} {L:yesterday before supper}
+sighting|unknown|webcam at the {P:ski lodge} has her at {L:6:58 am}, {I:white hat}
+sighting|child|there's a girl alone on the {P:swings} {L:right this minute}, maybe that's her
+found|unknown|he's alive, {P:drain pipe}, {C:hypothermic}, send the ambulance to {P:Gate 4}
+found|unknown|cancel everyone, she's at her sister's
+found|child|kid found, happy and muddy
+other|unknown|we're not done with {P:Tract 9}, don't mark it
+other|unknown|when is the next briefing
+other|unknown|I need two people with chainsaws at {P:Forest Road 212}
+other|unknown|no one's been to the {P:rim} since the snow started
+other|unknown|heading back for fuel then we'll start the {P:hay barns}
+other|unknown|is the {I:white hat} hers or not? family says no

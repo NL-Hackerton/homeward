@@ -1,0 +1,64 @@
+report|dementia|Mi padre de {A:81 años} salió de la {P:residencia Los Olmos} {L:hace hora y media}, tiene alzhéimer y no sabe volver
+report|dementia|Desaparecida mujer {A:76 años}, demencia vascular, vista por última vez {L:06:40} en la {P:parada de Valdemorillas}, {I:chaqueta beis}, {C:descalza}
+report|hiker|Hola, mi marido tenía que volver del {P:pico Corvachón} a las seis. Salió {L:sobre las 8 de la mañana} y el móvil no da señal. Tiene {A:44} y lleva {I:cortavientos naranja}.
+report|hiker|Senderista solo, {A:29 años}, partió de la {P:laguna del Quebranto} {L:ayer a las 10:15}, ruta prevista por el {P:collado de la Losa}. No ha regresado.
+report|child|por favor ayuda mi hijo no aparece tiene {A:6 añitos} estaba jugando detrás de las {P:duchas del camping} {L:hace veinte minutos} lleva un {I:pijama de dinosaurios}
+report|child|Niña de {A:9 años} separada de su grupo escolar en la {P:garganta de Morancho}, último recuento {L:13:30}. {I:Mochila rosa}, asmática, {C:no lleva el inhalador}.
+report|autism|Niño autista de {A:11 años}, no habla. Se escapó por la puerta de atrás {L:poco después de las 4}. Le encanta el agua, seguro que va al {P:canal}.
+report|autism|buscamos a mi hermana, tiene {A:23} y es autista, bajó del autobús en {P:Cruce de Hontanas} {L:al mediodía} y no responde a desconocidos
+report|hunter|Cazador de jabalí sin regresar al puesto. {A:58 años}, salió {L:antes del amanecer} hacia el {P:barranco Tamujo}. {C:Rodilla mala}.
+report|hunter|MI HERMANO SALIÓ A CAZAR {L:AYER POR LA MAÑANA} CERCA DE {P:LLANOS DEL ACEBO} Y NO HA VUELTO AL COCHE TIENE {A:37}
+report|despondent|Dejó una nota de despedida en la cocina y tiene el teléfono apagado. {A:34 años}, la vieron {L:anoche a las 9 y 20} en el {P:puente de Alisar}.
+report|despondent|Varón de {A:casi 50 años}, perdió el trabajo y le dijo a un amigo que ya no puede más. Su {I:Volvo gris} está en la {P:cantera Pelayo} desde {L:esta mañana}.
+report|unknown|Desaparecida Diana R., {A:52}. Fue a pasear al perro por el {P:arroyo Marrubio} {L:hace tres horas}. {I:Impermeable azul marino}, {I:vaqueros}.
+report|unknown|el vecino de {A:88 años} no está en casa, la puerta abierta de par en par. lo vieron {L:a las dos y media}. {C:toma anticoagulantes}
+report|unknown|Señora de {A:67} que fue a por setas y no vuelve, entró en los {P:pinos del molino de Orcaz} {L:sobre el mediodía}, {C:es diabética} y {C:no lleva comida}
+report|hiker|corredora de montaña, {A:31 años}, empezó la {P:vuelta del Helechal} {L:a las 5:45}, {C:solo pantalón corto y camiseta}. El reloj marcaba rumbo {H:sureste} antes de perder señal
+report|child|Dos hermanos de {A:7} y {A:10 años} no han vuelto de pescar en la {P:charca Tenca}. El tendero los vio {L:a las cinco menos cuarto}.
+report|dementia|Tiene {A:setenta y tantos}, por la tarde se desorienta mucho por la demencia y cree que aún trabaja en el {P:aserradero}. Falta desde {L:anoche}.
+report|unknown|a todas las unidades, varón de {A:26 años} abandonó a pie un accidente en la {P:carretera 61} {L:hace 40 min}, {C:posible golpe en la cabeza}, iba hacia el {H:oeste}
+searched|unknown|Equipo 4, {P:marisma del Gavión} terminada, sin novedad.
+searched|unknown|hemos recorrido las dos orillas del {P:arroyo Pilones} {V:dos veces} y ni rastro
+searched|unknown|{P:Sector D7} batido, {V:cobertura del 70 %}, resultado negativo
+searched|unknown|dimos una {V:pasada rápida} en coche por el {P:camino de la cantera}, no vimos nada
+searched|unknown|recibido base, granero y {P:silo de los Hervás} revisados {V:de arriba abajo}, vacíos
+searched|child|La unidad canina acabó el {P:prado de las Alondras}, sin marcajes, el niño no está aquí
+searched|unknown|bajamos al {P:barranco bajo la peña del Pinzón}, mucha maleza, yo diría que {V:la mitad} como mucho, nada
+searched|unknown|VUELO DE DRON SOBRE {P:EMBALSE NORTE} HECHO. SIN SEÑALES DE CALOR.
+searched|hiker|Peinada la {P:vuelta del Helechal} de punta a punta {V:con silbato cada 100 m}, no localizamos al excursionista
+searched|unknown|nada en el {P:embarcadero}, nada en el {P:merendero}. pasamos al siguiente
+clue|unknown|Tenemos una {I:huella de bota}, un 44 más o menos, en el barro junto al {P:arroyo Pilones}
+clue|unknown|Encontré un {I:gorro de lana azul} en un poste, {P:pastizal este}. Podría ser suyo.
+clue|unknown|el perro tira fuerte hacia el {H:norte} desde la {P:pista forestal}
+clue|child|Base, aquí equipo 2. Una {I:zapatilla} pequeña con velcro en la {P:alcantarilla de la calle Molino}. Coincide con lo que dijo la madre.
+clue|unknown|hay un {I:envoltorio de caramelo} y {I:pisadas recientes} que van {H:río abajo} desde la {P:pasarela}
+clue|unknown|A las 14:12 localizamos un {I:bastón} unos 50 metros por debajo de la {P:peña del Pinzón}
+clue|unknown|buscando en la {P:marisma del Gavión}, de momento solo una {I:manga rota} enganchada en el alambre
+clue|hunter|{I:casquillo} y {I:chaleco naranja} bajo un árbol cerca de {P:Llanos del Acebo}, el cazador no puede andar lejos
+clue|unknown|Su {I:móvil} acaba de dar señal en la {P:antena del cerro Quesada}
+clue|unknown|el perro marcó en la {P:vieja caseta de bombeo}, el guía pide otro can para confirmar
+sighting|unknown|Una ciclista dice que se cruzó con un anciano en {I:zapatillas de casa} por el {P:camino de Tejares} {L:sobre las 7:15}
+sighting|unknown|Creo que he visto a la señora del cartel, estaba sentada en la {P:parada de Valdemorillas} {L:hace diez minutos}
+sighting|child|La de la gasolinera vio a una niña pequeña sola andando hacia el {H:sur} por la {P:nacional 9} {L:a eso de las 3:40 de la tarde}
+sighting|unknown|llaman diciendo que alguien con esa descripción cruzó la {P:vía del tren} {L:justo antes de anochecer}, {C:cojeando mucho}
+sighting|hiker|dos montañeros se lo encontraron {L:ayer por la tarde} en el {P:collado de la Losa}, dijo que bajaba por el {H:este}, parecía bien
+sighting|unknown|La cámara de fauna del {P:barranco Tamujo} captó a una persona {L:a las 04:52}, {I:sudadera oscura}, subiendo {H:ladera arriba}
+sighting|child|un cazador nos dijo que vio a un crío con {I:abrigo amarillo} cerca de la {P:charca Tenca} {L:esta mañana}
+sighting|unknown|posible contacto visual, una persona en la cresta sobre la {P:laguna del Quebranto}, hace señas, muy lejos para confirmar
+sighting|unknown|el conductor del bus recuerda que se bajó en {P:Alisar} {L:el martes por la noche}, {C:sin abrigo}, hablando solo
+sighting|dementia|llamó un granjero, una anciana con demencia tocó a su puerta {L:hace una hora} preguntando por su madre y se fue hacia el {P:huerto}
+found|unknown|ENCONTRADO SANO Y SALVO. {P:Silo de los Hervás}, con frío pero habla.
+found|child|¡Lo tenemos! Está bien, dormía en el {P:pajar}. Avisad a su madre.
+found|unknown|persona localizada 300 m al norte del {P:cerro Quesada}, consciente, {C:tobillo roto}, pedimos camilla
+found|unknown|podéis suspender la búsqueda, acaba de entrar por la puerta de casa
+found|hiker|El senderista está con nosotros en el {P:collado de la Losa}, {C:hipotermia leve}, bajamos andando
+other|unknown|aún no hemos buscado en la {P:marisma del Gavión}, empezamos tras la reunión
+other|unknown|¿a qué hora es el relevo?
+other|unknown|Equipo 3 va camino de la {P:peña del Pinzón}, llegamos en 20 min
+other|unknown|prueba de radio, ¿me copian?
+other|unknown|¿Alguien puede traer más pilas y agua al {P:punto de reunión}?
+other|unknown|nadie ha cubierto el {P:huerto} todavía, ¿lo cogemos nosotros?
+other|unknown|El camino a la {P:cantera Pelayo} está cortado, usad la puerta sur
+other|child|¿alguien sabe si el niño tiene alergias?
+other|unknown|falsa alarma con esa chaqueta, es de uno de nuestros voluntarios
+other|unknown|La niebla se está cerrando, el helicóptero no vuela hasta las 6

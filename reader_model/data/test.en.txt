@@ -1,0 +1,65 @@
+report|dementia|My father {A:81} walked out of the {P:care home on Tanner Lane} {L:about an hour and a half ago}, he has Alzheimers and won't know how to get back
+report|dementia|URGENT missing female {A:76}, vascular dementia, last seen {L:0640} {P:Wexcombe Green bus stop}, {I:beige cardigan}, {C:no shoes}
+report|hiker|Hi, my husband was supposed to be back from {P:Corrigan Peak} by six. He set off {L:around 8 this morning} and his phone goes straight to voicemail. He's {A:44}, {I:orange shell jacket}.
+report|hiker|Overdue party of one. Solo trekker, {A:29}, departed {P:Little Osprey Lake} {L:yesterday at 10:15 am}, intended route over {P:Skarn Saddle}.
+report|child|please help my son is gone he is {A:6} he was playing behind the {P:campground showers} {L:twenty minutes ago} hes wearing {I:dinosaur pajamas}
+report|child|{A:9 yr old} girl separated from her school group at {P:Fennimore Gorge}, last count was {L:1:30pm}. {I:Pink backpack}, asthma, {C:does not have her inhaler}.
+report|autism|Nonverbal boy, {A:11}, on the spectrum. Slipped out the back door {L:just after 4}. He loves water and will go straight for the {P:canal}.
+report|autism|we are looking for my sister, she is {A:23} and autistic, she got off the bus at {P:Holloway Cross} at {L:lunchtime} and she doesn't answer to strangers
+report|hunter|Elk hunter hasn't come back to camp. {A:58}, left the wall tent {L:before dawn}, was going to glass the basin above {P:Tincup Fork}. {C:Bad knee}.
+report|hunter|MY BROTHER WENT OUT FOR DEER {L:YESTERDAY MORNING} NEAR {P:SORREL FLATS} AND NEVER CAME BACK TO THE TRUCK HE IS {A:37}
+report|despondent|She left a goodbye note on the kitchen table and her phone is off. {A:34}, last seen {L:9:20 pm last night} on {P:Aldergate Bridge}.
+report|despondent|Male, {A:late 40s}, recently lost his job and told a friend he can't go on. {I:Grey Volvo} parked at {P:Pell Quarry} since {L:this morning}.
+report|unknown|Missing: Dana R., {A:52}. Went to walk the dog along {P:Marrow Beck} {L:three hours ago}. {I:Navy raincoat}, {I:jeans}.
+report|unknown|neighbour {A:88} not at home, door wide open, kettle still warm. last anyone saw of him was {L:half past two}. {C:he's on blood thinners}
+report|unknown|Need assistance, mushroom picker {A:67} not returned, went into the {P:pines behind Orsett Mill} {L:around noon}, {C:diabetic} and {C:no food with her}
+report|hiker|trail runner, F{A:31}, started the {P:Bracken Loop} at {L:5:45am}, shorts and singlet only, storm coming in. Watch last pinged moving {H:southeast}
+report|child|Two brothers, {A:7} and {A:10}, didn't get home from fishing at {P:Dace Pond}. Seen by the shopkeeper {L:quarter to five}.
+report|dementia|He's in his {A:seventies}, gets very confused in the evening, thinks he still works at the {P:sawmill}. Been gone since {L:last night}. {C:He takes heart pills and hasn't had them}
+report|unknown|dispatch to all units, adult male, {A:26 y/o}, walked away from a car crash on {P:Highway 61} {L:40 min ago}, {C:possible head injury}, last observed going {H:west} on foot
+searched|unknown|Team 4, {P:Gannet Marsh} complete, nothing to report.
+searched|unknown|we walked both banks of {P:Pilling Brook} {V:twice} and there's no sign of her
+searched|unknown|{P:Sector D7} cleared, {V:about 70% coverage}, negative results
+searched|unknown|did a {V:quick drive-by} of the {P:quarry road}, didn't see anything
+searched|unknown|copy that base, barn and {P:silo at the Hartwell place} checked {V:top to bottom}, empty
+searched|child|K9 unit finished {P:Larkspur Meadow}, no alerts, the boy isn't here
+searched|unknown|ok so we got through the {P:ravine below Finch Ledge}, brush was awful so i'd call it {V:maybe half}, no luck
+searched|unknown|DRONE PASS OVER {P:NORTH RESERVOIR} DONE. NO HEAT SIGNATURES.
+searched|hiker|Swept the {P:Bracken Loop} end to end, {V:sound sweep every 100 m}, did not locate the hiker
+searched|unknown|nothing at the {P:boat ramp}, nothing at the {P:picnic shelter}. moving on to the next one
+clue|unknown|Got a {I:boot print}, size 11ish, in the mud by {P:Pilling Brook}
+clue|unknown|Found a {I:blue wool hat} on a fence post, {P:east pasture}. Could be hers.
+clue|unknown|dog is pulling hard {H:north} off the {P:fire road}, strong interest
+clue|child|Base from Team 2. One small {I:sneaker}, velcro strap, {P:culvert under Mill Street}. Matches what the mom described.
+clue|unknown|there's a {I:candy wrapper} and {I:fresh tracks} heading {H:downstream} from the {P:footbridge}
+clue|unknown|At 1412 we located a {I:walking stick} approx 50 yards below {P:Finch Ledge}
+clue|unknown|searching {P:Gannet Marsh}, only thing so far is a {I:torn sleeve} caught on wire
+clue|hunter|spent {I:shell casing} and {I:orange vest} under a tree stand near {P:Sorrel Flats}, he has to be close
+clue|unknown|His {I:phone} just pinged off the {P:tower at Kessler Hill}
+clue|unknown|k9 alerted at the {P:old pump house}, handler wants a second dog to confirm
+sighting|unknown|A cyclist says she passed an old man in {I:slippers} on {P:Tanner Lane} {L:around 7:15}
+sighting|unknown|I think I saw the lady from the poster, she was sitting at the {P:Wexcombe Green bus stop} {L:ten minutes ago}
+sighting|child|Lady at the gas station saw a little girl by herself walking {H:south} along {P:Route 9} at {L:about 3:40 pm}
+sighting|unknown|caller reports seeing somebody matching the description cross the {P:railway line} {L:just before dark}, {C:limping badly}
+sighting|hiker|two backpackers met him {L:yesterday afternoon} at {P:Skarn Saddle}, he said he was going down {H:east} side, seemed fine
+sighting|unknown|Trail cam at {P:Tincup Fork} caught a person at {L:04:52}, {I:dark hoodie}, moving {H:uphill}
+sighting|child|hunter told us he spotted a kid in a {I:yellow coat} near {P:Dace Pond} {L:this morning}
+sighting|unknown|possible visual, one person on the ridge above {P:Little Osprey Lake}, waving, too far to confirm
+sighting|unknown|bus driver remembers him getting off at {P:Aldergate} {L:Tuesday night}, {C:no coat}, talking to himself
+sighting|dementia|farmer called, elderly woman with dementia knocked on his door {L:an hour ago} asking for her mother then went off toward the {P:orchard}
+found|unknown|FOUND SAFE. {P:Hartwell place}, cold but talking.
+found|child|We have him! He's ok, he was asleep in the {P:hay loft}. Tell his mum.
+found|unknown|subject located 300 m north of {P:Kessler Hill}, conscious, {C:broken ankle}, request litter team
+found|unknown|you can call it off, she just walked in the front door
+found|hiker|Hiker is with us at {P:Skarn Saddle}, {C:mild hypothermia}, walking out now
+other|unknown|have not searched {P:Gannet Marsh} yet, starting after the briefing
+other|unknown|what time is shift change?
+other|unknown|Team 3 heading to {P:Finch Ledge} now, ETA 20 min
+other|unknown|radio check, how do you read
+other|unknown|Can someone bring more batteries and water to {P:staging}?
+other|unknown|nobody has covered the {P:orchard} so far, should we take it?
+other|unknown|Road to {P:Pell Quarry} is washed out, use the south gate
+other|child|does anyone know if the boy has any allergies?
+other|unknown|false alarm on that jacket, it belongs to one of our volunteers
+other|unknown|Fog is getting thick, helicopter can't fly until 6
+other|unknown|I'm at the {P:boat ramp} waiting for my partner before we begin

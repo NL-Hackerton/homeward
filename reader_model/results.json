@@ -1,0 +1,870 @@
+{
+ "test_sha256": "5b222f74ac454a7601e2d42f59c69a44405ac781c21d8a9e22be6b5eeb8202b5",
+ "scores": {
+  "model_int8": {
+   "all": {
+    "messages": 257,
+    "intent_accuracy": 0.9572,
+    "category_accuracy": 0.9494,
+    "spans": {
+     "all": {
+      "gold": 606,
+      "exact_f1": 0.8336,
+      "partial_f1": 0.9294
+     },
+     "AGE": {
+      "gold": 79,
+      "exact_f1": 0.9747,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 112,
+      "exact_f1": 0.9565,
+      "partial_f1": 0.9652
+     },
+     "PLACE": {
+      "gold": 237,
+      "exact_f1": 0.8287,
+      "partial_f1": 0.9283
+     },
+     "ITEM": {
+      "gold": 80,
+      "exact_f1": 0.7861,
+      "partial_f1": 0.8555
+     },
+     "HEADING": {
+      "gold": 28,
+      "exact_f1": 0.8571,
+      "partial_f1": 0.9643
+     },
+     "CONDITION": {
+      "gold": 46,
+      "exact_f1": 0.58,
+      "partial_f1": 0.88
+     },
+     "COVERAGE": {
+      "gold": 24,
+      "exact_f1": 0.5455,
+      "partial_f1": 0.8727
+     }
+    },
+    "intent_interval_95": [
+     0.9339,
+     0.9767
+    ],
+    "category_interval_95": [
+     0.9222,
+     0.9728
+    ],
+    "exact_f1_interval_95": [
+     0.8043,
+     0.8608
+    ],
+    "intent_confusions": {
+     "sighting read as report": 5,
+     "other read as clue": 2,
+     "clue read as other": 1,
+     "clue read as report": 1,
+     "found read as report": 1,
+     "found read as other": 1
+    }
+   },
+   "en": {
+    "messages": 65,
+    "intent_accuracy": 0.9385,
+    "category_accuracy": 0.9231,
+    "spans": {
+     "all": {
+      "gold": 153,
+      "exact_f1": 0.8187,
+      "partial_f1": 0.925
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.95,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9818,
+      "partial_f1": 0.9818
+     },
+     "PLACE": {
+      "gold": 60,
+      "exact_f1": 0.8031,
+      "partial_f1": 0.9291
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.7907,
+      "partial_f1": 0.8372
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.7692,
+      "partial_f1": 0.9231
+     },
+     "CONDITION": {
+      "gold": 12,
+      "exact_f1": 0.5714,
+      "partial_f1": 0.8571
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.5714,
+      "partial_f1": 0.8571
+     }
+    }
+   },
+   "ko": {
+    "messages": 64,
+    "intent_accuracy": 0.9688,
+    "category_accuracy": 0.9531,
+    "spans": {
+     "all": {
+      "gold": 150,
+      "exact_f1": 0.8239,
+      "partial_f1": 0.9308
+     },
+     "AGE": {
+      "gold": 19,
+      "exact_f1": 1.0,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9492,
+      "partial_f1": 0.9492
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.848,
+      "partial_f1": 0.944
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.6667,
+      "partial_f1": 0.8444
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.8571,
+      "partial_f1": 1.0
+     },
+     "CONDITION": {
+      "gold": 11,
+      "exact_f1": 0.6087,
+      "partial_f1": 0.8696
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.4286,
+      "partial_f1": 0.8571
+     }
+    }
+   },
+   "ja": {
+    "messages": 64,
+    "intent_accuracy": 0.9688,
+    "category_accuracy": 0.9688,
+    "spans": {
+     "all": {
+      "gold": 151,
+      "exact_f1": 0.8644,
+      "partial_f1": 0.9401
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 1.0,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9655,
+      "partial_f1": 0.9655
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.8226,
+      "partial_f1": 0.9355
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.9048,
+      "partial_f1": 0.9048
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.8,
+      "partial_f1": 0.9333
+     },
+     "CONDITION": {
+      "gold": 11,
+      "exact_f1": 0.6667,
+      "partial_f1": 0.9167
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.7143,
+      "partial_f1": 0.8571
+     }
+    }
+   },
+   "es": {
+    "messages": 64,
+    "intent_accuracy": 0.9531,
+    "category_accuracy": 0.9531,
+    "spans": {
+     "all": {
+      "gold": 152,
+      "exact_f1": 0.8276,
+      "partial_f1": 0.9216
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.95,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.931,
+      "partial_f1": 0.9655
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.8413,
+      "partial_f1": 0.9048
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.7907,
+      "partial_f1": 0.8372
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 1.0,
+      "partial_f1": 1.0
+     },
+     "CONDITION": {
+      "gold": 12,
+      "exact_f1": 0.48,
+      "partial_f1": 0.88
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.4615,
+      "partial_f1": 0.9231
+     }
+    }
+   }
+  },
+  "model_float32": {
+   "all": {
+    "messages": 257,
+    "intent_accuracy": 0.9572,
+    "category_accuracy": 0.9494,
+    "spans": {
+     "all": {
+      "gold": 606,
+      "exact_f1": 0.8306,
+      "partial_f1": 0.929
+     },
+     "AGE": {
+      "gold": 79,
+      "exact_f1": 0.9682,
+      "partial_f1": 0.9936
+     },
+     "LAST_SEEN": {
+      "gold": 112,
+      "exact_f1": 0.9483,
+      "partial_f1": 0.9655
+     },
+     "PLACE": {
+      "gold": 237,
+      "exact_f1": 0.8254,
+      "partial_f1": 0.9286
+     },
+     "ITEM": {
+      "gold": 80,
+      "exact_f1": 0.7955,
+      "partial_f1": 0.8636
+     },
+     "HEADING": {
+      "gold": 28,
+      "exact_f1": 0.8421,
+      "partial_f1": 0.9474
+     },
+     "CONDITION": {
+      "gold": 46,
+      "exact_f1": 0.5743,
+      "partial_f1": 0.8713
+     },
+     "COVERAGE": {
+      "gold": 24,
+      "exact_f1": 0.5556,
+      "partial_f1": 0.8889
+     }
+    },
+    "intent_interval_95": [
+     0.9339,
+     0.9767
+    ],
+    "category_interval_95": [
+     0.9183,
+     0.9728
+    ],
+    "exact_f1_interval_95": [
+     0.8007,
+     0.8589
+    ],
+    "intent_confusions": {
+     "sighting read as report": 4,
+     "other read as clue": 2,
+     "clue read as other": 1,
+     "clue read as report": 1,
+     "clue read as sighting": 1,
+     "found read as report": 1,
+     "found read as other": 1
+    }
+   },
+   "en": {
+    "messages": 65,
+    "intent_accuracy": 0.9385,
+    "category_accuracy": 0.9231,
+    "spans": {
+     "all": {
+      "gold": 153,
+      "exact_f1": 0.8148,
+      "partial_f1": 0.9259
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.95,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9643,
+      "partial_f1": 1.0
+     },
+     "PLACE": {
+      "gold": 60,
+      "exact_f1": 0.8031,
+      "partial_f1": 0.9291
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.8,
+      "partial_f1": 0.8444
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.7143,
+      "partial_f1": 0.8571
+     },
+     "CONDITION": {
+      "gold": 12,
+      "exact_f1": 0.5714,
+      "partial_f1": 0.8571
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.5714,
+      "partial_f1": 0.8571
+     }
+    }
+   },
+   "ko": {
+    "messages": 64,
+    "intent_accuracy": 0.9688,
+    "category_accuracy": 0.9688,
+    "spans": {
+     "all": {
+      "gold": 150,
+      "exact_f1": 0.8339,
+      "partial_f1": 0.9279
+     },
+     "AGE": {
+      "gold": 19,
+      "exact_f1": 1.0,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9492,
+      "partial_f1": 0.9492
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.8413,
+      "partial_f1": 0.9365
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.7111,
+      "partial_f1": 0.8444
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.8571,
+      "partial_f1": 1.0
+     },
+     "CONDITION": {
+      "gold": 11,
+      "exact_f1": 0.6087,
+      "partial_f1": 0.8696
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.5714,
+      "partial_f1": 0.8571
+     }
+    }
+   },
+   "ja": {
+    "messages": 64,
+    "intent_accuracy": 0.9688,
+    "category_accuracy": 0.9688,
+    "spans": {
+     "all": {
+      "gold": 151,
+      "exact_f1": 0.858,
+      "partial_f1": 0.9464
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 1.0,
+      "partial_f1": 1.0
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9655,
+      "partial_f1": 0.9655
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.816,
+      "partial_f1": 0.944
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.9048,
+      "partial_f1": 0.9048
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.8,
+      "partial_f1": 0.9333
+     },
+     "CONDITION": {
+      "gold": 11,
+      "exact_f1": 0.6667,
+      "partial_f1": 0.9167
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.6154,
+      "partial_f1": 0.9231
+     }
+    }
+   },
+   "es": {
+    "messages": 64,
+    "intent_accuracy": 0.9531,
+    "category_accuracy": 0.9375,
+    "spans": {
+     "all": {
+      "gold": 152,
+      "exact_f1": 0.8162,
+      "partial_f1": 0.9159
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.9231,
+      "partial_f1": 0.9744
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.9153,
+      "partial_f1": 0.9492
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.8413,
+      "partial_f1": 0.9048
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.7727,
+      "partial_f1": 0.8636
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 1.0,
+      "partial_f1": 1.0
+     },
+     "CONDITION": {
+      "gold": 12,
+      "exact_f1": 0.4615,
+      "partial_f1": 0.8462
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.4615,
+      "partial_f1": 0.9231
+     }
+    }
+   }
+  },
+  "rule_baseline": {
+   "all": {
+    "messages": 257,
+    "intent_accuracy": 0.7198,
+    "category_accuracy": 0.9144,
+    "spans": {
+     "all": {
+      "gold": 606,
+      "exact_f1": 0.5782,
+      "partial_f1": 0.7466
+     },
+     "AGE": {
+      "gold": 79,
+      "exact_f1": 0.8667,
+      "partial_f1": 0.9067
+     },
+     "LAST_SEEN": {
+      "gold": 112,
+      "exact_f1": 0.7611,
+      "partial_f1": 0.9027
+     },
+     "PLACE": {
+      "gold": 237,
+      "exact_f1": 0.5024,
+      "partial_f1": 0.6927
+     },
+     "ITEM": {
+      "gold": 80,
+      "exact_f1": 0.3684,
+      "partial_f1": 0.6842
+     },
+     "HEADING": {
+      "gold": 28,
+      "exact_f1": 0.7037,
+      "partial_f1": 0.7407
+     },
+     "CONDITION": {
+      "gold": 46,
+      "exact_f1": 0.25,
+      "partial_f1": 0.4688
+     },
+     "COVERAGE": {
+      "gold": 24,
+      "exact_f1": 0.3784,
+      "partial_f1": 0.4865
+     }
+    },
+    "intent_interval_95": [
+     0.6615,
+     0.7704
+    ],
+    "category_interval_95": [
+     0.8794,
+     0.9455
+    ],
+    "exact_f1_interval_95": [
+     0.5365,
+     0.6165
+    ],
+    "intent_confusions": {
+     "clue read as other": 12,
+     "sighting read as other": 11,
+     "report read as sighting": 9,
+     "searched read as other": 7,
+     "found read as other": 6,
+     "searched read as clue": 4,
+     "other read as clue": 3,
+     "report read as searched": 3,
+     "report read as found": 3,
+     "searched read as sighting": 3,
+     "report read as clue": 2,
+     "sighting read as clue": 2,
+     "clue read as sighting": 2,
+     "found read as clue": 2,
+     "report read as other": 1,
+     "sighting read as searched": 1,
+     "sighting read as report": 1
+    }
+   },
+   "en": {
+    "messages": 65,
+    "intent_accuracy": 0.7231,
+    "category_accuracy": 0.9077,
+    "spans": {
+     "all": {
+      "gold": 153,
+      "exact_f1": 0.556,
+      "partial_f1": 0.7027
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.7429,
+      "partial_f1": 0.7429
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.7843,
+      "partial_f1": 0.902
+     },
+     "PLACE": {
+      "gold": 60,
+      "exact_f1": 0.4421,
+      "partial_f1": 0.6526
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.4103,
+      "partial_f1": 0.6667
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.8571,
+      "partial_f1": 0.8571
+     },
+     "CONDITION": {
+      "gold": 12,
+      "exact_f1": 0.25,
+      "partial_f1": 0.375
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.4444,
+      "partial_f1": 0.4444
+     }
+    }
+   },
+   "ko": {
+    "messages": 64,
+    "intent_accuracy": 0.6875,
+    "category_accuracy": 0.9219,
+    "spans": {
+     "all": {
+      "gold": 150,
+      "exact_f1": 0.548,
+      "partial_f1": 0.7758
+     },
+     "AGE": {
+      "gold": 19,
+      "exact_f1": 0.8205,
+      "partial_f1": 0.9744
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.7,
+      "partial_f1": 0.8667
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.5243,
+      "partial_f1": 0.7379
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.1538,
+      "partial_f1": 0.6667
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.8571,
+      "partial_f1": 0.8571
+     },
+     "CONDITION": {
+      "gold": 11,
+      "exact_f1": 0.25,
+      "partial_f1": 0.5
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.4,
+      "partial_f1": 0.6
+     }
+    }
+   },
+   "ja": {
+    "messages": 64,
+    "intent_accuracy": 0.7344,
+    "category_accuracy": 0.9375,
+    "spans": {
+     "all": {
+      "gold": 151,
+      "exact_f1": 0.6087,
+      "partial_f1": 0.7464
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.9744,
+      "partial_f1": 0.9744
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.7586,
+      "partial_f1": 0.931
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.5357,
+      "partial_f1": 0.6786
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.4571,
+      "partial_f1": 0.6857
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.4444,
+      "partial_f1": 0.4444
+     },
+     "CONDITION": {
+      "gold": 11,
+      "exact_f1": 0.2667,
+      "partial_f1": 0.5333
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.25,
+      "partial_f1": 0.25
+     }
+    }
+   },
+   "es": {
+    "messages": 64,
+    "intent_accuracy": 0.7344,
+    "category_accuracy": 0.8906,
+    "spans": {
+     "all": {
+      "gold": 152,
+      "exact_f1": 0.5993,
+      "partial_f1": 0.7581
+     },
+     "AGE": {
+      "gold": 20,
+      "exact_f1": 0.9189,
+      "partial_f1": 0.9189
+     },
+     "LAST_SEEN": {
+      "gold": 28,
+      "exact_f1": 0.807,
+      "partial_f1": 0.9123
+     },
+     "PLACE": {
+      "gold": 59,
+      "exact_f1": 0.5,
+      "partial_f1": 0.7
+     },
+     "ITEM": {
+      "gold": 20,
+      "exact_f1": 0.4615,
+      "partial_f1": 0.7179
+     },
+     "HEADING": {
+      "gold": 7,
+      "exact_f1": 0.5882,
+      "partial_f1": 0.7059
+     },
+     "CONDITION": {
+      "gold": 12,
+      "exact_f1": 0.2353,
+      "partial_f1": 0.4706
+     },
+     "COVERAGE": {
+      "gold": 6,
+      "exact_f1": 0.4,
+      "partial_f1": 0.6
+     }
+    }
+   }
+  }
+ },
+ "int8_versus_float32": {
+  "same_intent": 255,
+  "same_category": 253,
+  "same_spans": 223,
+  "messages": 257
+ },
+ "exact_recall_by_span_text_in_training": {
+  "model_int8": {
+   "seen": {
+    "gold": 239,
+    "exact_recall": 0.9289
+   },
+   "unseen": {
+    "gold": 367,
+    "exact_recall": 0.842
+   }
+  },
+  "model_float32": {
+   "seen": {
+    "gold": 239,
+    "exact_recall": 0.9289
+   },
+   "unseen": {
+    "gold": 367,
+    "exact_recall": 0.8447
+   }
+  },
+  "rule_baseline": {
+   "seen": {
+    "gold": 239,
+    "exact_recall": 0.8452
+   },
+   "unseen": {
+    "gold": 367,
+    "exact_recall": 0.3106
+   }
+  }
+ },
+ "test_messages_in_training": 0,
+ "data": {
+  "train": {
+   "ko": 40184,
+   "es": 40210,
+   "en": 40442,
+   "ja": 40169
+  },
+  "train_generated": 143755,
+  "train_from_authored": 17250,
+  "authored_sentences": {
+   "en": 149,
+   "ko": 142,
+   "ja": 142,
+   "es": 142
+  },
+  "dev": {
+   "en": 29,
+   "ko": 29,
+   "ja": 29,
+   "es": 29
+  },
+  "test": {
+   "en": 65,
+   "ko": 64,
+   "ja": 64,
+   "es": 64
+  }
+ },
+ "files": {
+  "reader.onnx": {
+   "bytes": 25974771,
+   "gzip_bytes": 23165909
+  },
+  "reader.json": {
+   "bytes": 472199,
+   "gzip_bytes": 121185
+  }
+ },
+ "latency_bun_ms": {
+  "load_ms": 295,
+  "median_ms": 31.7,
+  "p95_ms": 54.7
+ }
+}

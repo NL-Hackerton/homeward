@@ -1,0 +1,149 @@
+report|dementia|Grandma is missing. She has dementia. {A:84}. She was in the garden at {L:2} and now she isn't
+report|dementia|he was at the {P:day center on Birch Street} until {L:3:15} and then nobody can account for him, memory problems, {A:79 years old}, {I:brown corduroy pants}
+report|dementia|missing person memory care resident, walked out of {P:Sunny Pines} without staff noticing {L:around midnight}, {C:wearing only a nightgown}
+report|dementia|MIL has alzheimer's, {A:72}, she took the bus and we think she got off near {P:Old Harbor}. last call {L:11:50am}
+report|dementia|Wife reports {A:80 year old} husband with Lewy body dementia left on foot {L:sometime after breakfast}, {C:uses a cane}, {C:hearing aid not in}
+report|dementia|my dad keeps trying to go "home" to a farm that isn't there any more. {A:86}. gone since {L:4 pm}. {I:plaid shirt}, {I:suspenders}
+report|dementia|Resident of {P:Lakeview Manor}, early onset dementia, {A:61}, last on camera {L:yesterday at 6:22 pm} leaving by the loading dock
+report|dementia|please come quick my nan has wandered off again shes {A:90} and its freezing {C:no coat on}
+report|dementia|elderly female, senile dementia, white hair, {I:pink robe}, last seen {P:corner of 3rd and Walnut} {L:0215 hrs}
+report|hiker|My girlfriend went up {P:Mount Hollis} alone and she should have been down hours ago. {A:27}. She texted from the {P:saddle} at {L:1:05}
+report|hiker|overdue hiker {P:Copper Creek trail}, {A:35} yo male, {I:green daypack}, last contact {L:14:30}
+report|hiker|We got separated on the {P:ridge traverse} {L:about two hours ago} in the cloud, my friend has no map, he's {A:41}
+report|hiker|Climber not back at the car. {P:North Couloir of Mt Averill}. Left {L:3 am}. {I:Red helmet}. {A:33}.
+report|hiker|two people hiking the {P:Long Lake circuit}, one came back without the other, {A:mid 50s} woman, {C:sprained her knee}, waiting near the {P:third switchback} when he left her at {L:noon}
+report|hiker|Backpacker {A:22}, day three of a four day trek, missed her check in {L:last night}. Planned camp was {P:Mirror Tarn}
+report|hiker|my son's a thru hiker, he hasn't checked in since {L:Sunday}, he was near {P:Bald Notch} heading {H:north}
+report|hiker|day walker lost in fog on {P:Heron Fell}, {A:60s}, phone battery dead, last message {L:16:10}
+report|hiker|he was snowshoeing toward {P:Alder Hut}, {A:48}, {C:no headlamp}, left at {L:7am}
+report|child|MY DAUGHTER IS MISSING SHES {A:4} PLEASE {P:PLAYGROUND AT RIVER PARK} {L:FIVE MINUTES AGO}
+report|child|{A:12 year old} didn't come home from school, usually walks through {P:Miller Woods}, school let out at {L:2:45}
+report|child|little boy {A:3} wandered from a tent at {P:Site 14}, {I:diaper} and {C:nothing else on}, parents woke at 6 and he was gone, last seen {L:midnight}
+report|child|Kid lost at the {P:pumpkin farm}, {A:five}, answers to Max, {I:striped sweater}, {L:about 20 min ago}
+report|child|girl age {A:8} ran off after an argument {L:last evening} toward the {P:creek}, {I:purple boots}
+report|child|toddler, {A:26 months}, missing from back yard on {P:Pine Hollow Road}, family dog is also gone. {L:10:40}
+report|child|the boys were building a fort by the {P:tracks}. {A:9} and {A:11}. nobody's seen them since {L:right after lunch}
+report|child|scout missing from {P:Camp Tamarack}, {A:13}, last seen at {L:roll call at 8}, {C:needs his epipen}
+report|autism|{A:8 yo} with autism bolted from the car at {P:Shell Creek rest area} {L:10 min ago}, afraid of dogs, attracted to water
+report|autism|my grandson is autistic he doesnt speak he is {A:14} left the house {L:around 7 in the evening} {I:headphones} and {I:gray sweatpants}
+report|autism|Autistic adult male, {A:32}, walks fast, may hide from searchers. {P:Cedar Commons}. Since {L:yesterday noon}.
+report|autism|she has aspergers and got overwhelmed at the fair, {A:16}, {P:county fairgrounds}, {L:quarter past six}
+report|autism|child on the autism spectrum, runs when scared, last at {P:library steps} {L:3ish}
+report|hunter|bow hunter overdue, {A:63}, tree stand is off {P:County Road 18}, truck still there. went in at {L:5}
+report|hunter|My uncle was tracking a wounded buck past {P:Beaver Slough} at {L:dusk} and we lost radio contact. {A:55}
+report|hunter|Turkey hunter, male, {A:70}, {C:pacemaker}, {I:camo jacket}, went into {P:Unit 12} {L:this morning}
+report|hunter|duck hunter's boat found empty? no, he isn't back at the {P:landing}. {A:45}. he launched {L:before sunrise}
+report|hunter|hunting partner didn't show at the {P:fork in the logging road} as agreed. last radio {L:3:30 pm}, {A:39}, {I:blaze orange hat}
+report|despondent|My roommate said goodbye to everyone and turned his phone off. {A:21}. Left the dorm {L:around 2 am}
+report|despondent|suicidal male {A:44} walked into the woods behind {P:Fairmont Clinic} {L:45 minutes ago}, may not want to be found
+report|despondent|She's been severely depressed since the divorce. She drove to {P:Cape Lorn} and left her {I:purse} on the seat. {A:50}. {L:Last night}
+report|despondent|Welfare concern: {A:19} F, posted a farewell message at {L:11:47 pm}, location near {P:Trestle Bridge}
+report|despondent|veteran with PTSD, says he wants to end it, {A:mid-thirties}, on foot from {P:Hillcrest}, {L:an hour ago}
+report|unknown|My mom {A:58} went for a walk {L:before dinner}, hasn't come back. {C:Asthmatic}.
+report|unknown|person missing from {P:Fox Hollow} since {L:Friday evening}. {A:47}. {I:Black fleece}.
+report|unknown|kayaker overdue {P:Lower Sable River}, {A:36}, {I:yellow kayak}, put in at {L:9:30}
+report|unknown|my husband went to look for firewood {L:3 hrs ago} he's {A:65} with a {C:heart condition}
+report|unknown|{A:71}M, surveyor, didn't return from {P:Block 9}. {C:insulin dependent}. Last heard {L:13:20}
+report|unknown|skier missed the last lift. {A:24}. Was going to duck the rope at {P:East Bowl} {L:just before 4}
+report|unknown|hi um i'm calling about my neighbor she's {A:77} she goes out every day {L:around ten} to feed the birds down at the {P:pond} and today she never came back and it's getting dark
+report|unknown|Berry picker lost. {P:Muskeg flats north of Camp 5}. {A:54}. {L:Late morning}. {I:white bucket}
+report|unknown|jogger, {A:30ish} female, did not return from {P:reservoir path}, left {L:6:15 am}
+report|unknown|missing adult, name withheld, {A:40}, last cell ping {P:Gull Point} {L:18:05}, vehicle not located
+report|unknown|walked away from {P:St. Brigid hospital} {L:2 h ago} in a {I:hospital gown}, {A:69}, {C:confused after surgery}
+searched|unknown|{P:Cooper's Field} is clear
+searched|unknown|T2 to IC, segment 5 done, {V:POD 60%}, no finds
+searched|unknown|{P:Lower creek} searched {V:thoroughly}, nothing
+searched|unknown|finished the {P:west drainage}. nada.
+searched|unknown|we did a {V:hasty search} of {P:Willow Trail}, no sign
+searched|unknown|Checked the {P:cabins} {V:three times} now. Nobody.
+searched|unknown|looked all around the {P:gravel pit}, {V:only a quick look} though, came up empty
+searched|unknown|{P:Area B} negative, {V:grid search at 10 m spacing}
+searched|unknown|Nothing found along {P:Rattlesnake Gulch}, moving on
+searched|unknown|dogs ran the {P:shoreline} {V:one pass}, no scent
+searched|unknown|{P:old school building} cleared room by room
+searched|unknown|Completed line search {P:Hay Meadow} {V:shoulder to shoulder}, zero clues
+searched|unknown|walked the {P:power line cut} from the {P:substation} to {P:Dry Creek}, no tracks, no response to calls
+searched|unknown|no joy at the {P:caves}. we went in {V:as far as we could}
+searched|unknown|{P:NE corner} done, visibility bad, {V:maybe 30 percent}, didn't see him
+searched|unknown|IC, TEAM 6. {P:SPRUCE KNOB} COMPLETE. NEGATIVE.
+searched|unknown|boat crew dragged the {P:cove}, no contact
+searched|unknown|thermal over {P:Badger Hill} {V:twice}, only deer
+searched|child|We checked every playground on {P:Elm Street} and the kid isn't at any of them
+searched|dementia|searched the {P:church} and the {P:cemetery} for the dementia patient, not there
+searched|hiker|hut warden went through {P:Alder Hut} and the {P:woodshed}, hiker's not there
+searched|hunter|all known tree stands in {P:Unit 12} visited, hunter not found
+clue|unknown|{I:red scarf} on the trail near {P:Cooper's Field}
+clue|unknown|Found {I:footprints} by the {P:bridge}
+clue|unknown|got a {I:glove} here, left hand, black, {P:mile marker 6}
+clue|unknown|tracks crossing the {P:snowfield}, one person, going {H:west}
+clue|unknown|T4 located {I:water bottle} at {P:campsite 3}, still cold
+clue|unknown|We found his {I:car} at the {P:trailhead}, doors locked
+clue|unknown|bloodhound has a scent, following it {H:uphill} from the {P:gate}
+clue|unknown|there is a {I:backpack} floating in {P:Dry Creek}
+clue|unknown|{I:broken branches} and a {I:scuff mark} on the bank heading toward the {P:swamp}
+clue|unknown|dog alert {P:south shore}, second alert 40 m further on
+clue|unknown|{I:Wallet} with his ID in the {P:ditch along Route 4}
+clue|unknown|We searched {P:Willow Trail} and found a {I:hearing aid}
+clue|unknown|{I:TENT} STILL STANDING AT {P:MIRROR TARN}, NOBODY INSIDE, {I:SLEEPING BAG} GONE
+clue|unknown|heard a whistle from the direction of {P:Bald Notch}, three blasts
+clue|unknown|{I:fire ring} still warm at {P:Hawk Shelter}
+clue|unknown|{I:Sock} snagged on the fence at 13:05, {P:Hay Meadow}
+clue|unknown|drone picked up a heat source in the {P:reeds}, checking it now
+clue|unknown|fresh {I:tire tracks} by {P:Gull Point}, could be her car
+clue|unknown|not him but we did find his {I:hat} at the {P:creek}
+clue|child|{I:teddy bear} on the path near {P:Site 14}
+clue|child|small {I:barefoot prints} in the sand, {P:south beach}, kid sized, going {H:NE}
+clue|hiker|the hiker signed the {I:summit register} on {P:Mount Hollis}
+clue|hunter|{I:rifle} leaning against a tree at {P:Beaver Slough}
+clue|dementia|her {I:walker} is parked beside the {P:chapel door}
+sighting|unknown|someone saw him at the {P:diner} {L:around 9}
+sighting|unknown|A witness spotted her near {P:Dry Creek} {L:half an hour ago}, walking {H:east}
+sighting|unknown|Store clerk recognized the photo, he bought cigarettes {L:yesterday at noon}, {P:Main Street}
+sighting|unknown|trucker radioed in, man on foot on the shoulder of {P:Route 4}, {H:northbound}, {L:2 min ago}
+sighting|unknown|neighbor kid says "the old guy with the dog" went by {L:after school}
+sighting|unknown|saw a woman sitting on a rock at {P:Gull Point}, {I:blue jacket}, about {L:10:30}
+sighting|unknown|two fishermen talked to him by the {P:weir} {L:this afternoon}. He asked for directions to {P:Fox Hollow}
+sighting|unknown|Pilot reports person waving on {P:Badger Hill}
+sighting|unknown|doorbell camera shows her passing {P:12 Orchard Lane} at {L:01:17}, {C:barefoot}
+sighting|unknown|caller thinks he gave the missing man a ride to {P:Old Harbor} {L:last night around 8}
+sighting|unknown|ranger passed him {L:early this morning} near {P:Hawk Shelter}, {C:looked exhausted}
+sighting|unknown|I SAW HIM HE WAS WALKING {H:SOUTH} ON THE {P:TRACKS} {L:JUST NOW}
+sighting|hiker|group of climbers saw a lone hiker below the {P:saddle} at {L:3 pm}, {H:descending}
+sighting|child|there's a little boy crying next to the {P:snack bar} {L:right now}, no parents
+sighting|autism|bus passenger saw an autistic teen matching the flyer get off at {P:Cedar Commons} {L:20 mins ago}
+sighting|hunter|another hunter ran into him at {P:Beaver Slough} {L:mid-morning}, said he was following blood
+found|unknown|Found him! alive
+found|unknown|we got her. {P:boathouse}. she's cold, {C:dehydrated}, but ok
+found|unknown|Subject found, walking out with Team 1
+found|unknown|he's back, he was at a friend's house the whole time, sorry everyone
+found|unknown|FIND. FIND. FIND. {P:Spruce Knob} west face. Medical needed, {C:unresponsive}
+found|unknown|She was picked up by police in {P:Old Harbor}, search can stand down
+found|unknown|person recovered from {P:Lower Sable River}, notify the coroner
+found|child|little girl is safe, she was hiding in the closet
+found|hiker|hiker turned up at the ranger station by himself, all teams return
+found|dementia|dementia patient located at the {P:bus depot}, {C:shivering}, family informed
+other|unknown|we have not searched the {P:creek} yet
+other|unknown|has anyone checked the {P:cabins}?
+other|unknown|on our way to {P:Area B}
+other|unknown|need a relief team at {P:Badger Hill}
+other|unknown|base this is team 5 do you copy
+other|unknown|Weather update: wind 30 kt from the north, rain by 5 pm
+other|unknown|Not started on {P:Rattlesnake Gulch}. waiting for ropes
+other|unknown|who has the keys to the gate
+other|unknown|please don't call the family, liaison will handle it
+other|unknown|We still need to do the {P:south shore}
+other|unknown|asked everyone at the {P:campground}, no one has seen him
+other|unknown|that glove was mine, ignore it
+other|unknown|lunch is at the command post
+other|unknown|{P:Hay Meadow} is next on our list
+other|unknown|half the team is stuck at the {P:ford}, can't cross
+other|unknown|Thanks everybody for coming out today
+other|unknown|our radio battery is low, switching to channel 3
+other|unknown|the {P:caves} haven't been touched
+other|unknown|didn't get to {P:Willow Trail}, ran out of daylight
+other|unknown|one of our searchers {C:twisted her ankle}, returning to base
+other|unknown|new volunteers sign in at the {P:fire hall} by 8 am
+other|unknown|how old is the person we're looking for?
+other|unknown|gps isn't working, are we inside {P:Area B} or not
+other|child|do we have a photo of the little girl?
+other|hunter|reminder it's hunting season, everyone wears orange, and we're looking for a hunter so check stands

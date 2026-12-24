@@ -1,0 +1,29 @@
+report|dementia|El señor Okafor de {P:Jardines de la Corte} se escabulló de recepción {L:como a las 5:20}, tiene {A:83} y demencia
+report|hiker|Mi mujer se fue de ruta a la {P:laguna Tacita} {L:a primera hora de la mañana}, {A:51 años}, {C:sin ropa de lluvia}, y el río viene crecido
+report|child|no encontramos a Lucía, {A:7 años}, cogía flores junto al {P:muro de piedra} {L:hace 15 minutos}
+report|autism|es autista y se escapa corriendo, {A:9 años}, {I:crocs rojos}, salió por el {P:portillo lateral} {L:a las ocho y cuarto}
+report|hunter|cazador con escopeta, {A:66 años}, tenía que salir por la {P:puerta 4} antes de anochecer. Última señal {L:2:15 pm}
+report|despondent|Mi hija escribió que estaríamos mejor sin ella. {A:17 años}. Desde {L:anoche a las nueve}
+report|unknown|Varón de {A:59} dejó su camión averiado en la {P:pista forestal 212} y echó a andar al {H:oeste}, {L:anteanoche}
+report|unknown|un compañero no vuelve de revisar la {P:estación de bombeo}, {A:42 años}, {C:diabetes tipo 1}
+searched|unknown|el {P:camino del huerto viejo} está acabado, las dos cunetas, cero
+searched|unknown|Pasamos {V:una sola vez} por el {P:lote 9}, buena visibilidad, no había nadie
+searched|unknown|los de a caballo hicieron el {P:borde del cráter} {V:entero}, ni señal
+searched|child|el crío no está en los {P:pajares}, miramos {V:con calma}
+clue|unknown|una {I:muleta} apoyada en el {P:quitamiedos}
+clue|unknown|posible {I:marca de talón} {H:aguas arriba} pasado el {P:azud}
+clue|unknown|el perro se volvió loco en el {P:tubo de desagüe}
+clue|hiker|el {I:bastón de trekking} es igual al del senderista, salida de la {P:laguna Tacita}
+sighting|unknown|el cartero se lo cruzó {L:sobre las 11} en la {P:calle Zapatero}, iba al {H:norte}
+sighting|unknown|Mis hijos vieron a un hombre tumbado en la {P:zanja} {L:ayer antes de la cena}
+sighting|unknown|la webcam del {P:albergue de esquí} la tiene {L:a las 6:58}, {I:gorro blanco}
+sighting|child|hay una niña sola en los {P:columpios} {L:en este momento}, igual es ella
+found|unknown|está vivo, {P:tubo de desagüe}, {C:hipotérmico}, manden la ambulancia a la {P:puerta 4}
+found|unknown|cancelen todo, está en casa de su hermana
+found|child|crío encontrado, contento y lleno de barro
+other|unknown|no hemos terminado el {P:lote 9}, no lo marquen
+other|unknown|cuándo es la próxima reunión
+other|unknown|Necesito dos personas con motosierra en la {P:pista forestal 212}
+other|unknown|nadie ha ido al {P:borde del cráter} desde que empezó a nevar
+other|unknown|volvemos a repostar y luego empezamos con los {P:pajares}
+other|unknown|¿el {I:gorro blanco} es suyo o no? la familia dice que no
