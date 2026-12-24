@@ -43,6 +43,7 @@ export type Why = { walkers: number; total: number; lift: number; onWay: number;
 export type Request =
   | { type: "init"; weights: WalkWeights; blend: number }
   | { type: "load"; origin: LngLat }
+  | { type: "save" }
   | { type: "query"; query: Query }
   | { type: "assign"; start: number; teams: number; conditions: Conditions }
   | { type: "why"; segment: number }
@@ -161,6 +162,23 @@ async function load(at: LngLat): Promise<AreaInfo> {
     setting, missingTiles, wayShare: ways / n, low, high,
     onWater: grid.layers.water[mid] > 0.5,
   };
+}
+
+/** Stores the overview tiles of the area too, so the map can be moved and zoomed without a connection. */
+async function save(): Promise<boolean> {
+  if (!("caches" in self)) return false;
+  const store = await caches.open(CACHE);
+  const template = await planetUrl(store);
+  const urls: string[] = [];
+  for (let z = 7; z < Z_VECTOR; z++) for (const t of tilesFor(origin, z)) {
+    urls.push(template.replace("{z}", `${z}`).replace("{x}", `${t.x}`).replace("{y}", `${t.y}`));
+    if (z < Z_DEM) urls.push(`${DEM_URL}/${z}/${t.x}/${t.y}.png`);
+  }
+  let ok = true;
+  await pooled(urls, 4, async (url) => {
+    if (!(await tile(url, store))) ok = false;
+  });
+  return ok && grid.missingTiles === 0;
 }
 
 function around(cell: number, r: number): Uint8Array {
@@ -317,6 +335,7 @@ function resolve(name: string): { name: string; cells: number[] } | null {
 export type Reply = {
   init: null;
   load: AreaInfo;
+  save: boolean;
   query: Result;
   assign: Assignment[];
   why: Why;
@@ -335,6 +354,8 @@ async function handle(m: Request): Promise<Reply[keyof Reply]> {
       setting = info.setting;
       return info;
     }
+    case "save":
+      return save();
     case "query":
       return query(m.query);
     case "assign":

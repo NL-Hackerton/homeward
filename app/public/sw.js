@@ -1,10 +1,14 @@
-/* App files and every map tile already seen are kept, so a loaded area works without a connection. */
-const APP = "homeward-app-v1";
+/* The whole app is stored on the first visit and every map tile already seen is kept, so a loaded area works without a connection. */
+const APP = "homeward-app-__VERSION__"; // filled in by the build
+const FILES = "__FILES__";
 const TILES = "homeward-tiles";
 const TILE_HOSTS = ["tiles.openfreemap.org", "s3.amazonaws.com"];
 const TILE_LIMIT = 6000;
 
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", (e) => e.waitUntil((async () => {
+  await (await caches.open(APP)).addAll(FILES);
+  await self.skipWaiting();
+})()));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const key of await caches.keys()) if (key !== APP && key !== TILES) await caches.delete(key);
   await self.clients.claim();
@@ -35,21 +39,8 @@ async function tile(request) {
 }
 
 async function app(request) {
-  const cache = await caches.open(APP);
-  const fixed = /\/assets\//.test(request.url);
-  if (fixed) {
-    const hit = await cache.match(request);
-    if (hit) return hit;
-  }
-  try {
-    const res = await fetch(request);
-    if (res.ok) await cache.put(request, res.clone());
-    return res;
-  } catch (error) {
-    const hit = await cache.match(request, { ignoreSearch: true });
-    if (hit) return hit;
-    throw error;
-  }
+  const hit = await (await caches.open(APP)).match(request, { ignoreSearch: true });
+  return hit ?? fetch(request);
 }
 
 self.addEventListener("fetch", (e) => {

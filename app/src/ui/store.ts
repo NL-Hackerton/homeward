@@ -42,6 +42,9 @@ export const engineReady = signal(false);
 export const error = signal<string | null>(null);
 export const readerState = signal<"idle" | "loading" | "ready" | "failed">("idle");
 export const clock = signal({ step: 0, playing: false });
+/** True once every app file is stored on the device. */
+export const savedApp = signal(false);
+export const savedArea = signal(false);
 export const online = signal(navigator.onLine);
 
 addEventListener("online", () => (online.value = true));
@@ -158,11 +161,13 @@ export async function begin() {
   log.value = [];
   try {
     map.flyTo(point.value);
+    savedArea.value = false;
     const info = await engine.ask({ type: "load", origin: point.value });
     area.value = info;
     useTime.value = report.value.lastSeen !== null;
     await refresh();
     phase.value = practising.value ? "practice" : "search";
+    void engine.ask({ type: "save" }).then((ok) => (savedArea.value = ok), () => {});
     clock.value = { step: 0, playing: !matchMedia("(prefers-reduced-motion: reduce)").matches };
     if (!clock.value.playing) clock.value = { step: result.value!.walkers.steps, playing: false };
   } catch (e) {

@@ -207,6 +207,7 @@ export function SearchStep() {
       <WhyHere />
       <Teams />
       <Field />
+      <p class="hint" role="status">{s.savedApp.value && s.savedArea.value ? "This area is saved on this device. It works without a connection." : "Not saved for offline use yet."}</p>
       <p class="hint">Distances: published statistics for {r.borrowed ? "the closest documented group" : "this group"} (half found within {r.quantiles[1]} km). Low probability never means nobody is there.</p>
       <button type="button" class="link" onClick={() => s.restart()}>Start a new search</button>
     </div>
