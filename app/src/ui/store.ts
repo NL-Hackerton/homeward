@@ -69,7 +69,7 @@ export async function start(container: HTMLElement) {
   map = new SearchMap(container);
   map.onTap = tapped;
   const [weights] = await Promise.all([fetch("./models/walk.json").then((r) => r.json()), map.ready]);
-  await engine.ask({ type: "init", weights: weights.walk, blend: weights.blend });
+  await engine.ask({ type: "init", weights: weights.walk, still: weights.static, blend: weights.blend });
   engineReady.value = true;
   requestAnimationFrame(tick);
   await prepareReader();

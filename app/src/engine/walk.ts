@@ -136,6 +136,19 @@ export class Policy {
   }
 }
 
+/** The second model: which cells people tend to be found in, without walking. */
+export function staticMap(t: Terrain, weights: number[]): Float32Array {
+  const f = new Float64Array(REST.length);
+  const out = new Float32Array(M);
+  for (let i = 0; i < M; i++) {
+    restFeatures(t, i, f);
+    let s = 0;
+    for (let q = 0; q < f.length; q++) s += weights[q] * f[q];
+    out[i] = Math.exp(s);
+  }
+  return out;
+}
+
 export type WalkInput = {
   start: Float32Array;
   /** Cells the person is known to have passed, in order. The result only counts walks that pass them all. */

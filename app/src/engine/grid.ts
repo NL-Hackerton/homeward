@@ -42,8 +42,11 @@ const NAMED: Record<string, true> = {
 export const lngScale = (lat: number) => 111320 * Math.cos((lat * Math.PI) / 180);
 export const LAT_SCALE = 110574;
 
+/** Shortest signed longitude difference, so that maps can cross the date line. */
+const lngDelta = (a: number, b: number) => ((((a - b + 540) % 360) + 360) % 360) - 180;
+
 export function toCell(origin: LngLat, p: LngLat): { row: number; col: number; index: number } | null {
-  const col = Math.floor(((p.lng - origin.lng) * lngScale(origin.lat) + HALF) / CELL);
+  const col = Math.floor((lngDelta(p.lng, origin.lng) * lngScale(origin.lat) + HALF) / CELL);
   const row = Math.floor((HALF - (p.lat - origin.lat) * LAT_SCALE) / CELL);
   return row < 0 || col < 0 || row >= N || col >= N ? null : { row, col, index: row * N + col };
 }
@@ -59,7 +62,8 @@ export function toLngLat(origin: LngLat, row: number, col: number): LngLat {
 const tileX = (lng: number, n: number) => ((lng + 180) / 360) * n;
 const tileY = (lat: number, n: number) => ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n;
 
-export function tilesFor(origin: LngLat, z: number, margin = 0): { x: number; y: number }[] {
+/** Tiles that cover the map. `x` keeps counting past the date line; `column` is the number to request. */
+export function tilesFor(origin: LngLat, z: number, margin = 0): { x: number; y: number; column: number }[] {
   const n = 2 ** z;
   const dx = HALF / lngScale(origin.lat);
   const dy = HALF / LAT_SCALE;
@@ -68,7 +72,7 @@ export function tilesFor(origin: LngLat, z: number, margin = 0): { x: number; y:
   const y0 = Math.floor(tileY(origin.lat + dy, n) - margin);
   const y1 = Math.floor(tileY(origin.lat - dy, n) + margin);
   const out = [];
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push({ x, y });
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push({ x, y, column: ((x % n) + n) % n });
   return out;
 }
 

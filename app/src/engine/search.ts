@@ -87,6 +87,16 @@ export function onRings(walked: Float32Array | null, w: Float64Array, uniform = 
   return out;
 }
 
+/** The final terrain map: geometric mean of the walk and the static model, each on the same distance distribution. */
+export function combine(walked: Float32Array, still: Float32Array, w: Float64Array): Float32Array {
+  const a = onRings(walked, w);
+  const b = onRings(still, w);
+  let total = 0;
+  for (let i = 0; i < M; i++) total += a[i] = Math.sqrt(a[i] * b[i]);
+  for (let i = 0; i < M; i++) a[i] /= total;
+  return a;
+}
+
 /** Bayes update for searched ground. `pod` is the chance the team would have seen the person had they been in the cell. */
 export function applySearches(prior: Float32Array, searches: { cells: ArrayLike<number>; pod: number }[]): { map: Float32Array; cleared: number } {
   const map = Float32Array.from(prior);

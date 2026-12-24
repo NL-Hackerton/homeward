@@ -20,6 +20,14 @@ test("cells and coordinates round-trip at high latitude and next to the date lin
   expect(toCell({ lat: 0, lng: 0 }, { lat: 1, lng: 1 })).toBeNull();
 });
 
+test("a map across the date line asks for real tiles and accepts points from both sides", () => {
+  const origin = { lat: -16.82, lng: 179.97 };
+  const tiles = tilesFor(origin, 14);
+  expect(tiles.every((t) => t.column >= 0 && t.column < 2 ** 14)).toBe(true);
+  expect(tiles.some((t) => t.column === 0) && tiles.some((t) => t.column === 2 ** 14 - 1)).toBe(true);
+  expect(toCell(origin, { lat: -16.82, lng: -179.97 })!.col).toBeGreaterThan(128);
+});
+
 test("a failed search moves belief elsewhere by Bayes' rule", () => {
   const cells = [MID, MID + 1, MID + 2];
   const before = sum(cells.map((i) => rings[i]));

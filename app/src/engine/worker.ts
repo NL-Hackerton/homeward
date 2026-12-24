@@ -1,7 +1,7 @@
 /** Owns the terrain grid and every heavy computation, off the main thread. */
 import { CELL, type Grid, type LngLat, N, Rasteriser, sampleDem, tilesFor, toCell, Z_DEM, Z_VECTOR } from "./grid";
-import { applySearches, areaBefore, assign, type Assignment, type Category, type Conditions, distanceQuantiles, onRings, radial, type Segment, segments, type Setting, travelTimes } from "./search";
-import { Policy, prepare, sampleWalks, type Terrain, walk, type WalkWeights } from "./walk";
+import { applySearches, areaBefore, assign, type Assignment, type Category, combine, type Conditions, distanceQuantiles, onRings, radial, type Segment, segments, type Setting, travelTimes } from "./search";
+import { Policy, prepare, sampleWalks, staticMap, type Terrain, walk, type WalkWeights } from "./walk";
 
 const M = N * N;
 const CACHE = "homeward-tiles";
@@ -41,7 +41,7 @@ export type Result = {
 export type Why = { walkers: number; total: number; lift: number; onWay: number; onStream: number; offTrail: number; via: { name: string; share: number }[]; drop: number; places: string[] };
 
 export type Request =
-  | { type: "init"; weights: WalkWeights; blend: number }
+  | { type: "init"; weights: WalkWeights; still: number[]; blend: number }
   | { type: "load"; origin: LngLat }
   | { type: "save" }
   | { type: "query"; query: Query }
@@ -51,6 +51,8 @@ export type Request =
   | { type: "replay"; find: LngLat };
 
 let weights: WalkWeights;
+let still: number[];
+let stillMap: Float32Array;
 let blend = 0;
 let grid: Grid;
 let terrain: Terrain;
@@ -131,7 +133,7 @@ async function load(at: LngLat): Promise<AreaInfo> {
   let done = 0;
   let missingTiles = 0;
   await pooled(jobs, 6, async (j) => {
-    const data = await tile(j.dem ? `${DEM_URL}/${Z_DEM}/${j.x}/${j.y}.png` : template.replace("{z}", `${Z_VECTOR}`).replace("{x}", `${j.x}`).replace("{y}", `${j.y}`), store);
+    const data = await tile(j.dem ? `${DEM_URL}/${Z_DEM}/${j.column}/${j.y}.png` : template.replace("{z}", `${Z_VECTOR}`).replace("{x}", `${j.column}`).replace("{y}", `${j.y}`), store);
     if (!data) missingTiles++;
     else if (j.dem) {
       if (data.byteLength) dem.set(`${j.x}/${j.y}`, await decodeDem(data));
@@ -142,6 +144,7 @@ async function load(at: LngLat): Promise<AreaInfo> {
   origin = at;
   grid = { origin: at, dem: sampleDem(at, dem), missingTiles, ...raster.finish() };
   terrain = prepare(grid);
+  stillMap = staticMap(terrain, still);
   policies = weights.mix.map((_, k) => new Policy(terrain, weights, k));
 
   const mid = (N / 2) * N + N / 2;
@@ -171,8 +174,8 @@ async function save(): Promise<boolean> {
   const template = await planetUrl(store);
   const urls: string[] = [];
   for (let z = 7; z < Z_VECTOR; z++) for (const t of tilesFor(origin, z)) {
-    urls.push(template.replace("{z}", `${z}`).replace("{x}", `${t.x}`).replace("{y}", `${t.y}`));
-    if (z < Z_DEM) urls.push(`${DEM_URL}/${z}/${t.x}/${t.y}.png`);
+    urls.push(template.replace("{z}", `${z}`).replace("{x}", `${t.column}`).replace("{y}", `${t.y}`));
+    if (z < Z_DEM) urls.push(`${DEM_URL}/${z}/${t.column}/${t.y}.png`);
   }
   let ok = true;
   await pooled(urls, 4, async (url) => {
@@ -209,7 +212,7 @@ function query(q: Query): Result {
   const w = radial(km);
   const walked = walk(policies, weights.steps, { start, maxSteps });
   const rings = onRings(null, w);
-  const learned = onRings(walked, w);
+  const learned = combine(walked, stillMap, w);
   const base = new Float32Array(M);
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     const i = r * N + c;
@@ -347,6 +350,7 @@ async function handle(m: Request): Promise<Reply[keyof Reply]> {
   switch (m.type) {
     case "init":
       weights = m.weights;
+      still = m.still;
       blend = m.blend;
       return null;
     case "load": {
