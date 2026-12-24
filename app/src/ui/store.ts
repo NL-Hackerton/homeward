@@ -4,7 +4,8 @@ import { Engine } from "../engine/client";
 import { CELL, type LngLat, N, toCell, toLngLat, wrapLng } from "../engine/grid";
 import { type Assignment, type Category, type Setting, sweepRoute } from "../engine/search";
 import { findCoordinates, looksNumeric } from "../engine/coordinates";
-import { fromScene, HERE, toScene } from "../engine/zone";
+import { lastSeen } from "../engine/times";
+import { fromScene, HERE, toScene, zoneAt } from "../engine/zone";
 import { isDark } from "../engine/sun";
 import type { AreaInfo, Clue, Result, Search, Why } from "../engine/worker";
 import type { loadReader, Reading } from "../engine/reader";
@@ -23,7 +24,7 @@ export type Entry = {
 };
 /** `source` is the map feature or tapped point the message is about, before it is shaped for its meaning. */
 export type Draft = Omit<Entry, "id" | "at"> & { reading: Reading; source: number[]; tapped: boolean };
-export type Example = { label: string; text: string; at: LngLat; category: Category; setting?: Setting; zone: string };
+export type Example = { label: string; text: string; at: LngLat; category: Category; setting?: Setting };
 
 const BLANK: Report = { text: "", category: "unknown", age: null, lastSeen: null, place: "", condition: "", clothing: "" };
 export const report = signal<Report>(BLANK);
@@ -135,7 +136,8 @@ export async function readReport(text: string) {
       setPoint(at);
       map.flyTo(at, 13.2, 45);
     }
-    report.value = { text, category: r.category, age: r.age, lastSeen: r.lastSeen && fromScene(r.lastSeen, zone.value), place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM") };
+    readSeen = r.lastSeen && fromScene(r.lastSeen, zone.value);
+    report.value = { text, category: r.category, age: r.age, lastSeen: readSeen, place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM") };
   } catch (e) {
     fail(e);
   } finally {
@@ -143,11 +145,27 @@ export async function readReport(text: string) {
   }
 }
 
+/** Last seen time as read from the report, to tell it from one that was typed. */
+let readSeen: Date | null = null;
+
+/** The clock time in the report stays the same when the zone changes; "40 minutes ago" stays the same moment. */
+export function setZone(next: string) {
+  const seen = report.value.lastSeen;
+  const shown = seen && toScene(seen, zone.value);
+  zone.value = next;
+  if (!seen || !shown) return;
+  const again = seen === readSeen && reading.value ? lastSeen(reading.value.spans.filter((s) => s.label === "LAST_SEEN").map((s) => s.text), toScene(new Date(), next)) : null;
+  const moved = fromScene(again ?? shown, next);
+  if (again) readSeen = moved;
+  report.value = { ...report.value, lastSeen: moved };
+}
+
 /** An example can carry the setting its report describes. Elsewhere it is read from the map. */
 let given: Setting | undefined;
 
 export function setPoint(p: LngLat, name = "", as?: Setting) {
   given = as;
+  setZone(zoneAt(p));
   point.value = p;
   pointName.value = name;
   map.setOrigin(p);

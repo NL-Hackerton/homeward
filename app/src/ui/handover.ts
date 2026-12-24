@@ -4,6 +4,9 @@ import { sweepRoute } from "../engine/search";
 import { clockAt, stampAt } from "../engine/zone";
 import { hoursMissing, log, plan, point, report, result, setting, teams, useTime, zone } from "./store";
 
+/** Groups with next to no cases in the test. */
+export const UNTESTED = new Set(["dementia", "autism", "hunter", "despondent"]);
+
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 export const formatPoint = (p: LngLat) => `${p.lat.toFixed(5)}, ${wrapLng(p.lng).toFixed(5)}`;
 
@@ -35,5 +38,5 @@ export function briefing(): string {
 <h2>Missing person</h2><table>${row("Report", r.text)}${row("Behaviour group", r.category)}${row("Terrain", { mountain: "hills or mountains", flat: "flat country", dry: "dry country or desert", urban: "town or city" }[setting.value])}${row("Age", r.age === null ? "" : String(r.age))}${row("Last seen", r.lastSeen ? stampAt(r.lastSeen, zone.value) : "not known")}${row("Last seen at", `${r.place ? `${r.place}, ` : ""}${formatPoint(p)}`)}${row("Clothing and items", r.clothing)}${row("Condition", r.condition)}</table>
 <h2>First assignments</h2><p>${t.people} people per team, ${t.hours} hours, ${t.night ? "night" : "daylight"}.</p><table><tr><th>Team</th><th>Centre of area</th><th>Size</th><th>Walk in</th><th>Chance person is there</th><th>Chance to detect if there</th></tr>${list}</table>
 <h2>Field log</h2>${notes ? `<ol>${notes}</ol>` : "<p>No field reports yet.</p>"}
-<h2>Assumptions</h2><p>Distances follow published statistics (25/50/75/95 %: ${res.quantiles.join(", ")} km${res.borrowed ? ", borrowed from the closest documented group" : ""}).${useTime.value && hoursMissing.value !== null ? ` Missing for ${hoursMissing.value.toFixed(1)} hours.` : ""} Terrain preferences were learned from 100 past searches in Arizona, just over half of them for hikers.</p>`;
+<h2>Assumptions</h2><p>${UNTESTED.has(r.category) ? "<b>The map is not tested for this group.</b> " : ""}Distances follow published statistics (25/50/75/95 %: ${res.quantiles.join(", ")} km${res.borrowed ? ", borrowed from the closest documented group" : ""}).${useTime.value && hoursMissing.value !== null ? ` Missing for ${hoursMissing.value.toFixed(1)} hours.` : ""} Terrain preferences were learned from 100 past searches in Arizona, just over half of them for hikers.</p>`;
 }

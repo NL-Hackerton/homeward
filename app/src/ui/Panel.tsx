@@ -1,4 +1,5 @@
-import { clockAt, fromScene, toScene, zoneLooksWrong, ZONES } from "../engine/zone";
+import { UNTESTED } from "./handover";
+import { clockAt, fromScene, toScene, ZONES } from "../engine/zone";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { type Category, detection, type Setting } from "../engine/search";
 import { CLUE_LIMIT } from "../engine/limits";
@@ -38,7 +39,7 @@ export function ReportStep() {
       </label>
       <div class="chips" role="group" aria-label="Invented examples">
         {EXAMPLES.map((x) => (
-          <button type="button" class="chip" key={x.label} onClick={() => { setText(x.text); s.zone.value = x.zone; s.report.value = { ...s.report.value, category: x.category }; s.setPoint(x.at, "", x.setting); s.map.flyTo(x.at, 12.6, 45); void s.readReport(x.text); }}>{x.label}</button>
+          <button type="button" class="chip" key={x.label} onClick={() => { setText(x.text); s.report.value = { ...s.report.value, category: x.category }; s.setPoint(x.at, "", x.setting); s.map.flyTo(x.at, 12.6, 45); void s.readReport(x.text); }}>{x.label}</button>
         ))}
       </div>
       <button type="button" class={read ? "" : "primary"} disabled={text.trim().length < 8 || s.readerState.value !== "ready" || s.busy.value} onClick={() => s.readReport(text)}>
@@ -57,8 +58,7 @@ export function ReportStep() {
           <label class="field"><span>Last seen</span><input type="datetime-local" value={r.lastSeen ? fieldTime(r.lastSeen) : ""} max={fieldTime(new Date())} onInput={(e) => set({ lastSeen: e.currentTarget.value ? fromScene(new Date(e.currentTarget.value), s.zone.value) : null })} /></label>
         </div>
         <label class="field"><span>Time zone there</span>
-          <select value={s.zone.value} onChange={(e) => { const shown = r.lastSeen && toScene(r.lastSeen, s.zone.value); s.zone.value = e.currentTarget.value; if (shown) set({ lastSeen: fromScene(shown, s.zone.value) }); }}>{ZONES.map((z) => <option key={z} value={z}>{z.replaceAll("_", " ")}</option>)}</select>
-          {s.point.value && zoneLooksWrong(s.point.value.lng, s.zone.value, new Date()) && <span class="problem">The marked point is probably in another time zone. Check this, because it changes how long they have been missing.</span>}
+          <select value={s.zone.value} onChange={(e) => s.setZone(e.currentTarget.value)}>{[...new Set([s.zone.value, ...ZONES])].map((z) => <option key={z} value={z}>{z.replaceAll("_", " ")}</option>)}</select>
         </label>
         {(r.clothing || r.condition) && <p class="facts">{r.clothing && <span><b>Wearing or carrying</b> {r.clothing}</span>}{r.condition && <span><b>Condition</b> {r.condition}</span>}</p>}
         <div class="field">
@@ -224,10 +224,11 @@ export function SearchStep() {
   const km2 = (v: number) => `${v.toFixed(v < 10 ? 1 : 0)} km\u00b2`;
   return (
     <div class="stack">
+      {UNTESTED.has(s.report.value.category) && <p class="notice">This map is not tested for this group. Distances are published ones. Which ground is likelier was learned mostly from hikers.</p>}
       {found && <p class="notice good pinned" role="status"><b>Person found.</b> Recall all teams and keep the handover for the record.</p>}
       <div>
         <h1 tabIndex={-1}>{km2(rings ? halfRings : half)} to search first</h1>
-        <p class="lead">There is about an even chance that they are inside it. {clued ? "The clue counts only for Homeward. Rings cannot use it, so the two areas do not compare." : rings ? `Homeward needs ${km2(half)}. The teams below follow the Homeward map.` : `Distance rings need ${km2(halfRings)}.`}</p>
+        <p class="lead">There is about an even chance that they are inside it. {clued ? "A clue farther out can widen the area, because the ground around it now counts more. Rings cannot use clues, so they no longer compare." : rings ? `Homeward needs ${km2(half)}. The teams below follow the Homeward map.` : `Distance rings need ${km2(halfRings)}.`}</p>
         <p class="legend"><i class="glow" /> brighter is more likely <i class="dark" /> already searched{rings && <> <i class="ring" /> 25, 50, 75 and 95% found within {r.quantiles.join(", ")} km</>}</p>
         <button type="button" class="link" onClick={() => s.editReport()}>Edit report or move the point</button>
       </div>

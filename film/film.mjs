@@ -15,7 +15,7 @@ const ready = () => document.body.innerText.includes("Send teams") && !document.
 async function app() {
   const p = await context.newPage();
   p.on("dialog", (d) => d.accept());
-  await p.clock.install();
+  await p.clock.install({ time: new Date("2026-12-24T15:30:00Z") }); // half past ten in the Adirondacks
   await p.clock.resume(); // the clock is shared by the context and may still be paused
   await p.goto(APP);
   await p.locator(".chip").first().waitFor();
@@ -58,7 +58,7 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
   let s = new Shot(p, "report");
   await s.settle(() => ![...document.querySelectorAll("button")].some((b) => b.textContent.startsWith("Loading")));
   await Shot.freeze(p);
-  const text = "Caller reports her brother overdue. Male, 34, experienced hiker, left Marcy Dam alone around 1pm heading south toward Avalanche Lake. Grey rain jacket, small blue daypack, no headlamp. Phone goes straight to voicemail.";
+  const text = "Caller reports her brother overdue. Male, 34, experienced hiker, left Marcy Dam alone around 1pm yesterday heading south toward Avalanche Lake. Grey rain jacket, small blue daypack, no headlamp. Phone goes straight to voicemail.";
   await s.roll(0.8);
   await s.click(p.getByLabel("Missing-person report"), 0.6);
   await p.getByLabel("Missing-person report").fill(text);

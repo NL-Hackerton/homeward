@@ -2,7 +2,7 @@
 
 **Paste a missing-person report. Get a map of where to search first.**
 
-[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/SEyYfThHCVY) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
+[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/qcbwc9fzBNo) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
 
 ![Homeward showing where a lost hiker is most likely to be in the Adirondacks](docs/images/hero.jpg)
 
@@ -20,7 +20,7 @@ A search manager has a few people and a lot of ground. The usual first map is a 
 
 Same place, same distances. Only the choice of ground differs.
 
-Time matters. In a Virginia study, all 25 people with dementia who were found within 24 hours survived. Of the 13 found later, 7 survived ([Koester & Stooksbury 1995](https://www.dbs-sar.com/SAR_Research/lost_alzheimer.htm)). In Japan, police received 19,039 dementia-related missing reports in 2023 ([nippon.com, National Police Agency data](https://www.nippon.com/en/japan-data/h02052/)).
+Time matters. In a study of 42 searches in Virginia, no one with dementia who was found within 24 hours died. Of those found later, 46% had died ([Koester & Stooksbury 1995](https://www.dbs-sar.com/SAR_Research/WEM_article.htm)). In a [later, larger study](https://www.dbs-sar.com/SAR_Research/lost_alzheimer.htm) there was one death within 24 hours. In Japan, police received 19,039 dementia-related missing reports in 2023 ([nippon.com, National Police Agency data](https://www.nippon.com/en/japan-data/h02052/)).
 
 **Who it is for:** volunteer search and rescue managers and police who must decide where the first teams go. A first plan is ready when the search manager arrives.
 
@@ -117,5 +117,6 @@ All code, both trained models, the data pipeline and the video were made after b
 - Software: MapLibre GL JS (BSD-3-Clause), ONNX Runtime Web (MIT), Preact (MIT), pbf and vector-tile (BSD-3-Clause), Barlow typeface (OFL)
 - Reader base model: [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT)
 - Video: voice by Kokoro 82M (Apache-2.0), music made with Google Flow Music
+- Time zones: [@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup) (CC0)
 
 Code: [MIT](LICENSE).

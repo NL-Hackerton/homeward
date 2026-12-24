@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { clockAt, fromScene, stampAt, toScene, zoneLooksWrong } from "../src/engine/zone";
+import { clockAt, fromScene, stampAt, toScene, zoneAt } from "../src/engine/zone";
 
 test("a clock time at the scene becomes the right moment", () => {
   // 1 pm in New York in winter is 18:00 UTC, in summer 17:00 UTC
@@ -21,9 +21,10 @@ test("the handover names the time at the scene, whatever the device", () => {
   expect(clockAt(seen, "Asia/Seoul")).toBe("03:00");
 });
 
-test("a zone far from the place is noticed, odd but real ones are not", () => {
-  const now = new Date("2026-12-24T12:00:00Z");
-  expect(zoneLooksWrong(-115.57, "Europe/London", now)).toBe(true); // Banff
-  expect(zoneLooksWrong(127, "America/New_York", now)).toBe(true);
-  for (const [lng, zone] of [[-115.57, "America/Edmonton"], [-4.01, "Europe/Madrid"], [127, "Asia/Seoul"], [178.4, "Pacific/Fiji"], [-171.8, "Pacific/Apia"], [103.8, "Asia/Singapore"]] as const) expect(zoneLooksWrong(lng, zone, now)).toBe(false);
+test("the zone comes from the point", () => {
+  const at = (lat: number, lng: number) => fromScene(new Date(2026, 11, 24, 12, 0), zoneAt({ lat, lng })).getUTCHours();
+  expect(at(39.74, -104.99)).toBe(19); // Denver
+  expect(at(54.54, -2.95)).toBe(12); // Glenridding
+  expect(at(37.61, 127)).toBe(3); // Seoul
+  expect(at(44.16, -73.95)).toBe(17); // Adirondacks
 });

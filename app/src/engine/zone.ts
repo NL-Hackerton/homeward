@@ -1,3 +1,6 @@
+import lookup from "@photostructure/tz-lookup";
+import type { LngLat } from "./grid";
+
 /** Times are read and shown as a clock at the scene would show them, which need not be the clock of this device. */
 export const HERE = Intl.DateTimeFormat().resolvedOptions().timeZone;
 export const ZONES: string[] = [...new Set([HERE, ...Intl.supportedValuesOf("timeZone")])];
@@ -20,9 +23,7 @@ export const clockAt = (real: Date, zone: string) => real.toLocaleTimeString("en
 /** Date and clock at the scene with the zone named, for documents that leave this device. */
 export const stampAt = (real: Date, zone: string) => `${real.toLocaleString("en-US", { timeZone: zone, dateStyle: "medium", timeStyle: "short" })} (${zone.replaceAll("_", " ")})`;
 
-/** Whether the clock of `zone` is far from what the longitude suggests. Real zones stray up to about two hours. */
-export function zoneLooksWrong(lng: number, zone: string, now: Date): boolean {
-  const offset = (toScene(now, zone).getTime() - toScene(now, "UTC").getTime()) / 3600000;
-  const gap = Math.abs(offset - lng / 15) % 24;
-  return Math.min(gap, 24 - gap) > 2.6;
+/** Time zone at a point, from a coarse map inside the package, so it also works offline. */
+export function zoneAt(p: LngLat): string {
+  return lookup(p.lat, p.lng);
 }

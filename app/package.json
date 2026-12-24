@@ -13,6 +13,7 @@
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@mapbox/vector-tile": "^3.0.0",
+    "@photostructure/tz-lookup": "^11.8.0",
     "@preact/signals": "^2.12.0",
     "maplibre-gl": "^6.23.1",
     "onnxruntime-web": "^1.31.1",
