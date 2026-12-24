@@ -13,20 +13,21 @@ Predicts where on a 25.6 km map a missing person on foot is likely to be found. 
 | Learned walk alone | -8.401 | 0.908 | 6.0 km² | 30.1 km² |
 | **Homeward (both combined)** | **-8.347** | **0.921** | **5.8 km²** | **25.7 km²** |
 
-**Primary measure:** log-likelihood gain over rings **+0.283, 95 % interval 0.214 to 0.398**. The interval resamples 71 squares of 5 km, because incidents close together share terrain. By the plan this makes Homeward the default map in the app.
+**Primary measure:** log-likelihood gain over rings **+0.283, 95% interval 0.214 to 0.398**. The interval resamples 71 squares of 5 km, because incidents close together share terrain. By the plan this makes Homeward the default map in the app.
 
-In plain words: on average (geometric mean) the find location got 1.33 times the probability that rings gave it, 95 % interval 1.24 to 1.49.
+In plain words: on average (geometric mean) the find location got 1.33 times the probability that rings gave it, 95% interval 1.24 to 1.49.
 
-| Group | Searches | Gain over rings (95 % interval) | R, rings to Homeward | Median area, km² | Homeward better in |
+| Group | Searches | Gain over rings (95% interval) | R, rings to Homeward | Median area, km² | Homeward better in |
 |---|---|---|---|---|---|
 | All | 226 | +0.283 (0.214 to 0.398) | 0.885 to 0.921 | 8.6 to 5.8 | 145 |
 | Yosemite | 204 | +0.299 (0.228 to 0.423) | 0.881 to 0.920 | 8.6 to 5.6 | 133 |
 | North-east (21) and Washington State (1) | 22 | +0.131 (-0.077 to 0.407) | 0.920 to 0.936 | 7.7 to 7.5 | 12 |
 | Hikers in Yosemite | 124 | +0.333 (0.227 to 0.474) | 0.848 to 0.904 | 8.6 to 7.3 | 80 |
+| Children, all ages (looked at after the test) | 27 | +0.309 (0.181 to 0.559) | 0.977 to 0.980 | 1.5 to 0.7 | 21 |
 
 For the 22 searches outside Yosemite alone, the interval includes zero: they do not show a reliable gain by themselves.
 
-Descriptive figures computed after the test, not part of the plan: teams searching from the most to the least likely ground would have reached 45 % of people within the first 5 km² (rings: 38 %) and 59 % within 10 km² (rings: 54 %).
+Descriptive figures computed after the test, not part of the plan: teams searching from the most to the least likely ground would have reached 45% of people within the first 5 km² (rings: 38%) and 59% within 10 km² (rings: 54%).
 
 ## How to read these numbers
 
@@ -68,7 +69,8 @@ Terrain comes from AWS Terrain Tiles, everything else from OpenStreetMap through
 ## Limits
 
 - Tested in the United States only, mostly on hikers (146 of 226 are recorded as "Hiker").
-- **Dementia, children, hunters and others:** distances are the published ones for that group, but the choice of ground was learned from the Arizona cases as a whole. We could not test it for these groups.
+- **Children:** 27 test searches. We looked at this group only after the test, in 10 squares of 5 km, with hiker distances for both maps. Treat it as a first sign.
+- **Dementia:** one test search, so the group is untested. The app uses its published distances, but the choice of ground was learned from the Arizona cases as a whole. The same holds for hunters and other small groups.
 - Water is treated as very hard to cross. Drowning and people who used a vehicle are outside the model.
 - Fences, private land, weather and snow are not modelled.
 - It must not be used to end a search or to rule ground out.

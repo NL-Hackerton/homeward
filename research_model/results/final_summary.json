@@ -130,5 +130,26 @@
    0.227,
    0.474
   ]
+ },
+ "children_post_hoc": {
+  "searches": 27,
+  "homeward_better": 21,
+  "rings": {
+   "R": 0.9766,
+   "log_likelihood": -7.2378,
+   "area_km2_median": 1.48,
+   "area_km2_mean": 7.66
+  },
+  "homeward": {
+   "R": 0.9804,
+   "log_likelihood": -6.9288,
+   "area_km2_median": 0.69,
+   "area_km2_mean": 6.42
+  },
+  "gain_over_rings": 0.309,
+  "gain_interval_95": [
+   0.181,
+   0.559
+  ]
  }
 }

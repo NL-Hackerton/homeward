@@ -8,7 +8,7 @@ export const APP = process.env.APP ?? "http://127.0.0.1:5196/";
 
 export async function openStage() {
   const browser = await chromium.launch({ headless: true, channel: "chromium", args: ["--lang=en-US", "--mute-audio", "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: "en-US", acceptDownloads: true });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: "en-US", timezoneId: "America/New_York", acceptDownloads: true });
   return { browser, context };
 }
 

@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import { APP } from "./rig.mjs";
 
 const browser = await chromium.launch({ headless: true, channel: "chromium", args: ["--lang=en-US", "--mute-audio", "--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const p = await browser.newPage({ viewport: { width: 1350, height: 900 }, deviceScaleFactor: 1.5, locale: "en-US" });
+const p = await browser.newPage({ viewport: { width: 1350, height: 900 }, deviceScaleFactor: 1.5, locale: "en-US", timezoneId: "America/New_York" });
 p.on("dialog", (d) => d.accept());
 const button = (name) => p.getByRole("button", { name }).first();
 const save = (name) => p.screenshot({ path: `../docs/images/${name}.jpg`, type: "jpeg", quality: 88 });

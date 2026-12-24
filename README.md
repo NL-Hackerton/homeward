@@ -2,13 +2,13 @@
 
 **Paste a missing-person report. Get a map of where to search first.**
 
-[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/yUJYMkQa1wo) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
+[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/67GoytWVQlA) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
 
 ![Homeward showing where a lost hiker is most likely to be in the Adirondacks](docs/images/hero.jpg)
 
-ForgeHacks December 2026, track: AI for Social Good. No account, no server: the app is a static page and reports are read on your device. Map tiles are downloaded, and a place name is sent to OpenStreetMap search only when you press Find.
+ForgeHacks December 2026, track: AI for Social Good. There is no account and no server. The app is a static page, and reports are read on your device. Map tiles are downloaded, and a place name is sent to OpenStreetMap search only when you press the Find button.
 
-**What is new:** Homeward learns how lost people move from where they were really found, is scored on searches it never saw, and runs without a server.
+**What is new:** Homeward learns how lost people move by training on the places where real people were found. It was scored on searches it had never seen, and it runs without a server.
 
 ## The problem
 
@@ -20,13 +20,13 @@ A search manager has a few people and a lot of ground. The usual first map is a 
 
 Same place, same distances. Only the choice of ground differs.
 
-Time matters. In a Virginia study, all 25 people with dementia who were found within 24 hours survived; of 13 found later, 7 did ([Koester & Stooksbury 1995](https://www.dbs-sar.com/SAR_Research/lost_alzheimer.htm)). In Japan, police received 19,039 dementia-related missing reports in 2023 ([nippon.com, National Police Agency data](https://www.nippon.com/en/japan-data/h02052/)).
+Time matters. In a Virginia study, all 25 people with dementia who were found within 24 hours survived. Of the 13 found later, 7 survived ([Koester & Stooksbury 1995](https://www.dbs-sar.com/SAR_Research/lost_alzheimer.htm)). In Japan, police received 19,039 dementia-related missing reports in 2023 ([nippon.com, National Police Agency data](https://www.nippon.com/en/japan-data/h02052/)).
 
-**Who it is for:** volunteer search and rescue managers and police who must decide where the first teams go. When the expert arrives, a first plan is already there.
+**Who it is for:** volunteer search and rescue managers and police who must decide where the first teams go. A first plan is ready when the search manager arrives.
 
 ## Does it work?
 
-We tested Homeward on real searches it had never seen, against the distance rings it wants to improve on. Both maps use the same published distances, so any difference comes from the choice of ground.
+We tested Homeward against distance rings on real searches it had never seen. Both maps use the same published statistics of how far lost people go, so any difference comes from the choice of ground. Below, the "find" is the place where the person was found.
 
 | 226 real searches, never seen in training | Distance rings | Homeward |
 |---|---|---|
@@ -34,28 +34,28 @@ We tested Homeward on real searches it had never seen, against the distance ring
 | Area searched before the find, mean | 37.8 km² | **25.7 km²** |
 | Better map | 81 searches | **145 searches** |
 
-On average, Homeward gave the place where the person was found **1.33 times the probability** that rings gave it (95 % interval 1.24 to 1.49). This is the measure we had fixed in advance: a log-likelihood gain of +0.283, interval 0.214 to 0.398.
+On average, Homeward gave the place where the person was found **1.33 times the probability** that rings gave it (95% interval 1.24 to 1.49). This is the measure we had fixed in advance: a log-likelihood gain of +0.283, interval 0.214 to 0.398.
 
-| Where | Searches | Gain over rings (95 % interval) | Median area, rings to Homeward | Homeward better in |
+| Where | Searches | Gain over rings (95% interval) | Median area, rings to Homeward | Homeward better in |
 |---|---|---|---|---|
 | Yosemite | 204 | +0.299 (0.228 to 0.423) | 8.6 to 5.6 km² | 133 |
 | Elsewhere in the US | 22 | +0.131 (-0.077 to 0.407) | 7.7 to 7.5 km² | 12 |
 
 So the gain is shown for Yosemite and **not yet proven elsewhere**: 22 searches are too few. The area counts ground in order from most to least likely and assumes that searched ground is searched perfectly. [All numbers](docs/MODEL_CARD.md).
 
-The test plan, the baseline and what we would claim for each outcome were [written down before the test was opened](docs/PREREGISTRATION.md), including the mistakes a review found in our own evaluation code.
+The test plan, the baseline and what we would claim for each outcome were [written down before the test was opened](docs/PREREGISTRATION.md). The plan also lists the mistakes a review found in our own evaluation code.
 
 ## What you can do with it
 
-1. **Paste a report** in English, Korean, Japanese or Spanish. A model on your device finds who, when, where and health risks. You check them.
-2. **See the map.** 16,000 modelled walkers show how probability spreads over real terrain anywhere OpenStreetMap has data.
-3. **Compare** it with distance rings in one tap.
+1. **Paste a report** in English, Korean, Japanese or Spanish. A model on your device picks out who, when, where and health risks. You check what it read.
+2. **See the map.** 16,000 modelled walkers spread over the real terrain, anywhere OpenStreetMap has data.
+3. **Compare the map** with distance rings in one tap.
 4. **Ask why.** Each area shows how many walkers ended there and which trails brought them ([picture](docs/images/why.jpg)).
-5. **Send teams.** Homeward cuts the ground into areas a team can recognise and picks them by chance of success, walking time, team size and light; it checks whether it is dark there now. Export GPX and a written handover.
-6. **Report back.** "Marcy Brook done twice, nothing found" darkens that ground and moves the probability. "Footprints at Indian Falls" keeps the walks that pass there. Clues can be wrong, so each has a trust you can set.
+5. **Send teams.** Homeward divides the ground into areas a team can recognise. It picks areas by chance of success, walking time, team size and daylight, and checks whether it is dark there now. You can export GPX tracks and a written handover.
+6. **Report back.** "Marcy Brook done twice, nothing found" darkens that ground on the map and moves the probability elsewhere. "Footprints at Indian Falls" shifts the probability towards walks that pass there. A clue can be wrong, so you set how much to trust each one.
 
    ![After two radio messages: searched ground is dark, and teams move towards the clue](docs/images/field.jpg)
-7. **Lose signal.** A loaded area is stored on the device and keeps working offline.
+7. **Keep working without a signal.** Once an area is loaded, it is stored on the device and works offline.
 8. **Practise** on 22 real past searches and see whether you beat the map.
 
 ## How it works
@@ -75,19 +75,19 @@ flowchart LR
   P --> A[Areas, teams, reasons]
 ```
 
-**A walk that learns from where people were found.** A person is a probability over 65,536 cells and 8 headings. At every step a small learned policy looks at slope, roads, trails, streams, water, forest, rock and buildings and moves that probability on; some of it comes to rest. After 180 steps the resting probability is the map. Every operation is differentiable, so the error at the place where a real person was found flows back through the entire walk into the policy. It has 81 weights, few enough to read and check.
+**A walk that learns from where people were found.** We treat a person as a probability spread over 65,536 map cells and 8 headings. At each step, a small learned model, the policy, looks at slope, roads, trails, streams, water, forest, rock and buildings, and moves the probability along. Some of the probability comes to rest at each step. After 180 steps, the resting probability is the walk's map. Every step is differentiable. This means the error at each find can be traced back through the whole walk to correct the policy. The walk has 70 weights (learned numbers). A second model with 11 weights learns which ground people are found on, and the final map combines both. With so few weights, we can read and check what was learned.
 
-**Exact clues.** A clue is not a new circle on the map. The walk keeps a separate state for every combination of clues passed so far, so the browser computes exactly which walks pass the footprints, in any order, and weighs the chance that each clue is wrong.
+**Exact clues.** A clue is not a new circle on the map. The walk keeps a separate state for every combination of clues passed so far. The browser can therefore compute exactly which walks pass the clues, in any order, and weigh the chance that each clue is wrong.
 
-**A reader that stays on the device.** A trimmed and fine-tuned multilingual encoder (26 MB) labels the message and its parts. On 257 hand-written test messages it named the intent correctly in 95.7 % (keyword rules: 72.0 %). Details and failures are in the [reader card](reader_model/README.md).
+**A reader that stays on the device.** A trimmed and fine-tuned multilingual language model (an encoder, 26 MB) labels the message and its parts. We tested it on 257 invented messages, written one by one with Claude before the training generator existed. It recognised the intent of the message in 95.7% of them, against 72.0% for keyword rules. Real messages will be harder. Details and failures are in the [reader card](reader_model/README.md).
 
-**Same map in training and in the app.** The training grids and the browser read the same public tiles, and tests check that the browser engine reproduces the training code.
+**Same map in training and in the app.** The training code and the app read the same public map tiles. Automated checks confirm that the browser gives the same results as the training code.
 
 ## What it does not do
 
 - It does not replace a trained search manager. Low probability never means nobody is there. Call your emergency number first.
-- The terrain model was trained on 100 searches in Arizona and tested in the United States only, mostly on hikers. **It is not yet tested for people with dementia or children**: for them it uses published distances, but we have too few cases to check the map.
-- It assumes people were on foot and are found within the 25.6 km map.
+- The terrain model was trained on 100 searches in Arizona and tested in the United States only, mostly on hikers. The test included 27 searches for children, and Homeward was the better map in 21. We looked at this group only after the test, with hiker distances for both maps, so treat the result as a first sign. **The test included only one person with dementia, so that group is untested.** For people with dementia, the app uses published distances, and the choice of ground is unproven.
+- It assumes that the person is on foot and is found within the 25.6 km map.
 - Walking speeds for the time limit are cautious assumptions, not measurements.
 - Similar tools exist. [SearchLight](https://github.com/shawn-d123/SearchLight), [Sim2Find](https://github.com/srikar1209/rescuers), [İzsürer](https://github.com/numan-ak/izsurer) and the [WiSAR range-ring tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) also use terrain or walkers.
 
@@ -101,11 +101,11 @@ bun test         # engine, clue logic, reader and time parsing
 bun run build    # static files in app/dist
 ```
 
-Every step from raw data to the released weights is listed in the [model card](docs/MODEL_CARD.md#repeat-it). Training and evaluation are in [`research_model/`](research_model) and [`reader_model/`](reader_model); each file starts with what it does. The Yosemite incidents are licensed for non-commercial use, so they are downloaded by the script and are not in this repository.
+Every step from raw data to the released weights is listed in the [model card](docs/MODEL_CARD.md#repeat-it). Training and evaluation are in [`research_model/`](research_model) and [`reader_model/`](reader_model); each file starts with a note on what it does. The Yosemite search records are licensed for non-commercial use, so a script downloads them and they are not in this repository.
 
 ## Built during the hackathon
 
-All code, both trained models, the data pipeline and the video were made after building opened on 20 December 2026. Claude (Anthropic) was used as a coding assistant, wrote the reader's synthetic training sentences and reviewed the code. No AI service is called when the app runs.
+All code, both trained models, the data pipeline and the video were made after building opened on 20 December 2026. Claude (Anthropic) was our coding assistant. It also wrote the reader's synthetic training and test messages and reviewed the code. The app itself calls no AI service.
 
 ## Credits
 

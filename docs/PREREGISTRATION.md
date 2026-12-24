@@ -20,7 +20,7 @@ The work was done in a private repository. Its commits were copied here with the
 
 ## Methods compared
 
-- **Rings**: the field method. Published 25/50/75/95 % distances for hikers in the matching region, spread evenly around each ring.
+- **Rings**: the field method. Published 25/50/75/95% distances for hikers in the matching region, spread evenly around each ring.
 - **Homeward**: the same distance distribution. The learned walk only decides where on each ring a person is likely to be.
 
 ## Choice of model
@@ -29,7 +29,7 @@ Any design or hyperparameter is chosen by 5-fold cross-validation inside Arizona
 
 ## Measures
 
-- Primary: mean log-likelihood gain over rings on all test incidents, with a 95 % interval from resampling groups of incidents that share terrain.
+- Primary: mean log-likelihood gain over rings on all test incidents, with a 95% interval from resampling groups of incidents that share terrain.
 - Secondary: MapScore R, and area searched before the find when cells are searched from most to least likely.
 
 ## What we will do with each result
@@ -64,4 +64,4 @@ The test set of 22 incidents from Hashimoto et al. holds 21 in the north-eastern
 
 ## Chosen configuration, before the test
 
-`research_model/select_model.py` applied the rule above to the corrected cross-validation and chose **`k2_long`**: two walker types, 180 steps, 12 epochs, penalty 1.0. Mean log-likelihood of the combined map in Arizona was -9.379, against -9.551 for the rings (gain 0.171, 95 % interval 0.043 to 0.310, 100 incidents). The four other configurations lay between -9.380 and -9.395.
+`research_model/select_model.py` applied the rule above to the corrected cross-validation and chose **`k2_long`**: two walker types, 180 steps, 12 epochs, penalty 1.0. Mean log-likelihood of the combined map in Arizona was -9.379, against -9.551 for the rings (gain 0.171, 95% interval 0.043 to 0.310, 100 incidents). The four other configurations lay between -9.380 and -9.395.

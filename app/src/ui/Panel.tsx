@@ -1,3 +1,4 @@
+import { fromScene, toScene, ZONES } from "../engine/zone";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { type Category, detection, type Setting } from "../engine/search";
 import { CLUE_LIMIT } from "../engine/limits";
@@ -11,7 +12,11 @@ const WHO: { id: Category; label: string }[] = [
   { id: "hunter", label: "Hunter or forager" }, { id: "despondent", label: "Person in distress" }, { id: "unknown", label: "Not known" },
 ];
 const percent = (v: number) => (v >= 0.0995 ? `${Math.round(v * 100)}%` : `${(v * 100).toFixed(1)}%`);
-const localTime = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+/** Value for a date field, in the time of the scene. */
+const fieldTime = (real: Date) => {
+  const d = toScene(real, s.zone.value);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+};
 
 export function ReportStep() {
   const [text, setText] = useState(s.report.value.text);
@@ -33,7 +38,7 @@ export function ReportStep() {
       </label>
       <div class="chips" role="group" aria-label="Invented examples">
         {EXAMPLES.map((x) => (
-          <button type="button" class="chip" key={x.label} onClick={() => { setText(x.text); s.report.value = { ...s.report.value, category: x.category }; s.setPoint(x.at, "", x.setting); s.map.flyTo(x.at, 12.6, 45); void s.readReport(x.text); }}>{x.label}</button>
+          <button type="button" class="chip" key={x.label} onClick={() => { setText(x.text); s.zone.value = x.zone; s.report.value = { ...s.report.value, category: x.category }; s.setPoint(x.at, "", x.setting); s.map.flyTo(x.at, 12.6, 45); void s.readReport(x.text); }}>{x.label}</button>
         ))}
       </div>
       <button type="button" class={read ? "" : "primary"} disabled={text.trim().length < 8 || s.readerState.value !== "ready" || s.busy.value} onClick={() => s.readReport(text)}>
@@ -49,8 +54,11 @@ export function ReportStep() {
         </label>
         <div class="pair">
           <label class="field"><span>Age</span><input type="number" min={0} max={120} value={r.age ?? ""} onInput={(e) => set({ age: e.currentTarget.value === "" ? null : +e.currentTarget.value })} /></label>
-          <label class="field"><span>Last seen</span><input type="datetime-local" value={r.lastSeen ? localTime(r.lastSeen) : ""} max={localTime(new Date())} onInput={(e) => set({ lastSeen: e.currentTarget.value ? new Date(e.currentTarget.value) : null })} /></label>
+          <label class="field"><span>Last seen</span><input type="datetime-local" value={r.lastSeen ? fieldTime(r.lastSeen) : ""} max={fieldTime(new Date())} onInput={(e) => set({ lastSeen: e.currentTarget.value ? fromScene(new Date(e.currentTarget.value), s.zone.value) : null })} /></label>
         </div>
+        <label class="field"><span>Time zone there</span>
+          <select value={s.zone.value} onChange={(e) => { const shown = r.lastSeen && toScene(r.lastSeen, s.zone.value); s.zone.value = e.currentTarget.value; if (shown) set({ lastSeen: fromScene(shown, s.zone.value) }); }}>{ZONES.map((z) => <option key={z} value={z}>{z.replaceAll("_", " ")}</option>)}</select>
+        </label>
         {(r.clothing || r.condition) && <p class="facts">{r.clothing && <span><b>Wearing or carrying</b> {r.clothing}</span>}{r.condition && <span><b>Condition</b> {r.condition}</span>}</p>}
         <div class="field">
           <label for="place">Last seen at</label>

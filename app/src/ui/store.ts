@@ -4,6 +4,7 @@ import { Engine } from "../engine/client";
 import { CELL, type LngLat, N, toCell, toLngLat, wrapLng } from "../engine/grid";
 import { type Assignment, type Category, type Setting, sweepRoute } from "../engine/search";
 import { findCoordinates, looksNumeric } from "../engine/coordinates";
+import { fromScene, HERE, toScene } from "../engine/zone";
 import { isDark } from "../engine/sun";
 import type { AreaInfo, Clue, Result, Search, Why } from "../engine/worker";
 import type { loadReader, Reading } from "../engine/reader";
@@ -22,7 +23,7 @@ export type Entry = {
 };
 /** `source` is the map feature or tapped point the message is about, before it is shaped for its meaning. */
 export type Draft = Omit<Entry, "id" | "at"> & { reading: Reading; source: number[]; tapped: boolean };
-export type Example = { label: string; text: string; at: LngLat; category: Category; setting?: Setting };
+export type Example = { label: string; text: string; at: LngLat; category: Category; setting?: Setting; zone: string };
 
 const BLANK: Report = { text: "", category: "unknown", age: null, lastSeen: null, place: "", condition: "", clothing: "" };
 export const report = signal<Report>(BLANK);
@@ -51,6 +52,8 @@ export const picking = signal<"point" | "draft" | null>(null);
 export const busy = signal(false);
 export const engineReady = signal(false);
 export const error = signal<string | null>(null);
+/** Time zone of the last seen point. */
+export const zone = signal(HERE);
 /** Short word on what the last change did. */
 export const notice = signal<string | null>(null);
 export const readerState = signal<"idle" | "loading" | "ready" | "failed">("idle");
@@ -123,7 +126,7 @@ export async function readReport(text: string) {
   try {
     await prepareReader();
     if (!reader) return;
-    const r = await reader.read(text);
+    const r = await reader.read(text, toScene(new Date(), zone.value));
     if (mine !== session) return;
     const join = (label: string) => r.spans.filter((s) => s.label === label).map((s) => s.text).join(", ");
     reading.value = r;
@@ -132,7 +135,7 @@ export async function readReport(text: string) {
       setPoint(at);
       map.flyTo(at, 13.2, 45);
     }
-    report.value = { text, category: r.category, age: r.age, lastSeen: r.lastSeen, place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM") };
+    report.value = { text, category: r.category, age: r.age, lastSeen: r.lastSeen && fromScene(r.lastSeen, zone.value), place: r.spans.find((s) => s.label === "PLACE")?.text ?? "", condition: join("CONDITION"), clothing: join("ITEM") };
   } catch (e) {
     fail(e);
   } finally {
@@ -448,6 +451,7 @@ export function restart() {
   if (!practising.value && !mayDiscard("A new search clears the report and the field reports.")) return;
   loaded = null;
   teams.value = TEAMS;
+  zone.value = HERE;
   pointName.value = "";
   notice.value = null;
   session++;

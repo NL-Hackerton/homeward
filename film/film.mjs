@@ -66,9 +66,8 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
   await s.settle(() => document.querySelector("#place").value.length > 0);
   await p.locator("fieldset").scrollIntoViewIfNeeded();
   await s.roll(1.6);
-  // the examples carry their coordinates; here the point is typed, as a caller's GPS fix would be
-  await p.locator("#place").fill("44.1589, -73.9507");
   await s.click(button(p, "Find"));
+  await s.settle(() => document.body.innerText.includes("Marked at"));
   await s.roll(1.4);
   await until(s, "report", 0.6);
 
@@ -126,11 +125,14 @@ if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
     await p.locator('input[name="view"]').nth(1).evaluate((e) => e.click());
     await p.waitForTimeout(2500);
     await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 50));
+    const title = (text) => p.evaluate((t) => { let e = document.querySelector("#film-title"); if (!e) { e = document.createElement("div"); e.id = "film-title"; e.style.cssText = "position:fixed;left:56px;bottom:48px;font:600 46px 'Barlow Condensed';color:#fff;text-shadow:0 2px 12px #000,0 0 3px #000"; document.body.append(e); } e.innerHTML = t; }, text);
+    await title("Today: distance rings");
     s = new Shot(p, "hook");
     const turn = orbit(p, 26);
     await s.roll(5.0, turn);
     await p.locator('input[name="view"]').nth(0).evaluate((e) => e.click());
     await p.locator(".timeline button").evaluate((e) => e.click());
+    await title("<span style='color:#ffc27a'>Homeward</span>: learned from where people were really found");
     await until(s, "hook", 1.6, turn);
   }
   await p.close();

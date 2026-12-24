@@ -2,7 +2,7 @@
 
 A small multilingual model that reads missing-person reports and field messages in English, Korean, Japanese and Spanish. It runs in the browser, so the text never leaves the device.
 
-On 257 test messages it names the intent correctly in 95.7 % (rule baseline 72.0 %) and finds spans with an exact F1 of 0.834 (baseline 0.578). All scores are in `results.json`.
+On 257 test messages it names the intent correctly in 95.7% (rule baseline 72.0%) and finds spans with an exact F1 of 0.834 (baseline 0.578). All scores are in `results.json`.
 
 ## What it returns
 
@@ -52,7 +52,7 @@ All text is synthetic. No real incident narrative was used. The sentences and th
 
 Variants add typing errors, missing spaces and accents, all capitals, missing punctuation, and swapped places, ages and times.
 
-No test message occurs in the training data. Of the 606 test spans, 367 have a text that never occurs as a training span; the model recovers 84.2 % of those exactly and the baseline 31.1 %. For the 239 others the figures are 92.9 % and 84.5 %.
+No test message occurs in the training data. Of the 606 test spans, 367 have a text that never occurs as a training span; the model recovers 84.2% of those exactly and the baseline 31.1%. For the 239 others the figures are 92.9% and 84.5%.
 
 ## Results on the test set
 
@@ -66,7 +66,7 @@ The baseline (`baseline.py`) uses keyword rules for intent and category, regular
 | Span F1, exact | 0.834 | 0.819 | 0.824 | 0.864 | 0.828 | 0.578 |
 | Span F1, partial | 0.929 | 0.925 | 0.931 | 0.940 | 0.922 | 0.747 |
 
-95 % bootstrap intervals over messages, model against baseline: intent 0.934 to 0.977 against 0.662 to 0.770; category 0.922 to 0.973 against 0.879 to 0.946; exact F1 0.804 to 0.861 against 0.537 to 0.617. The category intervals overlap, so the gain over keywords there is not established.
+95% bootstrap intervals over messages, model against baseline: intent 0.934 to 0.977 against 0.662 to 0.770; category 0.922 to 0.973 against 0.879 to 0.946; exact F1 0.804 to 0.861 against 0.537 to 0.617. The category intervals overlap, so the gain over keywords there is not established.
 
 | Label | Spans | Exact F1 | Partial F1 | Baseline exact | Baseline partial |
 |---|---|---|---|---|---|
