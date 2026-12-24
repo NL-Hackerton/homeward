@@ -1,3 +1,4 @@
+import { coversPart } from "../engine/partial";
 import { UNTESTED } from "./handover";
 import { clockAt, fromScene, toScene, ZONES } from "../engine/zone";
 import { useEffect, useRef, useState } from "preact/hooks";
@@ -31,6 +32,12 @@ export function ReportStep() {
         <p class="lead">Paste a missing-person report. Homeward maps where that person is most likely to be, from how people were really found.</p>
         <p class="proof">On 226 real searches it had never seen, half were reached within <b>5.8 km&sup2;</b>. Distance rings needed 8.6 km&sup2;.</p>
       </div>
+      {s.savedSearch.value && (
+        <div class="notice">
+          <p>Your last search is still on this device: {s.savedSearch.value.pointName.split(",")[0] || s.savedSearch.value.report.place || formatPoint(s.savedSearch.value.point)}, {s.savedSearch.value.log.length} field reports.</p>
+          <div class="row"><button type="button" class="primary" disabled={!s.engineReady.value} onClick={() => s.continueSaved()}>Continue it</button><button type="button" onClick={() => s.forgetSaved()}>Delete it</button></div>
+        </div>
+      )}
       <p class="notice">Call your emergency number first. This is a planning aid for search managers.</p>
       <label class="field">
         <span>Missing-person report</span>
@@ -193,6 +200,7 @@ function Field() {
               ) : (
                 <p><b>{d.placeName}</b>{d.effect === "searched" && `, ${(d.cells.length / 100).toFixed(2)} km\u00b2`}, shown in blue on the map. <button type="button" class="link" onClick={() => { setWhere(""); s.draft.value = { ...d, source: [], cells: [] }; s.picking.value = "draft"; }}>Change place</button></p>
               )}
+              {d.effect === "searched" && !d.tapped && coversPart(d.text) && <p class="problem">The message seems to cover only part of this place, but the blue area is all of it. The chance below is lowered for that. For one spot, choose Change place and tap it.</p>}
               {d.effect === "clue" && !d.tapped && d.cells.length > 6 && <p class="hint">The map will assume they passed somewhere along {d.placeName}. If you know the exact spot, choose Change place.</p>}
               <label class="field"><span>{d.effect === "searched" ? "Chance they would have seen the person" : "How sure is this clue"}: {Math.round(d.weight * 100)}%</span>
                 <input type="range" min={10} max={95} step={5} value={d.weight * 100} onInput={(e) => (s.draft.value = { ...d, weight: +e.currentTarget.value / 100 })} />

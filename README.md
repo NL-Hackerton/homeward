@@ -2,7 +2,7 @@
 
 **Paste a missing-person report. Get a map of where to search first.**
 
-[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/qcbwc9fzBNo) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
+[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/3eG8JMs6wW4) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
 
 ![Homeward showing where a lost hiker is most likely to be in the Adirondacks](docs/images/hero.jpg)
 
@@ -55,7 +55,7 @@ The test plan, the baseline and what we would claim for each outcome were [writt
 6. **Report back.** "Marcy Brook done twice, nothing found" darkens that ground on the map and moves the probability elsewhere. "Footprints at Indian Falls" shifts the probability towards walks that pass there. A clue can be wrong, so you set how much to trust each one.
 
    ![After two radio messages: searched ground is dark, and teams move towards the clue](docs/images/field.jpg)
-7. **Keep working without a signal.** Once an area is loaded, it is stored on the device and works offline.
+7. **Keep working without a signal.** Once an area is loaded, it is stored on the device and works offline. The running search is kept too if the page closes.
 8. **Practise** on 22 real past searches and see whether you beat the map.
 
 ## Fits the paperwork teams already use
@@ -89,7 +89,7 @@ The handover was compared with a published [SAR 104 team assignment form](https:
 - The terrain model was trained on 100 searches in Arizona and tested in the United States only, mostly on hikers. The test included 27 searches for children, and Homeward was the better map in 21. We looked at this group only after the test, with hiker distances for both maps, so treat the result as a first sign. **The test included only one person with dementia, so that group is untested.** For people with dementia, the app uses published distances, and the choice of ground is unproven.
 - It assumes that the person is on foot and is found within the 25.6 km map.
 - Walking speeds for the time limit are cautious assumptions, not measurements.
-- Similar tools exist, and we do not claim to be the first to walk people over terrain. By their own documentation, [SearchLight](https://github.com/shawn-d123/SearchLight) has not scored its map yet, [Sim2Find](https://github.com/srikar1209/rescuers) covers one town and tests on simulated cases, [İzsürer](https://github.com/numan-ak/izsurer) needs a database server, and the [WiSAR tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) uses US map data and adjusts travel distances to real cases. Homeward learns the walk itself from real finds and is scored on other searches.
+- We do not claim to be the first to walk people over terrain. The closest research is [Hashimoto et al. 2022](https://doi.org/10.1038/s41598-022-09502-4), which mixes six known walking strategies and fits the mix to real incidents. Homeward instead learns how each terrain feature steers every step, by gradient through the whole walk, and is scored on searches from other regions. Similar tools exist too. By their own documentation, [SearchLight](https://github.com/shawn-d123/SearchLight) has not scored its map yet, [Sim2Find](https://github.com/srikar1209/rescuers) covers one town and tests on simulated cases, [İzsürer](https://github.com/numan-ak/izsurer) needs a database server, and the [WiSAR tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) uses US map data and adjusts travel distances to real cases.
 
 ## Run it
 

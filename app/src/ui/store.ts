@@ -1,9 +1,10 @@
 /** Application state and the actions that change it. */
-import { computed, signal } from "@preact/signals";
+import { computed, effect, signal } from "@preact/signals";
 import { Engine } from "../engine/client";
 import { CELL, type LngLat, N, toCell, toLngLat, wrapLng } from "../engine/grid";
 import { type Assignment, type Category, type Setting, sweepRoute } from "../engine/search";
 import { findCoordinates, looksNumeric } from "../engine/coordinates";
+import { coversPart, shorterNames } from "../engine/partial";
 import { lastSeen } from "../engine/times";
 import { fromScene, HERE, toScene, zoneAt } from "../engine/zone";
 import { isDark } from "../engine/sun";
@@ -181,11 +182,19 @@ export async function findPlace(name: string) {
     if (!p) {
       if (looksNumeric(name)) throw new Error("These coordinates could not be read. Use degrees, for example 45.3736, -121.6960 or 45.3736 N, 121.6960 W, or tap the map.");
       if (!online.value) throw new Error("Place search needs a connection. Type coordinates or tap the map.");
-      const url = new URL("https://nominatim.openstreetmap.org/search");
-      url.search = new URLSearchParams({ q: name, format: "jsonv2", limit: "1" }).toString();
-      const hits = await fetch(url).then((res) => (res.ok ? res.json() : Promise.reject(new Error())), () => Promise.reject(new Error())).catch(() => {
-        throw new Error("Place search is not responding. Type coordinates or tap the map.");
-      });
+      const search = async (q: string) => {
+        const url = new URL("https://nominatim.openstreetmap.org/search");
+        url.search = new URLSearchParams({ q, format: "jsonv2", limit: "1" }).toString();
+        return fetch(url).then((res) => (res.ok ? res.json() : Promise.reject(new Error()))).catch(() => {
+          throw new Error("Place search is not responding. Type coordinates or tap the map.");
+        });
+      };
+      let hits = await search(name);
+      for (const shorter of shorterNames(name)) {
+        if (hits.length) break;
+        await new Promise((ok) => setTimeout(ok, 1100)); // the free search allows one request a second
+        hits = await search(shorter);
+      }
       if (!hits.length) throw new Error(`No place called "${name}" was found. Try a nearby town, or tap the map.`);
       p = { lat: +hits[0].lat, lng: +hits[0].lon };
       label = String(hits[0].display_name);
@@ -215,12 +224,12 @@ function shape(effect: Entry["effect"], source: number[], tapped: boolean): numb
   return cells;
 }
 
-const usual = (effect: Entry["effect"], r: Reading) => (effect === "searched" ? thoroughness(r) : r.intent === "sighting" ? 0.7 : 0.8);
+const usual = (effect: Entry["effect"], r: Reading, text: string) => (effect === "searched" ? thoroughness(r) * (coversPart(text) ? 0.5 : 1) : r.intent === "sighting" ? 0.7 : 0.8);
 export const placeMissing = computed(() => draft.value !== null && (draft.value.effect === "searched" || draft.value.effect === "clue") && !draft.value.cells.length);
 
 export function setMeaning(effect: Entry["effect"]) {
   const d = draft.value!;
-  draft.value = { ...d, effect, cells: shape(effect, d.source, d.tapped), weight: usual(effect, d.reading) };
+  draft.value = { ...d, effect, cells: shape(effect, d.source, d.tapped), weight: usual(effect, d.reading, d.text) };
   map.showDraft(draft.value.cells);
   picking.value = placeMissing.value ? "draft" : null;
 }
@@ -267,10 +276,51 @@ export function tapped(p: LngLat) {
 /** The point the current field log belongs to. */
 let loaded: LngLat | null = null;
 
-const mayDiscard = (what: string) => !log.value.length || confirm(`${what} Download the handover first if you need them. Continue?`);
-addEventListener("beforeunload", (e) => {
-  if (log.value.length) e.preventDefault();
+type Saved = { report: Report; point: LngLat; pointName: string; zone: string; setting: Setting; useTime: boolean; teams: typeof TEAMS; log: Entry[]; at: number };
+const KEEP = "homeward-search";
+const readSaved = (): Saved | null => {
+  try {
+    return JSON.parse(localStorage.getItem(KEEP) ?? "null", (key, v) => ((key === "lastSeen" || key === "at") && typeof v === "string" ? new Date(v) : v));
+  } catch {
+    return null;
+  }
+};
+/** The last search on this device, offered again after the page was closed. */
+export const savedSearch = signal(readSaved());
+
+export function forgetSaved() {
+  localStorage.removeItem(KEEP);
+  savedSearch.value = null;
+}
+
+effect(() => {
+  if (phase.value !== "search" || practising.value || !point.value || !result.value) return;
+  const saved: Saved = { report: report.value, point: point.value, pointName: pointName.value, zone: zone.value, setting: setting.value, useTime: useTime.value, teams: teams.value, log: log.value, at: Date.now() };
+  try {
+    localStorage.setItem(KEEP, JSON.stringify(saved));
+  } catch {
+    /* storage is full or switched off: the search still works, it is only not kept */
+  }
 });
+
+export async function continueSaved() {
+  const saved = savedSearch.value;
+  if (!saved) return;
+  report.value = saved.report;
+  setPoint(saved.point, saved.pointName);
+  zone.value = saved.zone;
+  report.value = saved.report;
+  setting.value = saved.setting;
+  useTime.value = saved.useTime;
+  dark.value = isDark(saved.point, new Date());
+  teams.value = { ...saved.teams, night: dark.value };
+  log.value = saved.log;
+  loaded = saved.point;
+  await begin();
+  for (const entry of saved.log) pinClue(entry);
+}
+
+const mayDiscard = (what: string) => !log.value.length || confirm(`${what} Download the handover first if you need them. Continue?`);
 
 /** Back to the report with everything kept, to correct it or to move the point. */
 export function editReport() {
@@ -286,6 +336,8 @@ export async function begin() {
   // the field log belongs to the ground around one point
   const keep = loaded !== null && loaded.lat === point.value.lat && loaded.lng === point.value.lng;
   if (!keep && !mayDiscard("Moving the last seen point clears the field reports.")) return;
+  if (!keep && !practising.value && savedSearch.value?.log.length && !confirm("This replaces the saved search and its field reports. Continue?")) return;
+  if (!practising.value) savedSearch.value = null;
   const mine = ++session;
   error.value = null;
   phase.value = "loading";
@@ -394,7 +446,7 @@ export async function readMessage(text: string): Promise<boolean> {
       break;
     }
     if (mine !== session) return false;
-    draft.value = { text, reading: r, effect, placeName, source, tapped: false, cells: shape(effect, source, false), weight: usual(effect, r) };
+    draft.value = { text, reading: r, effect, placeName, source, tapped: false, cells: shape(effect, source, false), weight: usual(effect, r, text) };
     map.showDraft(draft.value.cells);
     if (placeMissing.value) picking.value = "draft";
     return true;
@@ -431,6 +483,12 @@ function nearest(cells: number[]): number {
   return best;
 }
 
+function pinClue(entry: Entry) {
+  if (entry.effect !== "clue") return;
+  const spot = nearest(entry.cells);
+  map.pin(`log-${entry.id}`, toLngLat(point.value!, (spot / N) | 0, spot % N), "pin pin-clue", "Clue");
+}
+
 export async function applyDraft() {
   const d = draft.value;
   if (!d) return;
@@ -438,8 +496,7 @@ export async function applyDraft() {
   const entry: Entry = { id: crypto.randomUUID(), text: d.text, effect: d.effect, placeName: d.cells.length ? d.placeName : "", cells: d.cells, weight: d.weight, at: new Date() };
   log.value = [...log.value, entry];
   cancelDraft();
-  const spot = entry.effect === "clue" ? nearest(entry.cells) : 0;
-  if (entry.effect === "clue") map.pin(`log-${entry.id}`, toLngLat(point.value!, (spot / N) | 0, spot % N), "pin pin-clue", "Clue");
+  pinClue(entry);
   notice.value = entry.effect === "found" || entry.effect === "note" ? "Kept in the field reports." : null;
   if (entry.effect !== "clue" && entry.effect !== "searched") return;
   await refresh().catch(fail);
@@ -467,6 +524,7 @@ function clearLog() {
 
 export function restart() {
   if (!practising.value && !mayDiscard("A new search clears the report and the field reports.")) return;
+  if (!practising.value) forgetSaved();
   loaded = null;
   teams.value = TEAMS;
   zone.value = HERE;

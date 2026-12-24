@@ -9,7 +9,7 @@ export function About({ close }: { close: () => void }) {
       <h3>What it does not do</h3>
       <p>It does not replace a trained search manager. Its terrain preferences come from 100 past searches in Arizona and were tested on 226 others, 204 in Yosemite, 21 in the north-eastern United States and one in Washington State. Only one of them was a search for a person with dementia. Elsewhere, and for groups with few cases, treat it as a starting point.</p>
       <h3>Privacy</h3>
-      <p>Reports and messages are read on this device. Map tiles for the area are downloaded, and the place name is sent to OpenStreetMap only when you press Find.</p>
+      <p>Reports and messages are read on this device. The current search is kept in this browser until you start a new one or delete it. Map tiles for the area are downloaded, and the place name is sent to OpenStreetMap only when you press Find.</p>
       <h3>Data and software</h3>
       <ul>
         <li>Map data &copy; <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), served by <a target="_blank" rel="noopener" href="https://openfreemap.org">OpenFreeMap</a> &copy; <a target="_blank" rel="noopener" href="https://openmaptiles.org">OpenMapTiles</a></li>

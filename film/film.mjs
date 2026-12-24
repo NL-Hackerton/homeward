@@ -55,6 +55,7 @@ function orbit(p, pixels) {
 
 if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
   const p = await app();
+  await p.addStyleTag({ content: "main{grid-template-columns:486px minmax(0,1fr)!important} aside{zoom:1.24}" }); // larger text for small players
   let s = new Shot(p, "report");
   await s.settle(() => ![...document.querySelectorAll("button")].some((b) => b.textContent.startsWith("Loading")));
   await Shot.freeze(p);
