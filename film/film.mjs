@@ -15,6 +15,7 @@ async function app() {
   const p = await context.newPage();
   p.on("dialog", (d) => d.accept());
   await p.clock.install();
+  await p.clock.resume(); // the clock is shared by the context and may still be paused
   await p.goto(APP);
   await p.locator(".chip").first().waitFor();
   return p;

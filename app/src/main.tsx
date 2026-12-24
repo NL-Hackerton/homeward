@@ -48,7 +48,6 @@ function App() {
           <div class="brand">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 11 13l5 7 4-5 10 11Z" /><circle cx="16" cy="20" r="3.4" /></svg>
             <strong>Homeward</strong>
-            {!s.online.value && <span class="offline">Offline</span>}
             <button type="button" class="link" onClick={() => setAbout(true)}>About and data</button>
           </div>
           {s.error.value && <p class="problem pinned" role="alert">{s.error.value} <button type="button" class="link" onClick={() => (s.error.value = null)}>Dismiss</button></p>}
@@ -59,6 +58,7 @@ function App() {
         </aside>
         <div class="stage">
           <div ref={map} class="map" role="region" aria-label="Search map" />
+          {!s.online.value && <p class="offline" role="status">Offline. Saved areas keep working.</p>}
           {(s.picking.value === "draft" || phase === "practice") && <span class="cross" aria-hidden="true" />}
           {s.picking.value === "draft" && <p class="prompt" role="status">Tap the place this message is about</p>}
           {s.busy.value && phase === "search" && <p class="prompt quiet" role="status">Updating the map…</p>}
