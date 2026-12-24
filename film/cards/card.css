@@ -1,0 +1,13 @@
+@import url("../../app/node_modules/@fontsource/barlow/latin-400.css");
+@import url("../../app/node_modules/@fontsource/barlow/latin-600.css");
+@import url("../../app/node_modules/@fontsource/barlow-condensed/latin-600.css");
+* { box-sizing: border-box; margin: 0; }
+body { width: 1280px; height: 720px; overflow: hidden; background: #14211f; color: #f1f6f4; font: 400 26px/1.4 Barlow, sans-serif; display: grid; align-content: center; padding: 0 110px; }
+h1 { font: 600 68px/1.05 "Barlow Condensed", sans-serif; text-wrap: balance; }
+h1 em, b em { font-style: normal; color: #ffc27a; }
+small { font-size: 18px; color: #a9bcb6; display: block; margin-top: 34px; }
+.row { display: grid; grid-auto-flow: column; gap: 56px; margin-top: 44px; align-items: end; }
+.num { font: 600 112px/0.95 "Barlow Condensed", sans-serif; color: #ffc27a; }
+.num.dim { color: #a9bcb6; }
+.bar { height: 34px; border-radius: 4px; background: #ffc27a; transform-origin: left; }
+.bar.dim { background: #7d918b; }

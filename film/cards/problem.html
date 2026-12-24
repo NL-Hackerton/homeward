@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="card.css">
+<h1>Found within a day, everyone survived.<br>After a day, <em>about half did.</em></h1>
+<div class="row" style="grid-template-columns:1fr 1fr">
+  <div><div id="a" style="display:grid;grid-template-columns:repeat(13,24px);gap:8px"></div><p style="margin-top:16px"><b>25 of 25</b> found within 24 hours</p></div>
+  <div><div id="b" style="display:grid;grid-template-columns:repeat(13,24px);gap:8px"></div><p style="margin-top:16px"><b>7 of 13</b> found later</p></div>
+</div>
+<small>People with dementia, Virginia search and rescue, 1986 to 1992 (Koester &amp; Stooksbury 1995). Japan: 19,039 dementia-related missing reports in 2023 (National Police Agency).</small>
+<script>
+  const dot = (on) => `<i style="width:24px;height:24px;border-radius:50%;opacity:0;${on ? "background:#ffc27a" : "border:2px solid #7d918b"}"></i>`;
+  a.innerHTML = dot(1).repeat(25); b.innerHTML = dot(1).repeat(7) + dot(0).repeat(6);
+  window.at = (t) => { [...a.children].forEach((e, i) => (e.style.opacity = +(t > 0.06 + i * 0.009))); [...b.children].forEach((e, i) => (e.style.opacity = +(t > 0.36 + i * 0.016))); };
+</script>

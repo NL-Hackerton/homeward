@@ -1,0 +1,152 @@
+/** Records every scene. Lengths follow the narration in audio/voice.json. Usage: node film.mjs [scene ...] */
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { APP, openStage, Shot } from "./rig.mjs";
+
+const voice = JSON.parse(readFileSync("audio/voice.json", "utf8"));
+const only = process.argv.slice(2);
+const wanted = (id) => !only.length || only.includes(id);
+const lengths = existsSync("out/lengths.json") ? JSON.parse(readFileSync("out/lengths.json", "utf8")) : {};
+const { browser, context } = await openStage();
+const button = (p, name) => p.getByRole("button", { name, exact: false }).first();
+const ready = () => document.body.innerText.includes("Send teams") && !document.body.innerText.includes("Updating the map");
+
+async function app() {
+  const p = await context.newPage();
+  await p.clock.install();
+  await p.goto(APP);
+  await p.locator(".chip").first().waitFor();
+  return p;
+}
+/** Fills the scene up to its narration plus a short pause. */
+async function until(s, id, pad = 0.9, each) {
+  const left = (voice[id] ?? 0) + pad - s.frames / 30;
+  if (left > 0) await s.roll(left, each);
+  lengths[id] = await s.end();
+}
+async function card(id, pad) {
+  if (!wanted(id)) return;
+  const p = await context.newPage();
+  await p.goto(pathToFileURL(`cards/${id}.html`).href);
+  await p.evaluate(() => document.fonts.ready);
+  await p.clock.install();
+  await p.clock.pauseAt(new Date(Date.now() + 1000));
+  const s = new Shot(p, id);
+  await until(s, id, pad, (t) => p.evaluate((t) => window.at(t), t));
+  await p.close();
+}
+/** A slow turn of the camera, made with the right mouse button as a user would. */
+function orbit(p, pixels) {
+  let x = 860;
+  let down = false;
+  return async () => {
+    if (!down) {
+      await p.mouse.move(x, 330);
+      await p.mouse.down({ button: "right" });
+      down = true;
+    }
+    x += pixels / 30;
+    await p.mouse.move(x, 330);
+  };
+}
+
+if (["hook", "report", "walk", "why", "field", "offline"].some(wanted)) {
+  const p = await app();
+  let s = new Shot(p, "report");
+  await s.settle(() => ![...document.querySelectorAll("button")].some((b) => b.textContent.startsWith("Loading")));
+  await Shot.freeze(p);
+  const text = "Caller reports her brother overdue. Male, 34, experienced hiker, left Marcy Dam alone around 1pm heading south toward Avalanche Lake. Grey rain jacket, small blue daypack, no headlamp. Phone goes straight to voicemail.";
+  await s.roll(0.8);
+  await s.click(p.getByLabel("Missing-person report"), 0.6);
+  await p.getByLabel("Missing-person report").fill(text);
+  await s.roll(1.2);
+  await s.click(button(p, "Read report"));
+  await s.settle(() => document.querySelector("#place").value.length > 0);
+  await p.locator("fieldset").scrollIntoViewIfNeeded();
+  await s.roll(1.6);
+  // the examples carry their coordinates; here the point is typed, as a caller's GPS fix would be
+  await p.locator("#place").fill("44.1589, -73.9507");
+  await s.click(button(p, "Find"));
+  await s.roll(1.4);
+  await until(s, "report", 0.6);
+
+  s = new Shot(p, "walk");
+  s.cursor = { x: 240, y: 560 };
+  await s.click(button(p, "Map the search"), 0.5);
+  await s.settle(ready);
+  await until(s, "walk", 1.4);
+
+  s = new Shot(p, "why");
+  await s.click(p.locator(".teams button").nth(1));
+  await s.settle(() => document.querySelectorAll(".why li").length > 2);
+  await p.locator(".why").scrollIntoViewIfNeeded();
+  await until(s, "why", 1.6);
+
+  s = new Shot(p, "field");
+  const say = async (message, seconds) => {
+    const box = p.locator("section form textarea");
+    await s.type(box, message, seconds);
+    await s.click(button(p, "Read message"), 0.4);
+    await s.settle(() => !!document.querySelector('[aria-label="Check the message"]'));
+    await s.roll(1.1);
+    await s.click(button(p, "Update the map"), 0.4);
+    await s.settle(() => ![...document.querySelectorAll("[role=status]")].some((e) => e.textContent.includes("Updating")) && !document.querySelector('[aria-label="Check the message"]'));
+  };
+  await say("Team 2 finished Marcy Brook twice, nothing found", 1.4);
+  await s.roll(1.6);
+  await say("footprints at Indian Falls", 0.9);
+  await until(s, "field", 1.8);
+
+  s = new Shot(p, "offline");
+  await s.click(button(p, "Download GPX"));
+  await s.roll(0.6);
+  await s.click(button(p, "Download handover"));
+  await until(s, "offline", 0.8);
+
+  if (wanted("hook")) {
+    await button(p, "Start a new search").click();
+    await p.clock.resume();
+    await button(p, "Hiker, Adirondacks").click();
+    await p.waitForFunction(() => document.querySelector("#place").value.length > 0);
+    await button(p, "Map the search").click();
+    await p.waitForFunction(ready, null, { timeout: 60000 });
+    await p.addStyleTag({ content: "main{grid-template-columns:0 1fr!important} aside,.timeline,#film-cursor,.maplibregl-ctrl-top-right,.pin-team{display:none!important}" });
+    await p.locator('input[name="view"]').nth(1).evaluate((e) => e.click());
+    await p.waitForTimeout(2500);
+    await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 50));
+    s = new Shot(p, "hook");
+    const turn = orbit(p, 26);
+    await s.roll(5.0, turn);
+    await p.locator('input[name="view"]').nth(0).evaluate((e) => e.click());
+    await p.locator(".timeline button").evaluate((e) => e.click());
+    await until(s, "hook", 1.6, turn);
+  }
+  await p.close();
+}
+
+if (wanted("world")) {
+  const places = [["Seoul", "37.6109, 127.0028"], ["Cape Town", "-33.9570, 18.4100"], ["Sacred Valley, Peru", "-13.2580, -72.2640"]];
+  for (const [i, [name, at]] of places.entries()) {
+    const p = await app();
+    await p.locator("#place").fill(at);
+    await button(p, "Find").click();
+    await p.waitForTimeout(900);
+    await button(p, "Map the search").click();
+    await p.waitForFunction(ready, null, { timeout: 60000 });
+    await p.waitForTimeout(3600);
+    await p.addStyleTag({ content: "main{grid-template-columns:0 1fr!important} aside,.timeline,.maplibregl-ctrl-top-right,.pin{display:none!important} #where-name{position:fixed;left:56px;bottom:48px;font:600 44px 'Barlow Condensed';color:#fff;text-shadow:0 2px 12px #000}" });
+    await p.evaluate((n) => { const e = document.createElement("div"); e.id = "where-name"; e.textContent = n; document.body.append(e); }, name);
+    await p.waitForTimeout(700);
+    await p.clock.pauseAt(new Date((await p.evaluate(() => Date.now())) + 50));
+    const s = new Shot(p, `world${i}`);
+    await s.roll(2.1, orbit(p, 60));
+    lengths[`world${i}`] = await s.end();
+    await p.close();
+  }
+}
+await card("problem", 1.2);
+await card("how", 1.2);
+await card("result", 1.6);
+await card("end", 2.2);
+writeFileSync("out/lengths.json", JSON.stringify(lengths, null, 1));
+await browser.close();

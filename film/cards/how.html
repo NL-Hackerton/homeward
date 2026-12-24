@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="card.css">
+<h1>A walk that <em>learns from real finds</em></h1>
+<svg viewBox="0 0 1060 330" style="margin-top:34px;overflow:visible" font-family="Barlow" font-size="22" fill="#f1f6f4">
+  <g id="grid"></g><path id="path" fill="none" stroke="#ffc27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M60 260 L110 240 L160 250 L210 210 L260 170 L310 180 L360 140 L410 110 L460 120 L510 80"/>
+  <circle cx="60" cy="260" r="11" fill="#b83c06"/><text x="40" y="306">Last seen</text>
+  <g id="find"><circle cx="560" cy="96" r="12" fill="#4fb873"/><text x="582" y="104">Found here</text></g>
+  <path id="back" fill="none" stroke="#7fd1ff" stroke-width="3" stroke-dasharray="7 8" d="M552 118 C 420 200, 230 290, 84 276"/>
+  <g transform="translate(730 150)"><text id="l1">Every step looks at slope, trails,</text><text y="30" id="l2">streams, water and land cover.</text><text y="84" id="l3" fill="#7fd1ff">The error flows back through</text><text y="114" id="l4" fill="#7fd1ff">all 180 steps to every weight.</text></g>
+</svg>
+<small>Trained on 100 searches in Arizona. Published distances for each kind of person stay as they are.</small>
+<script>
+  let g = ""; for (let x = 0; x < 13; x++) for (let y = 0; y < 6; y++) { const h = Math.sin(x * 0.9 + y * 0.7) * Math.cos(y * 1.1 - x * 0.3); g += `<rect x="${30 + x * 50}" y="${10 + y * 50}" width="46" height="46" rx="4" fill="rgb(${36 + h * 12},${62 + h * 18},${56 + h * 14})"/>`; } grid.innerHTML = g;
+  const L = path.getTotalLength(), B = back.getTotalLength(); path.style.strokeDasharray = L;
+  window.at = (t) => { path.style.strokeDashoffset = L * (1 - Math.min(1, t / 0.42)); find.style.opacity = +(t > 0.44); const r = Math.max(0, Math.min(1, (t - 0.5) / 0.25)); back.style.clipPath = `inset(-20px -20px -20px ${(1 - r) * 100}%)`; l1.style.opacity = l2.style.opacity = +(t > 0.12); l3.style.opacity = l4.style.opacity = +(t > 0.52); };
+</script>
