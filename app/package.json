@@ -1,0 +1,27 @@
+{
+  "name": "homeward",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@preact/signals": "^2.12.0",
+    "maplibre-gl": "^6.23.1",
+    "onnxruntime-web": "^1.31.1",
+    "pbf": "^5.2.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/bun": "^1.5.0",
+    "@types/geojson": "^7946.0.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

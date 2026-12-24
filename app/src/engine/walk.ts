@@ -1,0 +1,248 @@
+/** The learned walk, run forward in the browser. Mirrors research_model/walk.py step for step. */
+import { CELL, type Grid, N } from "./grid";
+
+const DIRS = [[-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1]] as const;
+const OFFSET = DIRS.map(([r, c]) => r * N + c);
+const LENGTH = DIRS.map(([r, c]) => Math.hypot(r, c));
+const M = N * N;
+
+export const MOVE = ["uphill", "downhill", "steep", "to_road", "to_trail", "to_stream", "to_rail", "water", "to_wood", "to_rock", "to_wet", "to_built", "along_way", "along_stream", "toward_low", "toward_high"] as const;
+export const REST = ["on_road", "on_trail", "on_stream", "slope", "low_ground", "high_ground", "near_way", "wood", "rock", "built", "junction"] as const;
+
+export type WalkWeights = {
+  steps: number;
+  mix: number[];
+  move: number[][];
+  turn: number[][];
+  rest: number[][];
+  rest0: number[];
+  rest_t: number[];
+};
+
+export type Terrain = { grid: Grid; rel: Float32Array; low: Float32Array; high: Float32Array; way: Float32Array; near: Float32Array; slope: Float32Array };
+
+/** Mean over a (2r+1) square, ignoring cells outside the grid. */
+function boxMean(src: Float32Array, r: number): Float32Array {
+  const sum = new Float64Array((N + 1) * (N + 1));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) sum[(y + 1) * (N + 1) + x + 1] = src[y * N + x] + sum[y * (N + 1) + x + 1] + sum[(y + 1) * (N + 1) + x] - sum[y * (N + 1) + x];
+  const out = new Float32Array(M);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const y0 = Math.max(0, y - r), y1 = Math.min(N, y + r + 1), x0 = Math.max(0, x - r), x1 = Math.min(N, x + r + 1);
+    out[y * N + x] = (sum[y1 * (N + 1) + x1] - sum[y0 * (N + 1) + x1] - sum[y1 * (N + 1) + x0] + sum[y0 * (N + 1) + x0]) / ((y1 - y0) * (x1 - x0));
+  }
+  return out;
+}
+
+export function prepare(grid: Grid): Terrain {
+  const { dem, layers: g } = grid;
+  const mean = boxMean(dem, 5);
+  const rel = new Float32Array(M), low = new Float32Array(M), high = new Float32Array(M), way = new Float32Array(M), near = new Float32Array(M), slope = new Float32Array(M);
+  for (let i = 0; i < M; i++) {
+    rel[i] = (dem[i] - mean[i]) / 50;
+    low[i] = Math.min(3, Math.max(0, -rel[i]));
+    high[i] = Math.min(3, Math.max(0, rel[i]));
+    way[i] = Math.max(g.road[i], g.trail[i]);
+  }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x;
+    const gy = (dem[((y + 1) % N) * N + x] - dem[((y + N - 1) % N) * N + x]) / 200;
+    const gx = (dem[y * N + ((x + 1) % N)] - dem[y * N + ((x + N - 1) % N)]) / 200;
+    slope[i] = Math.min(1.5, Math.sqrt(gx * gx + gy * gy + 1e-6)) * 2;
+    if (way[i]) for (let r = Math.max(0, y - 2); r <= Math.min(N - 1, y + 2); r++) for (let c = Math.max(0, x - 2); c <= Math.min(N - 1, x + 2); c++) near[r * N + c] = 1;
+  }
+  return { grid, rel, low, high, way, near, slope };
+}
+
+/** Contribution of every move feature for a step from cell i to its neighbour j in direction d. */
+export function moveFeatures(t: Terrain, i: number, j: number, d: number, out: Float64Array) {
+  const { dem, layers: g } = t.grid;
+  const s = Math.max(-1.5, Math.min(1.5, (dem[j] - dem[i]) / (CELL * LENGTH[d])));
+  out[0] = Math.max(0, s) * 4;
+  out[1] = Math.max(0, -s) * 4;
+  out[2] = Math.max(0, Math.abs(s) - 0.5) * 4;
+  out[3] = g.road[j];
+  out[4] = g.trail[j];
+  out[5] = g.stream[j];
+  out[6] = g.rail[j];
+  out[7] = g.water[j] > 0.5 ? 1 : 0;
+  out[8] = g.wood[j];
+  out[9] = g.rock[j];
+  out[10] = g.wet[j];
+  out[11] = g.built[j];
+  out[12] = t.way[i] * t.way[j];
+  out[13] = g.stream[i] * g.stream[j];
+  out[14] = t.low[j] - t.low[i];
+  out[15] = t.high[j] - t.high[i];
+}
+
+export function restFeatures(t: Terrain, i: number, out: Float64Array) {
+  const g = t.grid.layers;
+  out[0] = g.road[i];
+  out[1] = g.trail[i];
+  out[2] = g.stream[i];
+  out[3] = t.slope[i];
+  out[4] = t.low[i];
+  out[5] = t.high[i];
+  out[6] = t.near[i];
+  out[7] = g.wood[i];
+  out[8] = g.rock[i];
+  out[9] = g.built[i];
+  out[10] = g.stream[i] * t.way[i];
+}
+
+/** Everything about one walker type that does not change during a walk. */
+export class Policy {
+  readonly score = new Float32Array(M * 8); // exp of the move score, per cell and direction
+  readonly restScore = new Float32Array(M);
+  readonly turn = new Float32Array(64); // exp of the turn score, [from * 8 + to]
+  readonly rest0: number;
+  readonly restT: number;
+  readonly share: number;
+
+  constructor(t: Terrain, w: WalkWeights, k: number) {
+    const f = new Float64Array(MOVE.length);
+    const r = new Float64Array(REST.length);
+    for (let i = 0; i < M; i++) {
+      const y = (i / N) | 0;
+      const x = i % N;
+      for (let d = 0; d < 8; d++) {
+        const j = ((y + DIRS[d][0] + N) % N) * N + ((x + DIRS[d][1] + N) % N);
+        moveFeatures(t, i, j, d, f);
+        let s = 0;
+        for (let q = 0; q < f.length; q++) s += w.move[k][q] * f[q];
+        this.score[i * 8 + d] = Math.exp(s);
+      }
+      restFeatures(t, i, r);
+      let s = 0;
+      for (let q = 0; q < r.length; q++) s += w.rest[k][q] * r[q];
+      this.restScore[i] = s;
+    }
+    for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) this.turn[a * 8 + b] = Math.exp(w.turn[k][Math.min((a - b + 8) % 8, (b - a + 8) % 8)]);
+    this.rest0 = w.rest0[k];
+    this.restT = w.rest_t[k];
+    const top = Math.max(...w.mix);
+    this.share = Math.exp(w.mix[k] - top) / w.mix.reduce((s, m) => s + Math.exp(m - top), 0);
+  }
+
+  stop(i: number, step: number, steps: number): number {
+    return step < 2 ? 0 : 1 / (1 + Math.exp(-(this.rest0 + this.restScore[i] + this.restT * ((step / steps) * 4))));
+  }
+}
+
+export type WalkInput = {
+  start: Float32Array;
+  /** Cells the person is known to have passed, in order. The result only counts walks that pass them all. */
+  via?: Uint8Array[];
+  /** Largest number of 100 m steps the person can have taken so far. */
+  maxSteps?: number;
+};
+
+/**
+ * Exact forward pass over (cell, heading). With `via`, one copy of the state is kept for every clue already
+ * reached, so the answer is the joint probability of the walk passing the clues and ending in each cell.
+ */
+export function walk(policies: Policy[], steps: number, input: WalkInput): Float32Array {
+  const via = input.via ?? [];
+  const limit = Math.min(steps, input.maxSteps ?? steps);
+  const result = new Float32Array(M);
+  const inflow = new Float32Array(8);
+  for (const pol of policies) {
+    let states = via.concat([new Uint8Array(0)]).map(() => new Float32Array(M * 8));
+    let next = states.map(() => new Float32Array(M * 8));
+    let r0 = N, r1 = -1, c0 = N, c1 = -1;
+    for (let i = 0; i < M; i++) if (input.start[i] > 0) {
+      let stage = 0;
+      while (stage < via.length && via[stage][i]) stage++;
+      for (let d = 0; d < 8; d++) states[stage][i * 8 + d] = (input.start[i] * pol.share) / 8;
+      const y = (i / N) | 0, x = i % N;
+      r0 = Math.min(r0, y); r1 = Math.max(r1, y); c0 = Math.min(c0, x); c1 = Math.max(c1, x);
+    }
+    const last = via.length;
+    for (let t = 0; t < limit; t++) {
+      for (const n of next) for (let y = Math.max(0, r0 - 1); y <= Math.min(N - 1, r1 + 1); y++) n.fill(0, (y * N + Math.max(0, c0 - 1)) * 8, (y * N + Math.min(N - 1, c1 + 1) + 1) * 8);
+      for (let s = 0; s <= last; s++) {
+        const p = states[s];
+        for (let y = r0; y <= r1; y++) for (let x = c0; x <= c1; x++) {
+          const i = y * N + x, b = i * 8;
+          let any = 0;
+          for (let d = 0; d < 8; d++) any += inflow[d] = p[b + d];
+          if (any < 1e-12) continue;
+          const stay = pol.stop(i, t, steps);
+          if (s === last) result[i] += any * stay;
+          const go = 1 - stay;
+          for (let from = 0; from < 8; from++) {
+            const m = inflow[from] * go;
+            if (m === 0) continue;
+            const a = from * 8;
+            let z = 0;
+            for (let d = 0; d < 8; d++) z += pol.score[b + d] * pol.turn[a + d];
+            const q = m / z;
+            for (let d = 0; d < 8; d++) {
+              const ny = y + DIRS[d][0], nx = x + DIRS[d][1];
+              if (ny < 1 || nx < 1 || ny >= N - 1 || nx >= N - 1) continue;
+              const j = i + OFFSET[d];
+              let stage = s;
+              while (stage < last && via[stage][j]) stage++;
+              next[stage][j * 8 + d] += q * pol.score[b + d] * pol.turn[a + d];
+            }
+          }
+        }
+      }
+      [states, next] = [next, states];
+      r0 = Math.max(1, r0 - 1); c0 = Math.max(1, c0 - 1); r1 = Math.min(N - 2, r1 + 1); c1 = Math.min(N - 2, c1 + 1);
+    }
+    const p = states[last];
+    for (let i = 0; i < M; i++) for (let d = 0; d < 8; d++) result[i] += p[i * 8 + d];
+  }
+  return result;
+}
+
+/** Draws individual walks from the same policy for display. Returns cell coordinates, [walker][step] as row, col pairs. */
+export function sampleWalks(policies: Policy[], steps: number, start: Float32Array, count: number, random: () => number): { path: Float32Array; stop: Uint16Array } {
+  const path = new Float32Array(count * (steps + 1) * 2);
+  const stop = new Uint16Array(count);
+  const cum = new Float64Array(M);
+  let total = 0;
+  for (let i = 0; i < M; i++) cum[i] = total += start[i];
+  const w = new Float64Array(8);
+  for (let n = 0; n < count; n++) {
+    let u = random();
+    let k = 0;
+    while (k < policies.length - 1 && u > policies[k].share) u -= policies[k++].share;
+    const pol = policies[k];
+    const target = random() * total;
+    let lo = 0, hi = M - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cum[mid] < target) lo = mid + 1;
+      else hi = mid;
+    }
+    let i = lo;
+    let from = Math.floor(random() * 8);
+    const jr = random() - 0.5, jc = random() - 0.5;
+    const base = n * (steps + 1) * 2;
+    let t = 0;
+    for (; t <= steps; t++) {
+      path[base + t * 2] = ((i / N) | 0) + jr;
+      path[base + t * 2 + 1] = (i % N) + jc;
+      if (t === steps || random() < pol.stop(i, t, steps)) break;
+      let z = 0;
+      for (let d = 0; d < 8; d++) z += w[d] = pol.score[i * 8 + d] * pol.turn[from * 8 + d];
+      let v = random() * z;
+      let d = 0;
+      while (d < 7 && (v -= w[d]) > 0) d++;
+      const j = i + OFFSET[d];
+      const y = (j / N) | 0, x = j % N;
+      if (y < 1 || x < 1 || y >= N - 1 || x >= N - 1) break;
+      i = j;
+      from = d;
+    }
+    t = Math.min(t, steps);
+    stop[n] = t;
+    for (let s = t + 1; s <= steps; s++) {
+      path[base + s * 2] = path[base + t * 2];
+      path[base + s * 2 + 1] = path[base + t * 2 + 1];
+    }
+  }
+  return { path, stop };
+}

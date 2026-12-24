@@ -3,11 +3,12 @@
 The layers come from the same public tiles the web app reads at run time (OpenFreeMap vector tiles,
 AWS terrain tiles), so the model is trained on exactly what it will see in the browser.
 """
-import csv, gzip, io, json, math, os, sys, time, urllib.request
+import csv, gzip, io, math, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 import numpy as np
+import requests
 from PIL import Image, ImageDraw
 import mapbox_vector_tile as mvt
 
@@ -17,6 +18,7 @@ UA = {"User-Agent": "lost-person-search-research/0.1 (student project)"}
 PLANET = "https://tiles.openfreemap.org/planet/20261220_080001_pt/{z}/{x}/{y}.pbf"
 DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 ROAD = {"motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service", "busway", "raceway"}
+LOCAL = threading.local()
 LINES, AREAS = ("road", "trail", "stream", "rail"), ("water", "wood", "rock", "wet", "built")
 
 
@@ -24,15 +26,14 @@ def get(url, name):
     path = os.path.join(CACHE, name)
     if os.path.exists(path):
         return open(path, "rb").read()
+    if not hasattr(LOCAL, "s"):
+        LOCAL.s = requests.Session(); LOCAL.s.headers.update(UA)
     for k in range(6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
-                b = r.read()
-            break
-        except urllib.error.HTTPError as e:
-            if e.code in (204, 404): b = b""; break
-            time.sleep(2 * (k + 1))
-        except Exception:
+            r = LOCAL.s.get(url, timeout=40)
+            if r.status_code in (204, 404): b = b""; break
+            r.raise_for_status(); b = r.content; break
+        except requests.RequestException:
             time.sleep(2 * (k + 1))
     else:
         raise RuntimeError(url)
