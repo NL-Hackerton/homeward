@@ -51,3 +51,7 @@ A review of the evaluation code found mistakes in how results would have been me
 | The code printed results per region but not the primary result over all test incidents. | The primary result is printed first and labelled. |
 
 The test set of 22 incidents from Hashimoto et al. holds 21 in the north-eastern United States and one in Washington State. Results apply to people found inside the 25.6 km map.
+
+## Chosen configuration, before the test
+
+`research_model/select_model.py` applied the rule above to the corrected cross-validation and chose **`k2_long`**: two walker types, 180 steps, 12 epochs, penalty 1.0. Mean log-likelihood of the combined map in Arizona was -9.379, against -9.551 for the rings (gain 0.171, 95 % interval 0.043 to 0.310, 100 incidents). The four other configurations lay between -9.380 and -9.395.
