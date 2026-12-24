@@ -3,3 +3,4 @@ requests
 Pillow
 mapbox-vector-tile
 torch  # evaluate.py trains on an NVIDIA GPU with CUDA; about 10 minutes for the final run on an RTX 4060 Ti
+scipy

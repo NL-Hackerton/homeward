@@ -4,8 +4,8 @@
   <div id="a"><div class="num">0%</div><p style="margin-top:14px;font-size:30px">had died when found <b>within 24 hours</b></p></div>
   <div id="b"><div class="num" id="n">46%</div><p style="margin-top:14px;font-size:30px">had died when found <b>later</b></p></div>
 </div>
-<p id="c" style="margin-top:44px;font-size:30px"><b><em>19,039</em></b> dementia-related missing reports in Japan in one year</p>
-<small style="margin-top:22px">42 searches in Virginia (Koester &amp; Stooksbury 1995). A later, larger study there found one death within 24 hours. Japan: National Police Agency, 2023.</small>
+<p id="c" style="margin-top:44px;font-size:26px;max-width:1060px"><b><em>Thousands</em></b> are reported lost in the US wilderness every year. <b><em>19,039</em></b> dementia-related missing reports in Japan in 2023.</p>
+<small style="margin-top:22px">42 searches in Virginia (Koester &amp; Stooksbury 1995). A later, larger study there found one death within 24 hours. US: Hashimoto et al. 2022. Japan: National Police Agency.</small>
 <script>
   const up = (t, a) => Math.max(0, Math.min(1, (t - a) / 0.05));
   window.at = (t) => { a.style.opacity = up(t, 0.14); b.style.opacity = up(t, 0.38); n.textContent = `${Math.round(46 * Math.min(1, Math.max(0, (t - 0.38) / 0.12)))}%`; c.style.opacity = up(t, 0.58); };

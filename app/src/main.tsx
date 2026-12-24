@@ -43,7 +43,7 @@ function App() {
   }, [phase]);
   return (
     <>
-      <main>
+      <main data-phase={phase}>
         <aside aria-label="Search plan" ref={panel}>
           <div class="brand">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26 11 13l5 7 4-5 10 11Z" /><circle cx="16" cy="20" r="3.4" /></svg>

@@ -1,0 +1,15 @@
+{
+ "method": "rings",
+ "value": 0.5,
+ "searches": 226,
+ "better_than_rings": 141,
+ "R": 0.893,
+ "log_likelihood": -8.552,
+ "area_km2_median": 7.195,
+ "area_km2_mean": 34.944,
+ "gain_over_rings": 0.078,
+ "gain_interval_95": [
+  0.043,
+  0.1
+ ]
+}

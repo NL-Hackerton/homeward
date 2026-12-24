@@ -2,7 +2,7 @@
 
 **Paste a missing-person report. Get a map of where to search first.**
 
-[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/3eG8JMs6wW4) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
+[Open the app](https://nl-hackerton.github.io/homeward/) · [Watch the video](https://youtu.be/UeHEQbASqS0) · [Model card](docs/MODEL_CARD.md) · [Test plan, written before the test](docs/PREREGISTRATION.md)
 
 ![Homeward showing where a lost hiker is most likely to be in the Adirondacks](docs/images/hero.jpg)
 
@@ -20,7 +20,7 @@ A search manager has a few people and a lot of ground. The usual first map is a 
 
 Same place, same distances. Only the choice of ground differs.
 
-Time matters. In a study of 42 searches in Virginia, no one with dementia who was found within 24 hours died. Of those found later, 46% had died ([Koester & Stooksbury 1995](https://www.dbs-sar.com/SAR_Research/WEM_article.htm)). In a [later, larger study](https://www.dbs-sar.com/SAR_Research/lost_alzheimer.htm) there was one death within 24 hours. In Japan, police received 19,039 dementia-related missing reports in 2023 ([nippon.com, National Police Agency data](https://www.nippon.com/en/japan-data/h02052/)).
+Time matters. Thousands of people are reported lost in the wilderness in the United States every year ([Hashimoto et al. 2022](https://doi.org/10.1038/s41598-022-09502-4)). For the most vulnerable, the first day decides: in a study of 42 searches in Virginia, no one with dementia who was found within 24 hours died. Of those found later, 46% had died ([Koester & Stooksbury 1995](https://www.dbs-sar.com/SAR_Research/WEM_article.htm)). In a [later, larger study](https://www.dbs-sar.com/SAR_Research/lost_alzheimer.htm) there was one death within 24 hours. In Japan, police received 19,039 dementia-related missing reports in 2023 ([nippon.com, National Police Agency data](https://www.nippon.com/en/japan-data/h02052/)).
 
 **Who it is for:** volunteer search and rescue managers and police who must decide where the first teams go. A first plan is ready when the search manager arrives.
 
@@ -35,6 +35,8 @@ We tested Homeward against distance rings on real searches it had never seen. Bo
 | Better map | 81 searches | **145 searches** |
 
 On average, Homeward gave the place where the person was found **1.33 times the probability** that rings gave it (95% interval 1.24 to 1.49). This is the measure we had fixed in advance: a log-likelihood gain of +0.283, interval 0.214 to 0.398.
+
+After the test we added a second rival: a map from [walking time over the terrain](research_model/travel_time.py) (Tobler's hiking function), with one number fitted in Arizona. Its median area is 7.2 km². Homeward gave the find 1.23 times its probability (95% interval 1.14 to 1.40).
 
 | Where | Searches | Gain over rings (95% interval) | Median area, rings to Homeward | Homeward better in |
 |---|---|---|---|---|
@@ -89,7 +91,7 @@ The handover was compared with a published [SAR 104 team assignment form](https:
 - The terrain model was trained on 100 searches in Arizona and tested in the United States only, mostly on hikers. The test included 27 searches for children, and Homeward was the better map in 21. We looked at this group only after the test, with hiker distances for both maps, so treat the result as a first sign. **The test included only one person with dementia, so that group is untested.** For people with dementia, the app uses published distances, and the choice of ground is unproven.
 - It assumes that the person is on foot and is found within the 25.6 km map.
 - Walking speeds for the time limit are cautious assumptions, not measurements.
-- We do not claim to be the first to walk people over terrain. The closest research is [Hashimoto et al. 2022](https://doi.org/10.1038/s41598-022-09502-4), which mixes six known walking strategies and fits the mix to real incidents. Homeward instead learns how each terrain feature steers every step, by gradient through the whole walk, and is scored on searches from other regions. Similar tools exist too. By their own documentation, [SearchLight](https://github.com/shawn-d123/SearchLight) has not scored its map yet, [Sim2Find](https://github.com/srikar1209/rescuers) covers one town and tests on simulated cases, [İzsürer](https://github.com/numan-ak/izsurer) needs a database server, and the [WiSAR tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) uses US map data and adjusts travel distances to real cases.
+- We do not claim to be the first to walk people over terrain. The closest research is [Hashimoto et al. 2022](https://doi.org/10.1038/s41598-022-09502-4), which mixes six known walking strategies and fits the mix to real incidents. Homeward instead learns how each terrain feature steers every step, by gradient through the whole walk, and is scored on searches from other regions. Similar tools exist too. By their own documentation, [SearchLight](https://github.com/shawn-d123/SearchLight) has not scored its map yet, [Sim2Find](https://github.com/srikar1209/rescuers) covers one town and tests on simulated cases, and [İzsürer](https://github.com/numan-ak/izsurer) needs a database server. The [WiSAR tool](https://github.com/jfweleber/WiSAR-Terrain-Aware-Range-Rings) is the most mature: it was checked on 362 past subjects and draws rings from fixed terrain costs. Homeward learns its terrain weights from finds and updates on clues.
 
 ## Run it
 

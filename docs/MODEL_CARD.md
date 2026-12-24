@@ -13,6 +13,8 @@ Predicts where on a 25.6 km map a missing person on foot is likely to be found. 
 | Learned walk alone | -8.401 | 0.908 | 6.0 km² | 30.1 km² |
 | **Homeward (both combined)** | **-8.347** | **0.921** | **5.8 km²** | **25.7 km²** |
 
+**A second rival, added after the test:** `research_model/travel_time.py` draws a map from walking time (Tobler's hiking function, slower off trails, water as a barrier). Of the ways we tried to turn time into a map, the best one in Arizona was scored on the test searches: log-likelihood -8.552, R 0.893, median 7.2 km², mean 34.9 km². It beats rings by 0.078 (0.043 to 0.100). Homeward beats it by 0.205 (0.134 to 0.335) and is the better map in 140 of 226 searches. This comparison was not in the plan.
+
 **Primary measure:** log-likelihood gain over rings **+0.283, 95% interval 0.214 to 0.398**. The interval resamples 71 squares of 5 km, because incidents close together share terrain. By the plan this makes Homeward the default map in the app.
 
 In plain words: on average (geometric mean) the find location got 1.33 times the probability that rings gave it, 95% interval 1.24 to 1.49.
@@ -85,6 +87,7 @@ python fetch_incidents.py          # downloads the map tiles and builds the grid
 sh cv.sh                           # five configurations inside Arizona
 python select_model.py             # applies the written rule
 python evaluate.py --final --name k2_long --types 2 --epochs 12 --l2 1.0
+python travel_time.py              # the walking time rival, runs on a CPU
 python export_model.py k2_long 2   # weights for the app
 ```
 

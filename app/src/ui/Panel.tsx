@@ -30,7 +30,7 @@ export function ReportStep() {
       <div>
         <h1 tabIndex={-1}>Where to search first</h1>
         <p class="lead">Paste a missing-person report. Homeward maps where that person is most likely to be, from how people were really found.</p>
-        <p class="proof">On 226 real searches it had never seen, half were reached within <b>5.8 km&sup2;</b>. Distance rings needed 8.6 km&sup2;.</p>
+        <p class="proof">On 226 real searches it had never seen, half would have been reached within <b>5.8 km&sup2;</b>. Distance rings needed 8.6 km&sup2;.</p>
       </div>
       {s.savedSearch.value && (
         <div class="notice">
