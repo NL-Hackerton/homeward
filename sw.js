@@ -1,6 +1,6 @@
 /* The whole app is stored on the first visit and every map tile already seen is kept, so a loaded area works without a connection. */
-const APP = "homeward-app-6909a4c04adf"; // filled in by the build
-const FILES = ["./","assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","assets/barlow-latin-400-normal-qiz4-Cze.woff2","assets/barlow-latin-500-normal-BPAOfeC8.woff2","assets/barlow-latin-600-normal-DILqtrty.woff2","assets/index-Cq3lPNCh.css","assets/index-DKlcUnkY.js","assets/maplibre-gl-worker-BPA7b1nu.js","assets/ort-wasm-simd-threaded-qh98TCA_.wasm","assets/reader-C-sJ7ZnN.js","assets/stepper-CUTYu0o4.js","assets/worker-B115ULA_.js","icon.svg","index.html","manifest.webmanifest","models/reader.json","models/reader.onnx","models/walk.json"];
+const APP = "homeward-app-01fd19848d67"; // filled in by the build
+const FILES = ["./","assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","assets/barlow-latin-400-normal-qiz4-Cze.woff2","assets/barlow-latin-500-normal-BPAOfeC8.woff2","assets/barlow-latin-600-normal-DILqtrty.woff2","assets/index-C5MidxMy.css","assets/index-D_sc2JRJ.js","assets/maplibre-gl-worker-BPA7b1nu.js","assets/ort-wasm-simd-threaded-qh98TCA_.wasm","assets/reader-C-sJ7ZnN.js","assets/stepper-CUTYu0o4.js","assets/worker-B115ULA_.js","icon.svg","index.html","manifest.webmanifest","models/reader.json","models/reader.onnx","models/walk.json"];
 const TILES = "homeward-tiles";
 const TILE_HOSTS = ["tiles.openfreemap.org", "s3.amazonaws.com"];
 const TILE_LIMIT = 6000;
