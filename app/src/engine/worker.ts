@@ -2,6 +2,7 @@
 import { CELL, type Grid, type LngLat, N, Rasteriser, sampleDem, tilesFor, toCell, Z_DEM, Z_VECTOR } from "./grid";
 import { CLUE_LIMIT } from "./limits";
 import { applySearches, areaBefore, assign, type Assignment, believe, type Category, combine, type Conditions, distanceQuantiles, onRings, radial, type Segment, segments, type Setting, travelTimes } from "./search";
+import { findPlace } from "./places";
 import type { StepperRequest } from "./stepper";
 import { markBits, Policy, prepare, sampleWalks, staticMap, type Terrain, type WalkInput, type WalkWeights } from "./walk";
 
@@ -357,30 +358,6 @@ function why(id: number): Why {
   };
 }
 
-const simplify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\b(the|el|la|los|las)\b/g, " ").replace(/[^\p{L}\p{N}]+/gu, " ").trim().normalize("NFC");
-
-/** Finds a feature on the loaded map whose name matches the words of a message. */
-function resolve(name: string): { name: string; cells: number[] } | null {
-  const want = simplify(name);
-  if (want.length < 2) return null;
-  let best: { score: number; place: Grid["places"][number] } | null = null;
-  for (const place of grid.places) {
-    const have = simplify(place.name);
-    if (!have) continue;
-    const a = new Set(want.split(" "));
-    const b = new Set(have.split(" "));
-    const shared = [...a].filter((w) => b.has(w)).length;
-    // One name inside the other counts only when it covers most of it: "the lake" is not "Lake Road".
-    const inside = want.includes(have) || have.includes(want);
-    const cover = Math.min(have.length, want.length) / Math.max(have.length, want.length);
-    const score = have === want ? 2 : inside && cover >= 0.55 && Math.min(have.length, want.length) > 2 ? 1 + cover : shared / Math.max(a.size, b.size);
-    const near = Math.min(...place.cells.map((c) => Math.hypot(((c / N) | 0) - N / 2, (c % N) - N / 2)));
-    const total = score - near / 2000;
-    if (score >= 0.6 && (!best || total > best.score)) best = { score: total, place };
-  }
-  return best && { name: best.place.name, cells: best.place.cells };
-}
-
 export type Reply = {
   init: null;
   load: AreaInfo;
@@ -410,7 +387,7 @@ async function handle(m: Request): Promise<Reply[keyof Reply]> {
     case "why":
       return why(m.segment);
     case "resolve":
-      return resolve(m.name);
+      return findPlace(grid.places, m.name);
     case "replay": {
       const cell = toCell(origin, m.find)!.index;
       return { cell, homeward: areaBefore(last.homeward, cell), rings: areaBefore(last.rings, cell) };
