@@ -37,6 +37,7 @@ export const log = signal<Entry[]>([]);
 export const draft = signal<Draft | null>(null);
 export const picking = signal<"point" | "draft" | null>(null);
 export const busy = signal(false);
+export const engineReady = signal(false);
 export const error = signal<string | null>(null);
 export const readerState = signal<"idle" | "loading" | "ready" | "failed">("idle");
 export const clock = signal({ step: 0, playing: false });
@@ -65,6 +66,7 @@ export async function start(container: HTMLElement) {
   map.onTap = tapped;
   const [weights] = await Promise.all([fetch("./models/walk.json").then((r) => r.json()), map.ready]);
   await engine.ask({ type: "init", weights: weights.walk, blend: weights.blend });
+  engineReady.value = true;
   requestAnimationFrame(tick);
   await prepareReader();
 }

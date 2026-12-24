@@ -1,9 +1,12 @@
 /** The map: night terrain, probability overlay, walkers, segments and markers. */
 import * as maplibregl from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { type CustomLayerInterface, type CustomRenderMethodInput, type Map as MapLibre, type StyleSpecification } from "maplibre-gl";
 import { type Grid, HALF, LAT_SCALE, type LngLat, lngScale, N, toLngLat } from "../engine/grid";
 import type { Assignment, Segment } from "../engine/search";
 import type { Result } from "../engine/worker";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 export const EXAGGERATION = 1.35;
 export const TEAM_COLOURS = ["#7fd1ff", "#b7f07a", "#ff9ecb", "#d3b8ff", "#ffe27a", "#7ff0d2", "#ffb48a", "#c7d0ff"];
@@ -192,7 +195,7 @@ export class SearchMap {
     this.ready = promise;
     this.map = new maplibregl.Map({ container, style, center: [-74.2, 44.1], zoom: 2.2, pitch: 0, maxPitch: 75, attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } });
     this.map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
-    this.map.addControl(new maplibregl.ScaleControl({ maxWidth: 120 }), "bottom-right");
+    this.map.addControl(new maplibregl.ScaleControl({ maxWidth: 120 }), "top-left");
     this.map.on("click", (e) => this.onTap({ lng: e.lngLat.lng, lat: e.lngLat.lat }));
     this.map.on("load", () => {
       const m = this.map;

@@ -30,7 +30,7 @@ export function ReportStep() {
       </label>
       <div class="chips" role="group" aria-label="Invented examples">
         {EXAMPLES.map((x) => (
-          <button type="button" class="chip" key={x.label} onClick={() => { setText(x.text); s.setPoint(x.at); s.map.flyTo(x.at, 12.6, 45); void s.readReport(x.text); }}>{x.label}</button>
+          <button type="button" class="chip" key={x.label} onClick={() => { setText(x.text); s.report.value = { ...s.report.value, category: x.category }; s.setPoint(x.at); s.map.flyTo(x.at, 12.6, 45); void s.readReport(x.text); }}>{x.label}</button>
         ))}
       </div>
       <button type="button" class={read ? "" : "primary"} disabled={text.trim().length < 8 || s.readerState.value !== "ready" || s.busy.value} onClick={() => s.readReport(text)}>
@@ -58,8 +58,8 @@ export function ReportStep() {
           <p class="hint">{s.point.value ? <>Marked at {formatPoint(s.point.value)}. Tap the map to move it.</> : <>Tap the map, or find a place. Only the text in this field is sent to OpenStreetMap search.</>}</p>
         </div>
       </fieldset>
-      <button type="submit" class="primary" disabled={!s.point.value || s.busy.value}>Map the search</button>
-      <button type="button" class="link" onClick={() => (s.phase.value = "practice")}>Practise on real past searches</button>
+      <button type="submit" class="primary" disabled={!s.point.value || s.busy.value || !s.engineReady.value}>Map the search</button>
+      <button type="button" class="link" disabled={!s.engineReady.value} onClick={() => (s.phase.value = "practice")}>Practise on real past searches</button>
     </form>
   );
 }
